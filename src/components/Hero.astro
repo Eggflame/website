@@ -53,4 +53,46 @@ import ScrollReveal from "./ScrollReveal.tsx";
       </a>
     </div>
   </ScrollReveal>
+
+  <ScrollReveal client:load delay={0.25}>
+    <div class="pt-16 md:pt-20">
+      <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-8">
+        Trusted by
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-10 gap-y-8 items-center">
+        <div class="flex items-center h-10">
+          <img
+            src="/logos/aws.svg"
+            alt="AWS"
+            class="max-h-full max-w-[110px] opacity-70 grayscale"
+          />
+        </div>
+
+        <div class="flex items-center h-10">
+          <img
+            src="/logos/nvidia.svg"
+            alt="NVIDIA"
+            class="max-h-full max-w-[120px] opacity-70 grayscale"
+          />
+        </div>
+
+        <div class="flex items-center h-10">
+          <img
+            src="/logos/pulumi.svg"
+            alt="Pulumi"
+            class="max-h-full max-w-[140px] opacity-70 grayscale"
+          />
+        </div>
+
+        <div class="flex items-center h-10">
+          <img
+            src="/logos/atscale.svg"
+            alt="AtScale"
+            class="max-h-full max-w-[140px] opacity-70 grayscale"
+          />
+        </div>
+      </div>
+    </div>
+  </ScrollReveal>
 </section>
