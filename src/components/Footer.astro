@@ -4,84 +4,66 @@ import { Icon } from "astro-icon/components";
 
 <footer
   id="contact"
-  class="w-full py-12 px-4 border-t border-gray-200 bg-white"
+  class="w-full border-t border-gray-200 bg-white px-4 py-12 md:py-16"
   role="contentinfo"
 >
-  <div class="max-w-6xl mx-auto">
-    <div class="grid md:grid-cols-3 gap-8 mb-8">
-      <div>
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">Eggflame</h2>
-        <p class="text-gray-600">
-          Creator marketing for AI, data & software companies.
+  <div class="max-w-5xl mx-auto">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div class="max-w-md">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Eggflame</h2>
+        <p class="text-gray-600 leading-relaxed">
+          Creator-led campaigns for AI and software engineering brands.
+          We help technical companies reach the right audience through
+          trusted creators.
         </p>
       </div>
-      <!-- <div>
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">Links</h2>
-        <ul class="space-y-2">
-          <li>
-            <a
-              href="/features"
-              class="text-gray-600 hover:text-gray-900 transition-colors"
-              >Features</a
-            >
-          </li>
+
+      <div>
+        <h3 class="text-sm font-medium uppercase tracking-[0.18em] text-gray-500 mb-4">
+          Navigation
+        </h3>
+        <ul class="space-y-3">
           <li>
             <a
               href="/about"
               class="text-gray-600 hover:text-gray-900 transition-colors"
-              >About</a
             >
+              About
+            </a>
           </li>
           <li>
             <a
-              href="/contact"
+              href="/mediakit"
               class="text-gray-600 hover:text-gray-900 transition-colors"
-              >Contact</a
             >
+              Media Kit
+            </a>
           </li>
         </ul>
-      </div> -->
+      </div>
+
       <div>
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">Connect</h2>
-        <ul class="space-y-2">
-          <!-- <li>
-            <a
-              href="https://github.com"
-              class="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit our GitHub (opens in new tab)"
-            >
-              <Icon name="tabler:brand-github" class="w-5 h-5" aria-hidden="true" />
-              <span>GitHub</span></a
-            >
-          </li> -->
-          <!-- <li>
-            <a
-              href="https://twitter.com"
-              class="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Follow us on Twitter (opens in new tab)"
-            >
-              <Icon name="tabler:brand-twitter" class="w-5 h-5" aria-hidden="true" />
-              <span>Twitter</span></a
-            >
-          </li> -->
+        <h3 class="text-sm font-medium uppercase tracking-[0.18em] text-gray-500 mb-4">
+          Contact
+        </h3>
+        <ul class="space-y-3">
           <li>
             <a
               href="mailto:reach@eggflame.com"
-              class="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+              class="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
             >
               <Icon name="tabler:mail" class="w-5 h-5" aria-hidden="true" />
-              <span>Email</span></a
-            >
+              <span>reach@eggflame.com</span>
+            </a>
           </li>
         </ul>
       </div>
     </div>
-    <div class="pt-8 border-t border-gray-200 text-center text-gray-600">
-      <p>&copy; {new Date().getFullYear()} Eggflame. All rights reserved.</p>
+
+    <div class="mt-12 md:mt-16 pt-6 border-t border-gray-200">
+      <p class="text-sm text-gray-500">
+        &copy; {new Date().getFullYear()} Eggflame. All rights reserved.
+      </p>
     </div>
   </div>
 </footer>

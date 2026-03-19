@@ -15,11 +15,11 @@ import { Icon } from "astro-icon/components";
       class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
       aria-label="Eggflame - Home"
     >
-      Eggflame
+    <img src="/eggflame_logo.svg" alt="Eggflame logo" class="w-60 inline mr-2" />
     </a>
     
     <!-- Mobile menu button -->
-    <!-- <button
+    <button
       type="button"
       class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg"
       aria-label="Toggle menu"
@@ -28,19 +28,10 @@ import { Icon } from "astro-icon/components";
       id="mobile-menu-button"
     >
       <Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
-    </button> -->
+    </button>
 
     <!-- Desktop navigation -->
-    <!-- <ul class="hidden md:flex items-center gap-6" role="list">
-      <li>
-        <a
-          href="/features"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname === '/features' ? 'page' : undefined}
-        >
-          Features
-        </a>
-      </li>
+    <ul class="hidden md:flex items-center gap-6" role="list">
       <li>
         <a
           href="/about"
@@ -52,6 +43,16 @@ import { Icon } from "astro-icon/components";
       </li>
       <li>
         <a
+          href="/mediakit"
+          class="text-gray-600 hover:text-gray-900 transition-colors"
+          aria-current={Astro.url.pathname === '/media' ? 'page' : undefined}
+        >
+          Media kit
+        </a>
+      </li>
+      
+      <li>
+        <a
           href="/contact"
           class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
           aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
@@ -59,7 +60,7 @@ import { Icon } from "astro-icon/components";
           Contact
         </a>
       </li>
-    </ul> -->
+    </ul>
   </nav>
 
   <!-- Mobile menu -->
@@ -72,16 +73,6 @@ import { Icon } from "astro-icon/components";
     <ul class="flex flex-col py-4" role="list">
       <li>
         <a
-          href="/features"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          role="menuitem"
-          aria-current={Astro.url.pathname === '/features' ? 'page' : undefined}
-        >
-          Features
-        </a>
-      </li>
-      <li>
-        <a
           href="/about"
           class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
           role="menuitem"
@@ -90,6 +81,17 @@ import { Icon } from "astro-icon/components";
           About
         </a>
       </li>
+      <li>
+        <a
+          href="/mediakit"
+          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          role="menuitem"
+          aria-current={Astro.url.pathname === '/mediakit' ? 'page' : undefined}
+        >
+          Media kit
+        </a>
+      </li>
+      
       <li>
         <a
           href="/contact"
