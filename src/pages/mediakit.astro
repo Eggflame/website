@@ -3,7 +3,10 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ScrollReveal from "../components/ScrollReveal.tsx";
 import { SITE } from "../config/site.mjs";
+import mediaKit from "../data/media-kit.json";
 import Layout from "../layouts/Layout.astro";
+
+const { metrics } = mediaKit;
 ---
 
 <Layout
@@ -15,8 +18,6 @@ import Layout from "../layouts/Layout.astro";
 
   <main id="main-content" role="main">
     <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
-
-      <!-- HERO -->
       <ScrollReveal client:idle>
         <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4">
           Media Kit
@@ -35,7 +36,6 @@ import Layout from "../layouts/Layout.astro";
         </p>
       </ScrollReveal>
 
-      <!-- METRICS -->
       <ScrollReveal client:load delay={0.15}>
         <section class="pt-24 md:pt-28">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10">
@@ -43,35 +43,16 @@ import Layout from "../layouts/Layout.astro";
           </h2>
 
           <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-            <div>
-              <p class="text-4xl font-bold text-gray-900">6M+</p>
-              <p class="text-gray-600">Total followers</p>
-            </div>
-            <div>
-              <p class="text-4xl font-bold text-gray-900">2M+</p>
-              <p class="text-gray-600">Avg impressions</p>
-            </div>
-            <div>
-              <p class="text-4xl font-bold text-gray-900">30+</p>
-              <p class="text-gray-600">Creators</p>
-            </div>
-            <div>
-              <p class="text-4xl font-bold text-gray-900">2M</p>
-              <p class="text-gray-600">YouTube subscribers</p>
-            </div>
-            <div>
-              <p class="text-4xl font-bold text-gray-900">2.5M</p>
-              <p class="text-gray-600">LinkedIn followers</p>
-            </div>
-            <div>
-              <p class="text-4xl font-bold text-gray-900">1M+</p>
-              <p class="text-gray-600">Newsletter subscribers</p>
-            </div>
+            {metrics.map((metric) => (
+              <div>
+                <p class="text-4xl font-bold text-gray-900">{metric.value}</p>
+                <p class="text-gray-600">{metric.label}</p>
+              </div>
+            ))}
           </div>
         </section>
       </ScrollReveal>
 
-      <!-- SAMPLE PROFILES -->
       <ScrollReveal client:load delay={0.3}>
         <section class="pt-24 md:pt-28">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10">
@@ -79,8 +60,6 @@ import Layout from "../layouts/Layout.astro";
           </h2>
 
           <div class="grid md:grid-cols-2 gap-6">
-
-            <!-- Profile 1 -->
             <div class="rounded-2xl border border-gray-200 p-6">
               <p class="text-sm text-gray-500 mb-2">
                 Educator · Machine Learning
@@ -94,7 +73,6 @@ import Layout from "../layouts/Layout.astro";
               </ul>
             </div>
 
-            <!-- Profile 2 -->
             <div class="rounded-2xl border border-gray-200 p-6">
               <p class="text-sm text-gray-500 mb-2">
                 Professor · AI / Machine Learning
@@ -109,7 +87,6 @@ import Layout from "../layouts/Layout.astro";
               </ul>
             </div>
 
-            <!-- Profile 3 -->
             <div class="rounded-2xl border border-gray-200 p-6">
               <p class="text-sm text-gray-500 mb-2">
                 Data Scientist · AI / Python
@@ -123,7 +100,6 @@ import Layout from "../layouts/Layout.astro";
               </ul>
             </div>
 
-            <!-- Profile 4 -->
             <div class="rounded-2xl border border-gray-200 p-6">
               <p class="text-sm text-gray-500 mb-2">
                 Software Engineer · Python
@@ -137,12 +113,10 @@ import Layout from "../layouts/Layout.astro";
                 <li>Newsletter: 1M+</li>
               </ul>
             </div>
-
           </div>
         </section>
       </ScrollReveal>
 
-      <!-- CTA -->
       <ScrollReveal client:load delay={0.35}>
         <section class="pt-24 md:pt-28">
           <div class="rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white">
@@ -166,7 +140,6 @@ import Layout from "../layouts/Layout.astro";
           </div>
         </section>
       </ScrollReveal>
-
     </section>
   </main>
 
