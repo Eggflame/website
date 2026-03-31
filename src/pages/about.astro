@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ScrollReveal from "../components/ScrollReveal.tsx";
@@ -118,47 +119,83 @@ import Layout from "../layouts/Layout.astro";
 
           <div class="grid md:grid-cols-2 gap-8">
             <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
-              <img
-                src="/images/arjan.jpg"
-                alt="Arjan Egges"
-                class="w-full object-cover rounded-2xl mb-5"
-              />
+  <img
+    src="/images/arjan.jpg"
+    alt="Arjan Egges"
+    class="w-full object-cover rounded-2xl mb-5"
+  />
 
-              <h3 class="text-2xl font-semibold text-gray-900 mb-1">
-                Arjan Egges
-              </h3>
-              <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
-                Founder of ArjanCodes
-              </p>
-              <p class="text-gray-700 leading-relaxed">
-                Arjan is the creator behind ArjanCodes, where he teaches Python
-                and software design to a large global audience of developers.
-                His work is known for technical depth, clarity, and practical
-                value, making him a trusted voice in software engineering.
-              </p>
-            </article>
+  <h3 class="text-2xl font-semibold text-gray-900 mb-1">
+    Arjan Egges
+  </h3>
+  <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
+    Founder of ArjanCodes
+  </p>
+
+  <p class="text-gray-700 leading-relaxed mb-4">
+    Arjan is the creator behind ArjanCodes, where he teaches Python
+    and software design to a large global audience of developers.
+    His work is known for technical depth, clarity, and practical
+    value, making him a trusted voice in software engineering.
+  </p>
+
+  <div class="flex items-center gap-4">
+    <a
+      href="https://www.linkedin.com/in/arjanegges/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
+      title="LinkedIn"
+    >
+      <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+    </a>
+
+    <a
+      href="https://www.youtube.com/@arjancodes"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
+      title="YouTube"
+    >
+      <Icon name="tabler:brand-youtube" class="w-5 h-5" />
+    </a>
+  </div>
+</article>
 
             <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
-              <img
-                src="/images/robbert.jpg"
-                alt="Robbert van Vlijmen"
-                class="w-full object-cover rounded-2xl mb-5"
-              />
+  <img
+    src="/images/robbert.jpg"
+    alt="Robbert van Vlijmen"
+    class="w-full object-cover rounded-2xl mb-5"
+  />
 
-              <h3 class="text-2xl font-semibold text-gray-900 mb-1">
-                Robbert van Vlijmen
-              </h3>
-              <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
-                Founder of AIgents
-              </p>
-              <p class="text-gray-700 leading-relaxed">
-                Robbert has spent years building one of the largest community
-                networks for data scientists and software engineers. His
-                experience in growing technical audiences at scale helps
-                Eggflame connect ambitious brands with the right creators and
-                communities.
-              </p>
-            </article>
+  <h3 class="text-2xl font-semibold text-gray-900 mb-1">
+    Robbert van Vlijmen
+  </h3>
+  <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
+    Founder of AIgents
+  </p>
+
+  <p class="text-gray-700 leading-relaxed mb-4">
+    Robbert has spent years building one of the largest community
+    networks for data scientists and software engineers. His
+    experience in growing technical audiences at scale helps
+    Eggflame connect ambitious brands with the right creators and
+    communities.
+  </p>
+
+  <div class="flex items-center gap-4">
+    <a
+      href="https://www.linkedin.com/in/robbert-van-vlijmen/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
+      title="LinkedIn"
+    >
+      <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+    </a>
+  </div>
+</article>
           </div>
         </section>
       </ScrollReveal>
