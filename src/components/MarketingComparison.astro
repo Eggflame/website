@@ -43,23 +43,23 @@ const comparisons = [
 
 <section
   id="why-creators"
-  class="scroll-mt-24 border-t border-gray-200 bg-white"
+  class="scroll-mt-24 border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
   aria-labelledby="marketing-comparison-heading"
 >
   <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
     <p
-      class="text-sm font-medium tracking-[0.18em] uppercase text-[#c53b12] mb-4"
+      class="text-sm font-medium tracking-[0.18em] uppercase text-[#c53b12] mb-4 dark:text-orange-300"
     >
       Why creator marketing
     </p>
     <h2
       id="marketing-comparison-heading"
-      class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-3xl mb-6"
+      class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-3xl mb-6 dark:text-gray-100"
     >
       Give your product a trusted voice.
     </h2>
     <p
-      class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mb-10 md:mb-12"
+      class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mb-10 md:mb-12 dark:text-gray-300"
     >
       Technical products need more than an impression. Creators can show how
       your product works, why it matters, and where it fits into an engineer’s
@@ -67,7 +67,7 @@ const comparisons = [
     </p>
 
     <div
-      class="overflow-hidden rounded-3xl border border-gray-200 shadow-[0_16px_48px_-24px_rgba(0,0,0,0.18)]"
+      class="overflow-hidden rounded-3xl border border-gray-200 shadow-[0_16px_48px_-24px_rgba(0,0,0,0.18)] dark:border-gray-800"
     >
       <table class="w-full border-collapse text-left text-sm md:text-base">
         <caption class="sr-only">
@@ -77,11 +77,14 @@ const comparisons = [
           <tr>
             <th
               scope="col"
-              class="w-1/4 bg-gray-50 p-6 font-medium text-gray-500"
+              class="w-1/4 bg-gray-50 p-6 font-medium text-gray-500 dark:bg-gray-950 dark:text-gray-400"
             >
               What matters
             </th>
-            <th scope="col" class="w-[40%] bg-gray-900 p-6 text-white">
+            <th
+              scope="col"
+              class="w-[40%] bg-gray-900 p-6 text-white dark:bg-gray-950"
+            >
               <span class="block text-lg font-semibold">Creator marketing</span>
               <span class="mt-1 block text-sm font-normal text-gray-300"
                 >Built on expertise and trust</span
@@ -89,7 +92,7 @@ const comparisons = [
             </th>
             <th
               scope="col"
-              class="bg-gray-50 p-6 text-lg font-semibold text-gray-600"
+              class="bg-gray-50 p-6 text-lg font-semibold text-gray-600 dark:bg-gray-950 dark:text-gray-300"
             >
               Paid ads
             </th>
@@ -98,31 +101,35 @@ const comparisons = [
         <tbody>
           {
             comparisons.map(({ category, creator, ads }) => (
-              <tr class="grid grid-cols-2 border-t border-gray-200 first:border-t-0 md:table-row">
+              <tr class="grid grid-cols-2 border-t border-gray-200 first:border-t-0 md:table-row dark:border-gray-800">
                 <th
                   scope="row"
-                  class="col-span-2 bg-gray-50 px-5 py-4 text-base font-semibold text-gray-900 md:bg-white md:p-6 md:align-top"
+                  class="col-span-2 bg-gray-50 px-5 py-4 text-base font-semibold text-gray-900 md:bg-white md:p-6 md:align-top dark:bg-gray-950 dark:text-gray-100 dark:md:bg-gray-900"
                 >
                   {category}
                 </th>
-                <td class="bg-orange-50/70 p-5 align-top md:p-6">
-                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-900 md:hidden">
+                <td class="bg-orange-50/70 p-5 align-top md:p-6 dark:bg-orange-950/30">
+                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-900 md:hidden dark:text-gray-100">
                     Creator marketing
                   </span>
                   <div class="flex items-start gap-3">
                     <Icon
                       name="tabler:check"
-                      class="mt-0.5 hidden h-5 w-5 shrink-0 text-[#c53b12] md:block"
+                      class="mt-0.5 hidden h-5 w-5 shrink-0 text-[#c53b12] md:block dark:text-orange-300"
                       aria-hidden="true"
                     />
-                    <span class="leading-relaxed text-gray-900">{creator}</span>
+                    <span class="leading-relaxed text-gray-900 dark:text-gray-100">
+                      {creator}
+                    </span>
                   </div>
                 </td>
                 <td class="p-5 align-top md:p-6">
-                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-500 md:hidden">
+                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-500 md:hidden dark:text-gray-400">
                     Paid ads
                   </span>
-                  <span class="leading-relaxed text-gray-500">{ads}</span>
+                  <span class="leading-relaxed text-gray-500 dark:text-gray-400">
+                    {ads}
+                  </span>
                 </td>
               </tr>
             ))
@@ -131,13 +138,15 @@ const comparisons = [
       </table>
     </div>
 
-    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-gray-500">
+    <p
+      class="mt-6 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-gray-400"
+    >
       Paid ads have their place. Creator marketing brings depth and a trusted
       perspective to products that need explaining.
     </p>
 
     <div
-      class="relative mt-16 overflow-hidden rounded-3xl bg-gray-900 p-8 md:mt-20 md:p-12"
+      class="relative mt-16 overflow-hidden rounded-3xl bg-gray-900 p-8 md:mt-20 md:p-12 dark:bg-gray-950"
     >
       <div
         class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5"
@@ -163,7 +172,7 @@ const comparisons = [
         </div>
         <a
           href="/contact"
-          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ffdf64] px-6 py-3.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ffdf64] px-6 py-3.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 dark:focus-visible:ring-offset-gray-900"
         >
           Discuss your campaign
           <Icon

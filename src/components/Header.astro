@@ -1,9 +1,10 @@
 ---
+import ThemeToggle from "./ThemeToggle.astro";
 import { Icon } from "astro-icon/components";
 ---
 
 <header
-  class="w-full py-4 px-4 border-b border-gray-200 bg-white sticky top-0 z-50"
+  class="w-full py-4 px-4 border-b border-gray-200 bg-white sticky top-0 z-50 dark:border-gray-800 dark:bg-gray-900"
   role="banner"
 >
   <nav
@@ -12,31 +13,43 @@ import { Icon } from "astro-icon/components";
   >
     <a
       href="/"
-      class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
+      class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors dark:text-gray-100 dark:hover:text-gray-300"
       aria-label="Eggflame - Home"
     >
-    <img src="/eggflame_logo.svg" alt="Eggflame logo" class="w-60 inline mr-2" />
+      <img
+        src="/eggflame_logo.svg"
+        alt="Eggflame logo"
+        class="w-40 sm:w-52 lg:w-60 inline dark:hidden"
+      />
+      <img
+        src="/eggflame_logo_dark.svg"
+        alt="Eggflame logo"
+        class="hidden w-40 sm:w-52 lg:w-60 dark:inline"
+      />
     </a>
-    
-    <!-- Mobile menu button -->
-    <button
-      type="button"
-      class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg"
-      aria-label="Toggle menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      id="mobile-menu-button"
-    >
-      <Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
-    </button>
+    <div class="flex items-center gap-2 md:order-last md:ml-5">
+      <ThemeToggle />
+
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg dark:text-gray-300 dark:hover:text-gray-100 dark:focus:ring-orange-300 dark:focus-visible:ring-offset-gray-900"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        id="mobile-menu-button"
+      >
+        <Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
+      </button>
+    </div>
 
     <!-- Desktop navigation -->
-    <ul class="hidden md:flex items-center gap-6" role="list">
+    <ul class="hidden md:flex items-center gap-5 ml-auto" role="list">
       <li>
         <a
           href="/about"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname === '/about' ? 'page' : undefined}
+          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
+          aria-current={Astro.url.pathname === "/about" ? "page" : undefined}
         >
           About
         </a>
@@ -44,18 +57,20 @@ import { Icon } from "astro-icon/components";
       <li>
         <a
           href="/mediakit"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname === '/media' ? 'page' : undefined}
+          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
+          aria-current={Astro.url.pathname === "/media" ? "page" : undefined}
         >
           Media Kit
         </a>
       </li>
-      
+
       <li>
         <a
           href="/faq"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname.replace(/\/$/, '') === '/faq' ? 'page' : undefined}
+          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
+          aria-current={Astro.url.pathname.replace(/\/$/, "") === "/faq"
+            ? "page"
+            : undefined}
         >
           FAQ
         </a>
@@ -63,8 +78,8 @@ import { Icon } from "astro-icon/components";
       <li>
         <a
           href="/contact"
-          class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
-          aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
+          class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors dark:bg-gray-800 dark:hover:bg-gray-700"
+          aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
         >
           Contact
         </a>
@@ -75,7 +90,7 @@ import { Icon } from "astro-icon/components";
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-gray-200 bg-white"
+    class="hidden md:hidden border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
     role="menu"
     aria-labelledby="mobile-menu-button"
   >
@@ -83,9 +98,9 @@ import { Icon } from "astro-icon/components";
       <li>
         <a
           href="/about"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
           role="menuitem"
-          aria-current={Astro.url.pathname === '/about' ? 'page' : undefined}
+          aria-current={Astro.url.pathname === "/about" ? "page" : undefined}
         >
           About
         </a>
@@ -93,20 +108,22 @@ import { Icon } from "astro-icon/components";
       <li>
         <a
           href="/mediakit"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
           role="menuitem"
-          aria-current={Astro.url.pathname === '/mediakit' ? 'page' : undefined}
+          aria-current={Astro.url.pathname === "/mediakit" ? "page" : undefined}
         >
           Media Kit
         </a>
       </li>
-      
+
       <li>
         <a
           href="/faq"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
           role="menuitem"
-          aria-current={Astro.url.pathname.replace(/\/$/, '') === '/faq' ? 'page' : undefined}
+          aria-current={Astro.url.pathname.replace(/\/$/, "") === "/faq"
+            ? "page"
+            : undefined}
         >
           FAQ
         </a>
@@ -114,9 +131,9 @@ import { Icon } from "astro-icon/components";
       <li>
         <a
           href="/contact"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
           role="menuitem"
-          aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
+          aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
         >
           Contact
         </a>
@@ -127,33 +144,33 @@ import { Icon } from "astro-icon/components";
 
 <script>
   // Mobile menu toggle functionality
-  const menuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
+  const menuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
   if (menuButton && mobileMenu) {
-    menuButton.addEventListener('click', () => {
-      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isExpanded));
-      mobileMenu.classList.toggle('hidden');
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      mobileMenu.classList.toggle("hidden");
     });
 
     // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
+    document.addEventListener("click", (e) => {
       if (
         !menuButton.contains(e.target as Node) &&
         !mobileMenu.contains(e.target as Node) &&
-        !mobileMenu.classList.contains('hidden')
+        !mobileMenu.classList.contains("hidden")
       ) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.add("hidden");
       }
     });
 
     // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.add("hidden");
         menuButton.focus();
       }
     });

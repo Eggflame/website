@@ -1,5 +1,26 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  color: var(--color-gray-900);
+}
+[data-theme="dark"] body {
+  color: var(--color-gray-100);
+}
+[data-theme="dark"] :is(input, textarea, select) {
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-100);
+}
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: var(--color-gray-400);
+}
 
 /* Accessibility: Skip to content link */
 .sr-only {
@@ -27,10 +48,19 @@
 
 /* Body font */
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 /* Headings */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Blinker', sans-serif;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Blinker", sans-serif;
+}
+
+[data-theme="dark"] :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--color-red-400);
 }

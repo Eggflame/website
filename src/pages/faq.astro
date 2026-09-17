@@ -17,16 +17,18 @@ import { faqCategories } from "../data/faq";
   <main id="main-content" role="main">
     <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
       <p
-        class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4"
+        class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400"
       >
         FAQ
       </p>
       <h1
-        class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl"
+        class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100"
       >
         Frequently asked questions
       </h1>
-      <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl">
+      <p
+        class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300"
+      >
         Start with your budget and what you want to promote. Learn what to
         expect from your campaign and how to follow along in your dashboard.
       </p>
@@ -35,7 +37,10 @@ import { faqCategories } from "../data/faq";
         {
           faqCategories.map(({ id, title, questions }) => (
             <section aria-labelledby={id}>
-              <h2 id={id} class="text-3xl font-bold text-gray-900 mb-6">
+              <h2
+                id={id}
+                class="text-3xl font-bold text-gray-900 mb-6 dark:text-gray-100"
+              >
                 {title}
               </h2>
               <div class="space-y-4">
@@ -43,9 +48,9 @@ import { faqCategories } from "../data/faq";
                   <details
                     id={questionId}
                     data-faq-answer
-                    class="group scroll-mt-28 rounded-2xl border border-gray-200 bg-white"
+                    class="group scroll-mt-28 rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
                   >
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 text-lg font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 md:p-7 [&::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 text-lg font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 md:p-7 [&::-webkit-details-marker]:hidden dark:text-gray-100 dark:focus-visible:ring-orange-300 dark:focus-visible:ring-offset-gray-900">
                       <span>{question}</span>
                       <Icon
                         name="tabler:chevron-down"
@@ -54,14 +59,14 @@ import { faqCategories } from "../data/faq";
                       />
                     </summary>
                     <div class="px-6 pb-6 md:px-7 md:pb-7">
-                      <div class="prose max-w-none overflow-x-auto text-gray-600 prose-a:text-gray-900 prose-a:underline prose-table:text-sm">
+                      <div class="prose max-w-none overflow-x-auto text-gray-600 prose-a:text-gray-900 prose-a:underline prose-table:text-sm dark:prose-invert dark:text-gray-300 dark:prose-a:text-gray-100">
                         <Answer />
                       </div>
                       <div class="mt-3 flex items-center gap-2">
                         <button
                           type="button"
                           data-copy-answer={questionId}
-                          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-50 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+                          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-50 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 dark:text-gray-400 dark:hover:bg-gray-950 dark:hover:text-gray-300 dark:focus-visible:ring-orange-300 dark:focus-visible:ring-offset-gray-900"
                           aria-label={`Copy link to answer: ${question}`}
                           title="Copy link to this answer"
                         >
@@ -74,7 +79,7 @@ import { faqCategories } from "../data/faq";
                         <span
                           data-copy-status
                           role="status"
-                          class="text-xs text-gray-500"
+                          class="text-xs text-gray-500 dark:text-gray-400"
                         />
                       </div>
                     </div>
@@ -87,7 +92,7 @@ import { faqCategories } from "../data/faq";
       </div>
 
       <section
-        class="mt-16 md:mt-24 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white"
+        class="mt-16 md:mt-24 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:bg-gray-950"
         aria-labelledby="more-questions"
       >
         <h2 id="more-questions" class="text-3xl md:text-4xl font-bold mb-5">
@@ -100,7 +105,7 @@ import { faqCategories } from "../data/faq";
         <div class="mt-8 flex flex-wrap items-center gap-6">
           <a
             href="/contact"
-            class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:bg-gray-100"
+            class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
           >
             Contact us
           </a>

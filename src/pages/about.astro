@@ -17,32 +17,42 @@ import Layout from "../layouts/Layout.astro";
   <main id="main-content" role="main">
     <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
       <ScrollReveal client:idle>
-        <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4">
+        <p
+          class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400"
+        >
           About
         </p>
       </ScrollReveal>
 
       <ScrollReveal client:load delay={0.05}>
-        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl">
+        <h1
+          class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100"
+        >
           A trusted creator network for AI and software engineering brands
         </h1>
       </ScrollReveal>
 
       <ScrollReveal client:load delay={0.1}>
-        <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl">
+        <p
+          class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300"
+        >
           Eggflame helps AI and developer-tool brands reach highly technical
-          audiences through credible creators that engineers already know, trust,
-          and learn from.
+          audiences through credible creators that engineers already know,
+          trust, and learn from.
         </p>
       </ScrollReveal>
 
       <ScrollReveal client:load delay={0.15}>
         <section class="max-w-3xl pt-24 md:pt-28">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 dark:text-gray-100"
+          >
             What Eggflame does
           </h2>
 
-          <div class="prose prose-lg max-w-none text-gray-700">
+          <div
+            class="prose prose-lg max-w-none text-gray-700 dark:prose-invert dark:text-gray-300"
+          >
             <p>
               We create brand partnerships and creator-led campaigns for
               companies in AI, developer tools, and software infrastructure.
@@ -63,46 +73,64 @@ import Layout from "../layouts/Layout.astro";
 
       <ScrollReveal client:load delay={0.2}>
         <section class="pt-24 md:pt-28">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12 dark:text-gray-100"
+          >
             Why creator-led campaigns work
           </h2>
 
           <div class="grid sm:grid-cols-2 gap-4 md:gap-6">
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
-              <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7 dark:border-gray-800 dark:bg-gray-900"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-900 mb-3 dark:text-gray-100"
+              >
                 Reach the right people
               </h3>
-              <p class="text-gray-600 leading-relaxed">
+              <p class="text-gray-600 leading-relaxed dark:text-gray-300">
                 Connect with senior engineers, builders, and technical
                 decision-makers across platforms they already pay attention to.
               </p>
             </div>
 
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
-              <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7 dark:border-gray-800 dark:bg-gray-900"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-900 mb-3 dark:text-gray-100"
+              >
                 Explain complex products clearly
               </h3>
-              <p class="text-gray-600 leading-relaxed">
+              <p class="text-gray-600 leading-relaxed dark:text-gray-300">
                 Technical creators can turn nuanced products into content that
                 audiences actually understand and remember.
               </p>
             </div>
 
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
-              <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7 dark:border-gray-800 dark:bg-gray-900"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-900 mb-3 dark:text-gray-100"
+              >
                 Build trust through authenticity
               </h3>
-              <p class="text-gray-600 leading-relaxed">
+              <p class="text-gray-600 leading-relaxed dark:text-gray-300">
                 We give creators room to tell your story in their own voice,
                 which leads to stronger engagement and more credibility.
               </p>
             </div>
 
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
-              <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-6 md:p-7 dark:border-gray-800 dark:bg-gray-900"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-900 mb-3 dark:text-gray-100"
+              >
                 Drive awareness and adoption
               </h3>
-              <p class="text-gray-600 leading-relaxed">
+              <p class="text-gray-600 leading-relaxed dark:text-gray-300">
                 The goal is not just visibility, but meaningful attention from
                 people who can become users, buyers, and advocates.
               </p>
@@ -113,100 +141,118 @@ import Layout from "../layouts/Layout.astro";
 
       <ScrollReveal client:load delay={0.25}>
         <section class="pt-24 md:pt-28">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12 dark:text-gray-100"
+          >
             Founded by creators
           </h2>
 
           <div class="grid md:grid-cols-2 gap-8">
-            <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
-  <img
-    src="/images/arjan.jpg"
-    alt="Arjan Egges"
-    class="w-full object-cover rounded-2xl mb-5"
-  />
+            <article
+              class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+            >
+              <img
+                src="/images/arjan.jpg"
+                alt="Arjan Egges"
+                class="w-full object-cover rounded-2xl mb-5"
+              />
 
-  <h3 class="text-2xl font-semibold text-gray-900 mb-1">
-    Arjan Egges
-  </h3>
-  <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
-    Founder of ArjanCodes
-  </p>
+              <h3
+                class="text-2xl font-semibold text-gray-900 mb-1 dark:text-gray-100"
+              >
+                Arjan Egges
+              </h3>
+              <p
+                class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4 dark:text-gray-400"
+              >
+                Founder of ArjanCodes
+              </p>
 
-  <p class="text-gray-700 leading-relaxed mb-4">
-    Arjan is the creator behind ArjanCodes, where he teaches Python
-    and software design to a large global audience of developers.
-    His work is known for technical depth, clarity, and practical
-    value, making him a trusted voice in software engineering.
-  </p>
+              <p class="text-gray-700 leading-relaxed mb-4 dark:text-gray-300">
+                Arjan is the creator behind ArjanCodes, where he teaches Python
+                and software design to a large global audience of developers.
+                His work is known for technical depth, clarity, and practical
+                value, making him a trusted voice in software engineering.
+              </p>
 
-  <div class="flex items-center gap-4">
-    <a
-      href="https://www.linkedin.com/in/arjanegges/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
-      title="LinkedIn"
-    >
-      <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
-    </a>
+              <div class="flex items-center gap-4">
+                <a
+                  href="https://www.linkedin.com/in/arjanegges/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition dark:text-gray-400 dark:hover:text-gray-100"
+                  title="LinkedIn"
+                >
+                  <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+                </a>
 
-    <a
-      href="https://www.youtube.com/@arjancodes"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
-      title="YouTube"
-    >
-      <Icon name="tabler:brand-youtube" class="w-5 h-5" />
-    </a>
-  </div>
-</article>
+                <a
+                  href="https://www.youtube.com/@arjancodes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition dark:text-gray-400 dark:hover:text-gray-100"
+                  title="YouTube"
+                >
+                  <Icon name="tabler:brand-youtube" class="w-5 h-5" />
+                </a>
+              </div>
+            </article>
 
-            <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
-  <img
-    src="/images/robbert.jpg"
-    alt="Robbert van Vlijmen"
-    class="w-full object-cover rounded-2xl mb-5"
-  />
+            <article
+              class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+            >
+              <img
+                src="/images/robbert.jpg"
+                alt="Robbert van Vlijmen"
+                class="w-full object-cover rounded-2xl mb-5"
+              />
 
-  <h3 class="text-2xl font-semibold text-gray-900 mb-1">
-    Robbert van Vlijmen
-  </h3>
-  <p class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4">
-    Founder of AIgents
-  </p>
+              <h3
+                class="text-2xl font-semibold text-gray-900 mb-1 dark:text-gray-100"
+              >
+                Robbert van Vlijmen
+              </h3>
+              <p
+                class="text-sm font-medium uppercase tracking-wide text-gray-500 mb-4 dark:text-gray-400"
+              >
+                Founder of AIgents
+              </p>
 
-  <p class="text-gray-700 leading-relaxed mb-4">
-    Robbert has spent years building one of the largest community
-    networks for data scientists and software engineers. His
-    experience in growing technical audiences at scale helps
-    Eggflame connect ambitious brands with the right creators and
-    communities.
-  </p>
+              <p class="text-gray-700 leading-relaxed mb-4 dark:text-gray-300">
+                Robbert has spent years building one of the largest community
+                networks for data scientists and software engineers. His
+                experience in growing technical audiences at scale helps
+                Eggflame connect ambitious brands with the right creators and
+                communities.
+              </p>
 
-  <div class="flex items-center gap-4">
-    <a
-      href="https://www.linkedin.com/in/robbert-van-vlijmen/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition"
-      title="LinkedIn"
-    >
-      <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
-    </a>
-  </div>
-</article>
+              <div class="flex items-center gap-4">
+                <a
+                  href="https://www.linkedin.com/in/robbert-van-vlijmen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition dark:text-gray-400 dark:hover:text-gray-100"
+                  title="LinkedIn"
+                >
+                  <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+                </a>
+              </div>
+            </article>
           </div>
         </section>
       </ScrollReveal>
 
       <ScrollReveal client:load delay={0.3}>
         <section class="max-w-3xl pt-24 md:pt-28">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 dark:text-gray-100"
+          >
             How we work with brands
           </h2>
 
-          <div class="prose prose-lg max-w-none text-gray-700">
+          <div
+            class="prose prose-lg max-w-none text-gray-700 dark:prose-invert dark:text-gray-300"
+          >
             <p>
               We start with your objectives and match them to creators whose
               audience, expertise, and content format fit your campaign. That
@@ -225,21 +271,26 @@ import Layout from "../layouts/Layout.astro";
 
       <ScrollReveal client:load delay={0.35}>
         <section class="pt-24 md:pt-28">
-          <div class="rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white">
+          <div
+            class="rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:bg-gray-950"
+          >
             <h2 class="text-3xl md:text-4xl font-bold mb-5">
               Want to work with us?
             </h2>
 
             <p class="text-lg text-gray-300 leading-relaxed max-w-2xl">
-              We are currently building a platform that will automate most steps in demand generation
-              and campaign management. From vetting, matching and payments to tracking and campaign optimization.
-              While building our platform we will run a limited number of campaigns manually to learn, iterate and implement what works best. Reach out if you want to get in early.
+              We are currently building a platform that will automate most steps
+              in demand generation and campaign management. From vetting,
+              matching and payments to tracking and campaign optimization. While
+              building our platform we will run a limited number of campaigns
+              manually to learn, iterate and implement what works best. Reach
+              out if you want to get in early.
             </p>
 
             <div class="mt-8 md:mt-10">
               <a
                 href="mailto:reach@eggflame.com"
-                class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:opacity-90"
+                class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:opacity-90 dark:bg-gray-900 dark:text-gray-100"
               >
                 Contact us at reach@eggflame.com
               </a>

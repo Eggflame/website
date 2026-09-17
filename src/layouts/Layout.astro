@@ -1,7 +1,7 @@
 ---
-import { SITE } from '../config/site.mjs';
-import '../styles/global.css';
-import type { SEOProps } from '../types/seo';
+import { SITE } from "../config/site.mjs";
+import "../styles/global.css";
+import type { SEOProps } from "../types/seo";
 
 interface Props extends SEOProps {
   lang?: string;
@@ -14,8 +14,8 @@ const {
   ogTitle = title,
   ogDescription = description,
   ogImage = SITE.ogImage,
-  ogType = 'website',
-  twitterCard = 'summary_large_image',
+  ogType = "website",
+  twitterCard = "summary_large_image",
   twitterTitle = ogTitle,
   twitterDescription = ogDescription,
   twitterImage = ogImage,
@@ -31,7 +31,7 @@ const siteURL = new URL(canonicalPath, SITE.url);
 
 // Handle image URLs - support both absolute URLs and relative paths
 const getFullImageUrl = (image: string): string => {
-  if (image.startsWith('http://') || image.startsWith('https://')) {
+  if (image.startsWith("http://") || image.startsWith("https://")) {
     return image;
   }
   return new URL(image, SITE.url).href;
@@ -42,60 +42,115 @@ const fullTwitterImage = getFullImageUrl(twitterImage);
 
 // Build robots meta content
 const robotsContent = [
-  noindex ? 'noindex' : 'index',
-  nofollow ? 'nofollow' : 'follow',
-].join(', ');
+  noindex ? "noindex" : "index",
+  nofollow ? "nofollow" : "follow",
+].join(", ");
 ---
 
 <!doctype html>
 <html lang={lang}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		
-		<!-- Resource Hints -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-		
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-		
-		<!-- Preload Critical Resources -->
-		<link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
-		
-		<!-- Primary Meta Tags -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<meta name="robots" content={robotsContent} />
-		<link rel="canonical" href={siteURL.href} />
-		
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content={ogType} />
-		<meta property="og:url" content={siteURL.href} />
-		<meta property="og:title" content={ogTitle} />
-		<meta property="og:description" content={ogDescription} />
-		<meta property="og:image" content={fullOgImage} />
-		<meta property="og:site_name" content={SITE.title} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		
-		<!-- Twitter -->
-		<meta name="twitter:card" content={twitterCard} />
-		<meta name="twitter:url" content={siteURL.href} />
-		<meta name="twitter:title" content={twitterTitle} />
-		<meta name="twitter:description" content={twitterDescription} />
-		<meta name="twitter:image" content={fullTwitterImage} />
-	</head>
-	<body class="min-h-screen bg-gray-50">
-		<a
-			href="#main-content"
-			class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
-		>
-			Skip to main content
-		</a>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        const key = "eggflame-theme";
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        let preference = null;
+        try {
+          const stored = localStorage.getItem(key);
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {}
+
+        function applyTheme() {
+          const theme = preference || (system.matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            const label = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
+            button.setAttribute("aria-label", label);
+            button.setAttribute("title", label);
+          });
+        }
+
+        applyTheme();
+        document.addEventListener("DOMContentLoaded", applyTheme);
+        document.addEventListener("astro:page-load", applyTheme);
+        system.addEventListener("change", () => {
+          if (!preference) applyTheme();
+        });
+        window.addEventListener("storage", (event) => {
+          if (event.key !== key && event.key !== null) return;
+          preference =
+            event.newValue === "light" || event.newValue === "dark"
+              ? event.newValue
+              : null;
+          applyTheme();
+        });
+        document.addEventListener("click", (event) => {
+          if (
+            !(event.target instanceof Element) ||
+            !event.target.closest("[data-theme-toggle]")
+          )
+            return;
+          preference =
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark";
+          try {
+            localStorage.setItem(key, preference);
+          } catch {}
+          applyTheme();
+        });
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Resource Hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={siteURL.href} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={siteURL.href} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:url" content={siteURL.href} />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={fullTwitterImage} />
+  </head>
+  <body class="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:bg-gray-800 dark:focus:ring-orange-300 dark:focus-visible:ring-offset-gray-900"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
 </html>
