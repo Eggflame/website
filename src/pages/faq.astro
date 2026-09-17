@@ -43,7 +43,7 @@ import { faqCategories } from "../data/faq";
                   <details
                     id={questionId}
                     data-faq-answer
-                    class="group scroll-mt-28 rounded-2xl border border-gray-200 bg-white target:border-gray-500"
+                    class="group scroll-mt-28 rounded-2xl border border-gray-200 bg-white"
                   >
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 text-lg font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 md:p-7 [&::-webkit-details-marker]:hidden">
                       <span>{question}</span>
@@ -137,7 +137,6 @@ import { faqCategories } from "../data/faq";
 
     answer.open = true;
     requestAnimationFrame(() => {
-      answer.querySelector("summary")?.focus({ preventScroll: true });
       answer.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
