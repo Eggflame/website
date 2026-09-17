@@ -1,0 +1,178 @@
+---
+import { Icon } from "astro-icon/components";
+
+const comparisons = [
+  {
+    category: "Trust comes first",
+    creator:
+      "Your product, introduced by a technical voice people already follow.",
+    ads: "Your brand needs to earn attention and credibility from the first impression.",
+  },
+  {
+    category: "Room to explain",
+    creator:
+      "Demos and walkthroughs show how your product solves a real problem.",
+    ads: "Short formats often leave the detailed explanation to your landing page.",
+  },
+  {
+    category: "Relevant audiences",
+    creator:
+      "Reach communities built around engineering, AI, and the tools they use.",
+    ads: "Reach depends on the platform’s targeting options and your campaign setup.",
+  },
+  {
+    category: "Value for the viewer",
+    creator:
+      "Your message becomes part of content people choose to learn from.",
+    ads: "Your message competes for attention in a dedicated advertising placement.",
+  },
+  {
+    category: "A human perspective",
+    creator:
+      "A creator puts your product in context with their own experience and voice.",
+    ads: "The story is usually told directly by the brand.",
+  },
+  {
+    category: "Beyond the campaign",
+    creator:
+      "Published content can keep being discovered, watched, and shared.",
+    ads: "Paid distribution depends on keeping media spend behind the campaign.",
+  },
+];
+---
+
+<section
+  id="why-creators"
+  class="scroll-mt-24 border-t border-gray-200 bg-white"
+  aria-labelledby="marketing-comparison-heading"
+>
+  <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+    <p
+      class="text-sm font-medium tracking-[0.18em] uppercase text-[#c53b12] mb-4"
+    >
+      Why creator marketing
+    </p>
+    <h2
+      id="marketing-comparison-heading"
+      class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-3xl mb-6"
+    >
+      Give your product a trusted voice.
+    </h2>
+    <p
+      class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mb-10 md:mb-12"
+    >
+      Technical products need more than an impression. Creators can show how
+      your product works, why it matters, and where it fits into an engineer’s
+      day. Here’s how that changes the conversation.
+    </p>
+
+    <div
+      class="overflow-hidden rounded-3xl border border-gray-200 shadow-[0_16px_48px_-24px_rgba(0,0,0,0.18)]"
+    >
+      <table class="w-full border-collapse text-left text-sm md:text-base">
+        <caption class="sr-only">
+          Creator marketing compared with paid ads for technical brands
+        </caption>
+        <thead class="hidden md:table-header-group">
+          <tr>
+            <th
+              scope="col"
+              class="w-1/4 bg-gray-50 p-6 font-medium text-gray-500"
+            >
+              What matters
+            </th>
+            <th scope="col" class="w-[40%] bg-gray-900 p-6 text-white">
+              <span class="block text-lg font-semibold">Creator marketing</span>
+              <span class="mt-1 block text-sm font-normal text-gray-300"
+                >Built on expertise and trust</span
+              >
+            </th>
+            <th
+              scope="col"
+              class="bg-gray-50 p-6 text-lg font-semibold text-gray-600"
+            >
+              Paid ads
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparisons.map(({ category, creator, ads }) => (
+              <tr class="grid grid-cols-2 border-t border-gray-200 first:border-t-0 md:table-row">
+                <th
+                  scope="row"
+                  class="col-span-2 bg-gray-50 px-5 py-4 text-base font-semibold text-gray-900 md:bg-white md:p-6 md:align-top"
+                >
+                  {category}
+                </th>
+                <td class="bg-orange-50/70 p-5 align-top md:p-6">
+                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-900 md:hidden">
+                    Creator marketing
+                  </span>
+                  <div class="flex items-start gap-3">
+                    <Icon
+                      name="tabler:check"
+                      class="mt-0.5 hidden h-5 w-5 shrink-0 text-[#c53b12] md:block"
+                      aria-hidden="true"
+                    />
+                    <span class="leading-relaxed text-gray-900">{creator}</span>
+                  </div>
+                </td>
+                <td class="p-5 align-top md:p-6">
+                  <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-500 md:hidden">
+                    Paid ads
+                  </span>
+                  <span class="leading-relaxed text-gray-500">{ads}</span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-gray-500">
+      Paid ads have their place. Creator marketing brings depth and a trusted
+      perspective to products that need explaining.
+    </p>
+
+    <div
+      class="relative mt-16 overflow-hidden rounded-3xl bg-gray-900 p-8 md:mt-20 md:p-12"
+    >
+      <div
+        class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"
+      >
+        <div class="max-w-xl">
+          <p
+            class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ffdf64]"
+          >
+            Your next campaign starts here
+          </p>
+          <h3 class="text-3xl font-bold text-white md:text-4xl">
+            Bring the product. We’ll bring the voices.
+          </h3>
+          <p class="mt-4 leading-relaxed text-gray-300">
+            Tell us what you’re promoting and your budget. We’ll explore the
+            reach and clicks your campaign could deliver.
+          </p>
+        </div>
+        <a
+          href="/contact"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ffdf64] px-6 py-3.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+        >
+          Discuss your campaign
+          <Icon
+            name="tabler:arrow-up-right"
+            class="h-4 w-4"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
