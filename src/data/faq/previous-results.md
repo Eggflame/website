@@ -1,0 +1,1 @@
+[Get in touch](/contact) with details about your product and goals, and ask about relevant campaign examples we can share. Results from another campaign provide context, but do not guarantee the same outcome for yours.

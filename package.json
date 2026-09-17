@@ -16,12 +16,12 @@
     "check": "npm run type-check && npm run lint && npm run format:check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.2",
-    "@astrojs/react": "^5.0.1",
-    "@astrojs/sitemap": "^3.7.1",
+    "@astrojs/mdx": "^8.0.1",
+    "@astrojs/react": "^6.0.6",
+    "@astrojs/sitemap": "^3.7.4",
     "@iconify-json/tabler": "^1.2.26",
     "@tailwindcss/vite": "^4.1.11",
-    "astro": "^6.0.6",
+    "astro": "^7.3.3",
     "astro-icon": "^1.1.5",
     "framer-motion": "^12.24.7",
     "react": "^19.2.3",

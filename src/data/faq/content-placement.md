@@ -1,0 +1,1 @@
+Once you move forward, you can follow the campaign in your dashboard and see which creators are involved. Specific creators and placements are arranged during campaign execution, rather than promised in advance. If you have placement requirements, share them in your brief so we can discuss them before you proceed.

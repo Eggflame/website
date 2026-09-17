@@ -1,0 +1,180 @@
+---
+import { Icon } from "astro-icon/components";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE } from "../config/site.mjs";
+import Layout from "../layouts/Layout.astro";
+import { faqCategories } from "../data/faq";
+---
+
+<Layout
+  title={`Frequently Asked Questions | ${SITE.title}`}
+  description="Answers about Eggflame campaign budgets, expected reach and clicks, content, audiences, and following creator involvement in your dashboard."
+  canonicalURL={`${SITE.url}/faq`}
+>
+  <Header />
+
+  <main id="main-content" role="main">
+    <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
+      <p
+        class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4"
+      >
+        FAQ
+      </p>
+      <h1
+        class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl"
+      >
+        Frequently asked questions
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl">
+        Start with your budget and what you want to promote. Learn what to
+        expect from your campaign and how to follow along in your dashboard.
+      </p>
+
+      <div class="max-w-3xl mt-12 md:mt-16 space-y-12">
+        {
+          faqCategories.map(({ id, title, questions }) => (
+            <section aria-labelledby={id}>
+              <h2 id={id} class="text-3xl font-bold text-gray-900 mb-6">
+                {title}
+              </h2>
+              <div class="space-y-4">
+                {questions.map(({ id: questionId, question, Answer }) => (
+                  <details
+                    id={questionId}
+                    data-faq-answer
+                    class="group scroll-mt-28 rounded-2xl border border-gray-200 bg-white target:border-gray-500"
+                  >
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 text-lg font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 md:p-7 [&::-webkit-details-marker]:hidden">
+                      <span>{question}</span>
+                      <Icon
+                        name="tabler:chevron-down"
+                        class="h-5 w-5 shrink-0 group-open:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <div class="px-6 pb-6 md:px-7 md:pb-7">
+                      <div class="prose max-w-none overflow-x-auto text-gray-600 prose-a:text-gray-900 prose-a:underline prose-table:text-sm">
+                        <Answer />
+                      </div>
+                      <div class="mt-3 flex items-center gap-2">
+                        <button
+                          type="button"
+                          data-copy-answer={questionId}
+                          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-50 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+                          aria-label={`Copy link to answer: ${question}`}
+                          title="Copy link to this answer"
+                        >
+                          <Icon
+                            name="tabler:link"
+                            class="h-4 w-4"
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <span
+                          data-copy-status
+                          role="status"
+                          class="text-xs text-gray-500"
+                        />
+                      </div>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <section
+        class="mt-16 md:mt-24 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white"
+        aria-labelledby="more-questions"
+      >
+        <h2 id="more-questions" class="text-3xl md:text-4xl font-bold mb-5">
+          Still have a question?
+        </h2>
+        <p class="text-lg text-gray-300 leading-relaxed max-w-2xl">
+          Explore our media kit for more about the network, or get in touch to
+          discuss your campaign.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <a
+            href="/contact"
+            class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:bg-gray-100"
+          >
+            Contact us
+          </a>
+          <a
+            href="/mediakit"
+            class="font-semibold underline underline-offset-4 hover:text-gray-300"
+          >
+            Explore the media kit
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  function revealLinkedAnswer() {
+    let id: string;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
+    }
+
+    const answer = document.getElementById(id);
+    if (
+      !(answer instanceof HTMLDetailsElement) ||
+      !answer.hasAttribute("data-faq-answer")
+    ) {
+      return;
+    }
+
+    answer.open = true;
+    requestAnimationFrame(() => {
+      answer.querySelector("summary")?.focus({ preventScroll: true });
+      answer.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy-answer]")
+    .forEach((button) => {
+      const status =
+        button.parentElement?.querySelector<HTMLElement>("[data-copy-status]");
+      let resetTimer: ReturnType<typeof setTimeout>;
+
+      button.addEventListener("click", async () => {
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = button.dataset.copyAnswer!;
+        clearTimeout(resetTimer);
+        if (status) status.textContent = "";
+
+        try {
+          await navigator.clipboard.writeText(url.href);
+          if (status) status.textContent = "Link copied";
+          resetTimer = setTimeout(() => {
+            if (status) status.textContent = "";
+          }, 2500);
+        } catch {
+          if (status) {
+            const link = document.createElement("a");
+            link.href = url.href;
+            link.textContent = "Copy this link manually";
+            link.className = "underline underline-offset-4";
+            status.replaceChildren(link);
+          }
+        }
+      });
+    });
+
+  revealLinkedAnswer();
+  window.addEventListener("hashchange", revealLinkedAnswer);
+  document.addEventListener("astro:page-load", revealLinkedAnswer);
+</script>

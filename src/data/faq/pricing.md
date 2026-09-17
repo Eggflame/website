@@ -1,0 +1,1 @@
+We start with a campaign budget and an indication of expected reach and clicks. We’ll clarify the pricing basis and what is included before you decide to proceed. An estimate of clicks does not itself mean the campaign is priced per click.

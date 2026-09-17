@@ -1,0 +1,1 @@
+Tell us which countries or regions matter to you. We’ll assess how well the available audiences fit your target market and discuss any limitations before you proceed. Creator audiences can span multiple regions, so geographic requirements need to be considered when planning the campaign.

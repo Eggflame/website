@@ -1,0 +1,1 @@
+Share your preferred dates when you first contact us, especially for a launch or event. Timing depends on campaign scope, content formats, and creator availability. We’ll discuss a workable schedule before you move forward.

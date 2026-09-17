@@ -1,0 +1,1 @@
+You can follow the campaign in your brand dashboard and see which creators are involved. Before you move forward, we’ll discuss how reach and clicks will be measured and reported for the proposed campaign formats.
