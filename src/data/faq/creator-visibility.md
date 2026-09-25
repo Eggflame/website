@@ -1,3 +1,3 @@
-We start with your budget and what you want to promote, and provide an indication of expected reach and clicks. We do not send proposals promising specific creators, because availability can change.
+Yes. We’ll propose creators for your campaign based on your goals, target audience, and creator availability. You’ll have an opportunity to flag any serious concerns about a particular creator, and we can adapt the lineup.
 
-Once you decide to move forward, we run the campaign. Your dashboard lets you follow along and see which creators are involved.
+Once the campaign starts, you can follow creator involvement in your dashboard.

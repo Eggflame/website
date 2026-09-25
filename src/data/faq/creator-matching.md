@@ -1,3 +1,3 @@
-We select creators based on campaign fit and availability when we run your campaign. You can share preferences and any restrictions in your brief, but we cannot guarantee a particular creator.
+We propose creators based on audience fit, expertise, and availability. Share your preferences and any restrictions in your brief so we can take them into account.
 
-The starting point is your budget, what you want to promote, and an indication of expected reach and clicks. Creator involvement becomes visible in your dashboard as the campaign runs.
+If your brand has a serious concern about a proposed creator, let us know and we can adapt the lineup. A particular creator’s participation depends on their availability.

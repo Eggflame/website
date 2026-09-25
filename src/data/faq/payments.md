@@ -1,1 +1,1 @@
-We’ll confirm payment terms and timing with you before you commit to a campaign, so you know what is due and when.
+You get an invoice from us for the entire campaign, and we take care of paying all creators involved, so you don’t have to deal with multiple invoices in different currencies or with different tax rates. We handle the entire process.

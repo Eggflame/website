@@ -1,24 +1,24 @@
-import { Content as MinimumBudgetAnswer } from "./faq/minimum-budget.md";
-import { Content as PerformanceTrackingAnswer } from "./faq/performance-tracking.md";
-import { Content as ExpectedResultsAnswer } from "./faq/expected-results.md";
-import { Content as PricingAnswer } from "./faq/pricing.md";
-import { Content as PaymentsAnswer } from "./faq/payments.md";
-import { Content as PreviousResultsAnswer } from "./faq/previous-results.md";
-import { Content as GettingStartedAnswer } from "./faq/getting-started.md";
-import { Content as PilotCampaignAnswer } from "./faq/pilot-campaign.md";
-import { Content as CampaignTimingAnswer } from "./faq/campaign-timing.md";
-import { Content as CampaignFormatsAnswer } from "./faq/campaign-formats.md";
-import { Content as CampaignCoordinationAnswer } from "./faq/campaign-coordination.md";
-import { Content as OwnedMediaAnswer } from "./faq/owned-media.md";
 import { Content as AudienceAnswer } from "./faq/audience.md";
-import { Content as GeographicTargetingAnswer } from "./faq/geographic-targeting.md";
-import { Content as SpecialistAudiencesAnswer } from "./faq/specialist-audiences.md";
 import { Content as AuthenticityAnswer } from "./faq/authenticity.md";
+import { Content as CampaignCoordinationAnswer } from "./faq/campaign-coordination.md";
+import { Content as CampaignFormatsAnswer } from "./faq/campaign-formats.md";
+import { Content as CampaignTimingAnswer } from "./faq/campaign-timing.md";
 import { Content as ContentPlacementAnswer } from "./faq/content-placement.md";
-import { Content as MessagingGuidelinesAnswer } from "./faq/messaging-guidelines.md";
+import { Content as CreatorMatchingAnswer } from "./faq/creator-matching.md";
 import { Content as CreatorTypesAnswer } from "./faq/creator-types.md";
 import { Content as CreatorVisibilityAnswer } from "./faq/creator-visibility.md";
-import { Content as CreatorMatchingAnswer } from "./faq/creator-matching.md";
+import { Content as ExpectedResultsAnswer } from "./faq/expected-results.md";
+import { Content as GeographicTargetingAnswer } from "./faq/geographic-targeting.md";
+import { Content as GettingStartedAnswer } from "./faq/getting-started.md";
+import { Content as MessagingGuidelinesAnswer } from "./faq/messaging-guidelines.md";
+import { Content as MinimumBudgetAnswer } from "./faq/minimum-budget.md";
+import { Content as OwnedMediaAnswer } from "./faq/owned-media.md";
+import { Content as PaymentsAnswer } from "./faq/payments.md";
+import { Content as PerformanceTrackingAnswer } from "./faq/performance-tracking.md";
+import { Content as PilotCampaignAnswer } from "./faq/pilot-campaign.md";
+import { Content as PreviousResultsAnswer } from "./faq/previous-results.md";
+import { Content as PricingAnswer } from "./faq/pricing.md";
+import { Content as SpecialistAudiencesAnswer } from "./faq/specialist-audiences.md";
 
 // Edit answers in the Markdown files above. Links, lists, emphasis, and tables
 // are supported. Categories and question order live here.
@@ -30,12 +30,13 @@ export const faqCategories = [
     questions: [
       {
         id: "minimum-budget",
-        question: "What is the minimum budget required to run a campaign?",
+        question:
+          "What is the minimum budget required to run a campaign with you?",
         Answer: MinimumBudgetAnswer,
       },
       {
         id: "performance-tracking",
-        question: "How is campaign performance tracked?",
+        question: "How is performance being tracked?",
         Answer: PerformanceTrackingAnswer,
       },
       {
@@ -113,7 +114,8 @@ export const faqCategories = [
       },
       {
         id: "specialist-audiences",
-        question: "Can you reach a narrow, highly technical audience?",
+        question:
+          "We target a very narrow, high-end technical profile. Can you cater for that?",
         Answer: SpecialistAudiencesAnswer,
       },
     ],
@@ -129,7 +131,7 @@ export const faqCategories = [
       },
       {
         id: "content-placement",
-        question: "Will I know where my content appears?",
+        question: "Will I know exactly where my content appears?",
         Answer: ContentPlacementAnswer,
       },
       {
@@ -150,7 +152,8 @@ export const faqCategories = [
       },
       {
         id: "creator-visibility",
-        question: "Can we see which creators will be included in our campaign?",
+        question:
+          "Can we see which creators and publications will be included in our campaign?",
         Answer: CreatorVisibilityAnswer,
       },
       {

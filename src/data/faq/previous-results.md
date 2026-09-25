@@ -1,1 +1,3 @@
-[Get in touch](/contact) with details about your product and goals, and ask about relevant campaign examples we can share. Results from another campaign provide context, but do not guarantee the same outcome for yours.
+[Get in touch](/contact) with your product and goals, and we can discuss relevant results from previous campaigns and what they could mean for your plans.
+
+Past results provide useful context, but outcomes vary with the audience, content, and offer.

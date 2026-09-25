@@ -1,3 +1,3 @@
-Share the roles, specialties, seniority, and interests you want to reach. Our focus is AI and software engineering, and we’ll assess the fit with available audiences.
+Tell us the roles, technical specialties, and seniority you need to reach. We’ll assess the fit with our creator network and discuss the available reach before you commit.
 
-A narrower target audience can affect the scale of a campaign. We’ll take that into account when indicating expected reach and clicks for your budget.
+For a specialist product, audience relevance matters more than a creator’s total follower count. We use your brief to propose creators whose expertise and audience match your needs, and explain any limits on the reach we can offer.

@@ -1,5 +1,5 @@
-Tell us your budget, what you want to promote—for example, a product, launch, or event—and who you want to reach. Include your goals and any preferred timing.
+Share your product, target audience, and budget, along with your goals and any preferred timing.
 
-We’ll give you an indication of expected reach and clicks for that budget. Once you decide to move forward, we run the campaign, and you can follow along in your dashboard and see which creators are involved.
+We’ll discuss a suitable campaign, propose creators, and provide an estimate of expected reach and clicks. We’ll confirm the scope and schedule before you commit, then handle campaign coordination and creator payments.
 
-[Contact us](/contact) to get started.
+You can start with a single campaign, with no long-term commitment. [Discuss your campaign](/contact).

@@ -1,1 +1,1 @@
-Tell us which countries or regions matter to you. We’ll assess how well the available audiences fit your target market and discuss any limitations before you proceed. Creator audiences can span multiple regions, so geographic requirements need to be considered when planning the campaign.
+To a limited extent. Almost all of our creators have a global reach, with audiences across many countries. Russia and China tend to be less represented, while the USA, Europe, and India are represented very well.

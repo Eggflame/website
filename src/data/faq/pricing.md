@@ -1,1 +1,3 @@
-We start with a campaign budget and an indication of expected reach and clicks. We’ll clarify the pricing basis and what is included before you decide to proceed. An estimate of clicks does not itself mean the campaign is priced per click.
+We use fixed campaign rates. Before you commit, we provide an estimate of expected impressions and clicks so you can assess the proposed campaign against your goals.
+
+Your proposal sets out the agreed scope and price. Performance estimates help you plan; they are not guaranteed results or a pay-per-click pricing model.

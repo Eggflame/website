@@ -1,3 +1,3 @@
-Our network reaches software engineers, AI practitioners, data scientists, builders, and technical decision-makers. We focus on audiences whose interests and expertise are relevant to what you want to promote.
+Our network reaches audiences across AI, data, and software engineering, including data scientists, software engineers, students, senior practitioners, and technical decision-makers.
 
-Explore our [media kit](/mediakit) for more about the network.
+We select creators for the audience you want to reach. Share your product and ideal customer profile so we can assess the fit and propose relevant creators.

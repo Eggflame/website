@@ -1,1 +1,0 @@
-Once you move forward with a campaign, your brand dashboard lets you follow along and see which creators are involved. We start by discussing your budget, what you want to promote, and an indication of expected reach and clicks.
