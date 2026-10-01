@@ -3,40 +3,40 @@ import { Icon } from "astro-icon/components";
 
 const comparisons = [
   {
-    category: "Authority and Trust",
+    category: "Authenticity and Trust",
     creator:
-      "Your product, introduced by a technical voice people already follow.",
-    ads: "Your brand needs to earn attention and credibility from the first impression.",
+      "Leverage authenticity and trust",
+    ads: "NA",
   },
   {
     category: "Reach",
     creator:
-      "Communities built around engineering and AI.",
-    ads: "Depends on the platform's targeting options and your campaign setup.",
+      "Organic",
+    ads: "Paid",
   },
   {
     category: "Cost",
     creator:
-      "Affordable.",
-    ads: "Expensive.",
+      "Affordable",
+    ads: "Expensive (Avg. CPM for LinkedIn Ads is $33.80)",
   },
   {
     category: "Audience Experience",
     creator:
-      "Positive.",
-    ads: "Negative.",
+      "Positive",
+    ads: "Negative",
   },
   {
     category: "Human Connection",
     creator:
-      "Connect through Creator.",
-    ads: "Lacks connection.",
+      "Connect through Creator",
+    ads: "Lacks connection",
   },
   {
-    category: "Beyond the campaign",
+    category: "Storytelling Potential",
     creator:
-      "Keeps being discovered, watched, and shared.",
-    ads: "Depends on money being spent after the campaign.",
+      "Massive",
+    ads: "Limited",
   },
 ];
 ---
@@ -79,20 +79,17 @@ const comparisons = [
               scope="col"
               class="w-1/4 bg-gray-50 p-6 font-medium text-gray-500 dark:bg-gray-950 dark:text-gray-400"
             >
-              What matters
+              <!-- Category -->
             </th>
             <th
               scope="col"
               class="w-[40%] bg-gray-900 p-6 text-white dark:bg-gray-950"
             >
               <span class="block text-lg font-semibold">Creator marketing</span>
-              <span class="mt-1 block text-sm font-normal text-gray-300"
-                >Built on expertise and trust</span
-              >
             </th>
             <th
               scope="col"
-              class="bg-gray-50 p-6 text-lg font-semibold text-gray-600 dark:bg-gray-950 dark:text-gray-300"
+              class="bg-gray-900 p-6 text-white dark:bg-gray-950"
             >
               Paid ads
             </th>
@@ -114,8 +111,8 @@ const comparisons = [
                   </span>
                   <div class="flex items-start gap-3">
                     <Icon
-                      name="tabler:check"
-                      class="mt-0.5 hidden h-5 w-5 shrink-0 text-[#c53b12] md:block dark:text-orange-300"
+                      name="tabler:circle-check"
+                      class="mt-0.5 h-5 w-5 shrink-0 text-green-600 dark:text-green-400"
                       aria-hidden="true"
                     />
                     <span class="leading-relaxed text-gray-900 dark:text-gray-100">
@@ -127,9 +124,16 @@ const comparisons = [
                   <span class="mb-3 block text-xs font-semibold uppercase tracking-wide text-gray-500 md:hidden dark:text-gray-400">
                     Paid ads
                   </span>
-                  <span class="leading-relaxed text-gray-500 dark:text-gray-400">
-                    {ads}
-                  </span>
+                  <div class="flex items-start gap-3">
+                    <Icon
+                      name="tabler:circle-x"
+                      class="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                      aria-hidden="true"
+                    />
+                    <span class="leading-relaxed text-gray-500 dark:text-gray-400">
+                      {ads}
+                    </span>
+                  </div>
                 </td>
               </tr>
             ))
