@@ -1,0 +1,150 @@
+---
+import { Icon } from "astro-icon/components";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE } from "../config/site.mjs";
+import useCases from "../data/use-cases.json";
+import Layout from "../layouts/Layout.astro";
+
+const platformIcons: Record<string, string> = {
+  Newsletters: "tabler:mail",
+  LinkedIn: "tabler:brand-linkedin",
+};
+---
+
+<Layout
+  title={`Use Cases | ${SITE.title}`}
+  description="Explore creator-led campaigns connecting developer-tool brands with Python and AI engineers."
+  noindex
+>
+  <Header />
+
+  <main id="main-content">
+    <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
+      <p
+        class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400"
+      >
+        Use cases
+      </p>
+      <h1
+        class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100"
+      >
+        Technical audiences. Meaningful results.
+      </h1>
+      <p
+        class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300"
+      >
+        See how brands reach developers and AI engineers through trusted
+        creators and publications.
+      </p>
+
+      <div class="mt-16 md:mt-20 space-y-8">
+        {
+          useCases.map((useCase, index) => (
+            <article
+              aria-labelledby={`use-case-${index + 1}`}
+              class="rounded-3xl border border-gray-200 bg-white overflow-hidden dark:border-gray-800 dark:bg-gray-900"
+            >
+              <div class="p-6 md:p-10">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 dark:text-gray-400">
+                    Campaign {String(index + 1).padStart(2, "0")}
+                  </p>
+                  {!useCase.client && (
+                    <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                      Details coming soon
+                    </span>
+                  )}
+                </div>
+                <h2
+                  id={`use-case-${index + 1}`}
+                  class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 dark:text-gray-100"
+                >
+                  {useCase.title}
+                </h2>
+                <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
+                  {[
+                    ["Client / brand", useCase.client],
+                    ["Product type", useCase.productType],
+                    ["Campaign goals", useCase.campaignGoals],
+                    ["Target audience", useCase.targetAudience],
+                    ["Involved creators / publications", useCase.creators],
+                  ].map(([label, value]) => (
+                    <div>
+                      <dt class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+                        {label}
+                      </dt>
+                      <dd class="font-medium text-gray-900 dark:text-gray-100">
+                        {value ?? "To be added"}
+                      </dd>
+                    </div>
+                  ))}
+                  <div>
+                    <dt class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+                      Platforms
+                    </dt>
+                    <dd class="flex flex-wrap gap-x-4 gap-y-2 font-medium text-gray-900 dark:text-gray-100">
+                      {useCase.platforms
+                        ? useCase.platforms.split(",").map((platform) => (
+                            <span class="inline-flex items-center gap-2">
+                              {platformIcons[platform.trim()] && (
+                                <Icon
+                                  name={platformIcons[platform.trim()]}
+                                  class="w-5 h-5 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {platform.trim()}
+                            </span>
+                          ))
+                        : "To be added"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <dl class="grid grid-cols-2 gap-6 border-t border-gray-200 bg-gray-50 p-6 md:px-10 md:py-8 dark:border-gray-800 dark:bg-gray-950">
+                {[
+                  ["Impressions", useCase.impressions],
+                  ["Clicks", useCase.clicks],
+                ].map(([label, value]) => (
+                  <div class="flex flex-col gap-2">
+                    <dt class="text-sm text-gray-600 dark:text-gray-300">
+                      {label}
+                    </dt>
+                    <dd class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                      {value ?? (
+                        <span class="text-lg font-medium tracking-normal text-gray-500 dark:text-gray-400">
+                          To be added
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+
+      <section
+        class="mt-16 md:mt-20 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:ring-1 dark:ring-gray-700"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-5">
+          Reach the right audience for your product
+        </h2>
+        <p class="text-lg text-gray-300 leading-relaxed max-w-2xl">
+          Tell us about your goals and we’ll help you find the right creators,
+          publications, and platforms for your next campaign.
+        </p>
+        <a
+          href="/contact"
+          class="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+        >
+          Discuss your campaign
+        </a>
+      </section>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

@@ -15,6 +15,8 @@ export default defineConfig({
     icon(),
     mdx(),
     sitemap({
+      filter: (page) =>
+        new URL(page).pathname.replace(/\/$/, "") !== "/use-cases",
       changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date(),
