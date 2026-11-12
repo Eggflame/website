@@ -43,77 +43,57 @@ const platformIcons: Record<string, string> = {
           useCases.map((useCase, index) => (
             <article
               aria-labelledby={`use-case-${index + 1}`}
-              class="rounded-3xl border border-gray-200 bg-white overflow-hidden dark:border-gray-800 dark:bg-gray-900"
+              class="rounded-3xl border border-gray-200 bg-white p-6 md:p-10 dark:border-gray-700 dark:bg-gray-900"
             >
-              <div class="p-6 md:p-10">
-                <div class="flex flex-wrap items-center gap-3 mb-4">
-                  <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 dark:text-gray-400">
-                    Campaign {String(index + 1).padStart(2, "0")}
-                  </p>
-                  {!useCase.client && (
-                    <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-                      Details coming soon
-                    </span>
-                  )}
+              <header class="grid gap-6 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-8">
+                <div class="flex items-center gap-3 sm:min-h-24 sm:border-r sm:border-gray-200 sm:pr-8 dark:sm:border-gray-700">
+                  <Icon
+                    name="tabler:building"
+                    class="h-10 w-10 shrink-0 text-orange-600 dark:text-orange-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                      Campaign {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p class="mt-1 font-semibold text-gray-900 dark:text-gray-100">
+                      {useCase.client ?? "Brand to be announced"}
+                    </p>
+                  </div>
                 </div>
                 <h2
                   id={`use-case-${index + 1}`}
-                  class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 dark:text-gray-100"
+                  class="text-2xl md:text-3xl font-bold leading-tight text-gray-900 dark:text-gray-100"
                 >
                   {useCase.title}
                 </h2>
-                <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
-                  {[
-                    ["Client / brand", useCase.client],
-                    ["Product type", useCase.productType],
-                    ["Campaign goals", useCase.campaignGoals],
-                    ["Target audience", useCase.targetAudience],
-                    ["Involved creators / publications", useCase.creators],
-                  ].map(([label, value]) => (
-                    <div>
-                      <dt class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                        {label}
-                      </dt>
-                      <dd class="font-medium text-gray-900 dark:text-gray-100">
-                        {value ?? "To be added"}
-                      </dd>
-                    </div>
-                  ))}
-                  <div>
-                    <dt class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                      Platforms
-                    </dt>
-                    <dd class="flex flex-wrap gap-x-4 gap-y-2 font-medium text-gray-900 dark:text-gray-100">
-                      {useCase.platforms
-                        ? useCase.platforms.split(",").map((platform) => (
-                            <span class="inline-flex items-center gap-2">
-                              {platformIcons[platform.trim()] && (
-                                <Icon
-                                  name={platformIcons[platform.trim()]}
-                                  class="w-5 h-5 shrink-0"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              {platform.trim()}
-                            </span>
-                          ))
-                        : "To be added"}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-              <dl class="grid grid-cols-2 gap-6 border-t border-gray-200 bg-gray-50 p-6 md:px-10 md:py-8 dark:border-gray-800 dark:bg-gray-950">
+              </header>
+
+              <p class="mt-8 text-lg sm:text-xl leading-relaxed text-gray-600 dark:text-gray-300">
+                {useCase.description ?? "Campaign details coming soon."}
+              </p>
+              <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                <span class="font-semibold">Goals:</span>{" "}
+                {useCase.campaignGoals ?? "To be added"}
+              </p>
+
+              <dl class="my-8 grid grid-cols-2 divide-x divide-gray-200 border-y border-gray-200 py-7 dark:divide-gray-700 dark:border-gray-700">
                 {[
-                  ["Impressions", useCase.impressions],
-                  ["Clicks", useCase.clicks],
-                ].map(([label, value]) => (
-                  <div class="flex flex-col gap-2">
-                    <dt class="text-sm text-gray-600 dark:text-gray-300">
+                  ["Impressions", useCase.impressions, "tabler:eye"],
+                  ["Clicks", useCase.clicks, "tabler:pointer"],
+                ].map(([label, value, icon]) => (
+                  <div class="flex flex-col items-center gap-2 px-3 text-center">
+                    <Icon
+                      name={icon!}
+                      class="mb-1 h-8 w-8 text-orange-600 dark:text-orange-400"
+                      aria-hidden="true"
+                    />
+                    <dt class="order-2 text-sm sm:text-base text-gray-600 dark:text-gray-300">
                       {label}
                     </dt>
                     <dd class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
                       {value ?? (
-                        <span class="text-lg font-medium tracking-normal text-gray-500 dark:text-gray-400">
+                        <span class="text-base font-medium tracking-normal text-gray-500 dark:text-gray-400">
                           To be added
                         </span>
                       )}
@@ -121,6 +101,35 @@ const platformIcons: Record<string, string> = {
                   </div>
                 ))}
               </dl>
+
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                Creators / publications involved
+              </h3>
+              <div class="mt-5 flex flex-wrap items-center gap-4">
+                <div class="flex h-20 min-w-20 flex-col items-center justify-center rounded-2xl border border-gray-200 px-4 dark:border-gray-700">
+                  <span class="text-2xl font-bold text-gray-900 dark:text-gray-100">
+                    {useCase.creators ?? "—"}
+                  </span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400">
+                    {useCase.creators ? "involved" : "Coming soon"}
+                  </span>
+                </div>
+                {useCase.platforms &&
+                  useCase.platforms.split(",").map((platform) => (
+                    <div class="flex h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-gray-200 px-4 dark:border-gray-700">
+                      {platformIcons[platform.trim()] && (
+                        <Icon
+                          name={platformIcons[platform.trim()]}
+                          class="h-7 w-7 text-orange-600 dark:text-orange-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span class="text-xs font-medium text-gray-600 dark:text-gray-300">
+                        {platform.trim()}
+                      </span>
+                    </div>
+                  ))}
+              </div>
             </article>
           ))
         }
