@@ -1,4 +1,8 @@
 ---
+import { Input } from "./ui/input";
+import { Textarea } from "./ui/textarea";
+import { Label } from "./ui/label";
+import { Button } from "./ui/button";
 import { SITE } from "../config/site.mjs";
 
 // Web3Forms integration
@@ -15,11 +19,9 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
   method="POST"
 >
   <!-- Web3Forms Access Key (hidden) -->
-  {
-    web3formsAccessKey && (
-      <input type="hidden" name="access_key" value={web3formsAccessKey} />
-    )
-  }
+  {web3formsAccessKey && (
+    <input type="hidden" name="access_key" value={web3formsAccessKey} />
+  )}
 
   <!-- Web3Forms Subject (optional) -->
   <input type="hidden" name="subject" value="New Contact Form Submission" />
@@ -59,323 +61,188 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
 
   <!-- Name Field -->
   <div>
-    <label
-      for="name"
-      class="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-    >
-      Name <span class="text-red-600 dark:text-red-400" aria-label="required"
-        >*</span
-      >
-    </label>
-    <input
+    <Label htmlFor="name" className="mb-2 text-sm font-medium">
+      Name{" "}
+      <span class="text-red-600 dark:text-red-400" aria-label="required">
+        *
+      </span>
+    </Label>
+    <Input
       type="text"
       id="name"
       name="from_name"
-      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none transition-colors dark:border-gray-700 dark:focus:ring-orange-300 dark:focus:border-gray-300"
+      className="w-full rounded-xl px-4 py-3 h-12"
       required
       aria-required="true"
       aria-describedby="name-error"
-      autocomplete="name"
+      autoComplete="name"
     />
     <span
       id="name-error"
       class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
       role="alert"
-      aria-live="polite"></span>
+      aria-live="polite"
+    ></span>
   </div>
 
   <!-- Email Field -->
   <div>
-    <label
-      for="email"
-      class="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-    >
-      Email <span class="text-red-600 dark:text-red-400" aria-label="required"
-        >*</span
-      >
-    </label>
-    <input
+    <Label htmlFor="email" className="mb-2 text-sm font-medium">
+      Email{" "}
+      <span class="text-red-600 dark:text-red-400" aria-label="required">
+        *
+      </span>
+    </Label>
+    <Input
       type="email"
       id="email"
       name="from_email"
-      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none transition-colors dark:border-gray-700 dark:focus:ring-orange-300 dark:focus:border-gray-300"
+      className="w-full rounded-xl px-4 py-3 h-12"
       required
       aria-required="true"
       aria-describedby="email-error"
-      autocomplete="email"
+      autoComplete="email"
     />
     <span
       id="email-error"
       class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
       role="alert"
-      aria-live="polite"></span>
+      aria-live="polite"
+    ></span>
   </div>
 
   <!-- Message Field -->
   <div>
-    <label
-      for="message"
-      class="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-    >
-      Message <span class="text-red-600 dark:text-red-400" aria-label="required"
-        >*</span
-      >
-    </label>
-    <textarea
+    <Label htmlFor="message" className="mb-2 text-sm font-medium">
+      Message{" "}
+      <span class="text-red-600 dark:text-red-400" aria-label="required">
+        *
+      </span>
+    </Label>
+    <Textarea
       id="message"
       name="message"
-      rows="6"
-      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none transition-colors resize-none dark:border-gray-700 dark:focus:ring-orange-300 dark:focus:border-gray-300"
+      rows={6}
+      className="w-full rounded-xl px-4 py-3 min-h-40 resize-y"
       required
       aria-required="true"
-      aria-describedby="message-error"></textarea>
+      aria-describedby="message-error"
+    />
     <span
       id="message-error"
       class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
       role="alert"
-      aria-live="polite"></span>
+      aria-live="polite"
+    ></span>
   </div>
 
   <!-- Submit Button -->
-  <button
-    type="submit"
-    id="submit-button"
-    class="w-full px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-orange-300 dark:focus-visible:ring-offset-gray-900"
-  >
+  <Button type="submit" id="submit-button" className="h-12 w-full rounded-xl">
     <span id="submit-text">Send Message</span>
-    <span id="submit-loading" class="hidden">Sending...</span>
-  </button>
+    <span id="submit-loading" class="hidden">
+      Sending...
+    </span>
+  </Button>
 </form>
 
 <script>
+  import {
+    validateEmail,
+    validateName,
+    validateMessage,
+  } from "../utils/validation";
+
   const form = document.getElementById("contact-form") as HTMLFormElement;
-  const submitButton = document.getElementById(
-    "submit-button",
-  ) as HTMLButtonElement;
-  const submitText = document.getElementById("submit-text") as HTMLSpanElement;
-  const submitLoading = document.getElementById(
-    "submit-loading",
-  ) as HTMLSpanElement;
-  const successMessage = document.getElementById(
-    "success-message",
-  ) as HTMLDivElement;
-  const errorMessage = document.getElementById(
-    "error-message",
-  ) as HTMLDivElement;
-  const errorText = document.getElementById(
-    "error-text",
-  ) as HTMLParagraphElement;
+  const submitButton = form.querySelector<HTMLButtonElement>("#submit-button")!;
+  const submitText = form.querySelector<HTMLElement>("#submit-text")!;
+  const submitLoading = form.querySelector<HTMLElement>("#submit-loading")!;
+  const successMessage = form.querySelector<HTMLElement>("#success-message")!;
+  const errorMessage = form.querySelector<HTMLElement>("#error-message")!;
+  const errorText = form.querySelector<HTMLElement>("#error-text")!;
 
-  // Field elements
-  const nameInput = document.getElementById("name") as HTMLInputElement;
-  const emailInput = document.getElementById("email") as HTMLInputElement;
-  const messageInput = document.getElementById(
-    "message",
-  ) as HTMLTextAreaElement;
-  const nameError = document.getElementById("name-error") as HTMLSpanElement;
-  const emailError = document.getElementById("email-error") as HTMLSpanElement;
-  const messageError = document.getElementById(
-    "message-error",
-  ) as HTMLSpanElement;
+  const fields = [
+    { id: "name", validate: validateName },
+    { id: "email", validate: validateEmail },
+    { id: "message", validate: validateMessage },
+  ].map(({ id, validate }) => ({
+    input: form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      `#${id}`,
+    )!,
+    error: form.querySelector<HTMLElement>(`#${id}-error`)!,
+    validate,
+  }));
 
-  // Validation functions
-  function validateEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+  function validateField({ input, error, validate }: (typeof fields)[number]) {
+    const result = validate(input.value.trim());
+    input.setAttribute("aria-invalid", String(!result.isValid));
+    input.classList.toggle("border-red-500", !result.isValid);
+    error.textContent = result.error || "";
+    error.classList.toggle("hidden", result.isValid);
+    return result.isValid;
   }
 
-  function showFieldError(
-    field: HTMLInputElement | HTMLTextAreaElement,
-    errorElement: HTMLSpanElement,
-    message: string,
-  ) {
-    field.setAttribute("aria-invalid", "true");
-    field.classList.add("border-red-500");
-    errorElement.textContent = message;
-    errorElement.classList.remove("hidden");
-  }
-
-  function clearFieldError(
-    field: HTMLInputElement | HTMLTextAreaElement,
-    errorElement: HTMLSpanElement,
-  ) {
-    field.setAttribute("aria-invalid", "false");
-    field.classList.remove("border-red-500");
-    errorElement.classList.add("hidden");
-    errorElement.textContent = "";
-  }
-
-  function hideAllMessages() {
-    successMessage.classList.add("hidden");
-    errorMessage.classList.add("hidden");
-  }
+  fields.forEach((field) => {
+    field.input.addEventListener("blur", () => validateField(field));
+  });
 
   function setLoading(loading: boolean) {
     submitButton.disabled = loading;
-    if (loading) {
-      submitText.classList.add("hidden");
-      submitLoading.classList.remove("hidden");
-    } else {
-      submitText.classList.remove("hidden");
-      submitLoading.classList.add("hidden");
-    }
+    submitText.classList.toggle("hidden", loading);
+    submitLoading.classList.toggle("hidden", !loading);
   }
 
-  // Real-time validation
-  nameInput.addEventListener("blur", () => {
-    const value = nameInput.value.trim();
-    if (!value) {
-      showFieldError(nameInput, nameError, "Name is required");
-    } else if (value.length < 2) {
-      showFieldError(
-        nameInput,
-        nameError,
-        "Name must be at least 2 characters",
-      );
-    } else {
-      clearFieldError(nameInput, nameError);
-    }
-  });
-
-  emailInput.addEventListener("blur", () => {
-    const value = emailInput.value.trim();
-    if (!value) {
-      showFieldError(emailInput, emailError, "Email is required");
-    } else if (!validateEmail(value)) {
-      showFieldError(
-        emailInput,
-        emailError,
-        "Please enter a valid email address",
-      );
-    } else {
-      clearFieldError(emailInput, emailError);
-    }
-  });
-
-  messageInput.addEventListener("blur", () => {
-    const value = messageInput.value.trim();
-    if (!value) {
-      showFieldError(messageInput, messageError, "Message is required");
-    } else if (value.length < 10) {
-      showFieldError(
-        messageInput,
-        messageError,
-        "Message must be at least 10 characters",
-      );
-    } else {
-      clearFieldError(messageInput, messageError);
-    }
-  });
-
-  // Check if Web3Forms access key is configured
-  const accessKeyInput = form.querySelector(
-    'input[name="access_key"]',
-  ) as HTMLInputElement;
-  const hasAccessKey = accessKeyInput && accessKeyInput.value.trim() !== "";
-
-  if (!hasAccessKey) {
-    // Show warning if access key is not configured
-    const warningDiv = document.createElement("div");
-    warningDiv.className =
-      "p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-sm dark:bg-yellow-950 dark:border-yellow-900 dark:text-yellow-200";
-    warningDiv.innerHTML = `
-      <p class="font-medium mb-1">⚠️ Web3Forms not configured</p>
-      <p>Please add your Web3Forms access key to <code class="bg-yellow-100 px-1 rounded dark:bg-yellow-900">src/config/site.mjs</code>. Get your key from <a href="https://web3forms.com" target="_blank" rel="noopener noreferrer" class="underline">web3forms.com</a></p>
-    `;
-    form.insertBefore(warningDiv, form.firstChild);
+  function showMessage(element: HTMLElement) {
+    element.classList.remove("hidden");
+    element.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+      block: "nearest",
+    });
   }
 
-  // Form submission
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    hideAllMessages();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+    successMessage.classList.add("hidden");
+    errorMessage.classList.add("hidden");
 
-    // Check if access key is configured
-    if (!hasAccessKey) {
+    const accessKey = form.querySelector<HTMLInputElement>(
+      'input[name="access_key"]',
+    );
+    if (!accessKey?.value.trim()) {
       errorText.textContent =
         "Form is not configured. Please contact the site administrator.";
-      errorMessage.classList.remove("hidden");
-      errorMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showMessage(errorMessage);
       return;
     }
 
-    // Clear previous errors
-    clearFieldError(nameInput, nameError);
-    clearFieldError(emailInput, emailError);
-    clearFieldError(messageInput, messageError);
-
-    // Validate all fields
-    let isValid = true;
-
-    if (!nameInput.value.trim()) {
-      showFieldError(nameInput, nameError, "Name is required");
-      isValid = false;
-    }
-
-    if (!emailInput.value.trim()) {
-      showFieldError(emailInput, emailError, "Email is required");
-      isValid = false;
-    } else if (!validateEmail(emailInput.value.trim())) {
-      showFieldError(
-        emailInput,
-        emailError,
-        "Please enter a valid email address",
-      );
-      isValid = false;
-    }
-
-    if (!messageInput.value.trim()) {
-      showFieldError(messageInput, messageError, "Message is required");
-      isValid = false;
-    } else if (messageInput.value.trim().length < 10) {
-      showFieldError(
-        messageInput,
-        messageError,
-        "Message must be at least 10 characters",
-      );
-      isValid = false;
-    }
-
-    if (!isValid) {
-      // Focus first error field
-      const firstError = form.querySelector(
-        '[aria-invalid="true"]',
-      ) as HTMLElement;
-      if (firstError) {
-        firstError.focus();
-      }
+    // Validate every field, using exactly the same rules as blur validation.
+    const invalidFields = fields.filter((field) => !validateField(field));
+    if (invalidFields.length) {
+      invalidFields[0].input.focus();
       return;
     }
 
-    // Submit form to Web3Forms
     setLoading(true);
-
     try {
-      const formData = new FormData(form);
-
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(form.action, {
         method: "POST",
-        body: formData,
+        body: new FormData(form),
       });
-
       const data = await response.json();
-
       if (response.ok && data.success) {
-        successMessage.classList.remove("hidden");
         form.reset();
-        // Scroll to success message
-        successMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showMessage(successMessage);
       } else {
         errorText.textContent =
           data.message || "Failed to send message. Please try again.";
-        errorMessage.classList.remove("hidden");
-        errorMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showMessage(errorMessage);
       }
-    } catch (error) {
+    } catch {
       errorText.textContent =
         "Network error. Please check your connection and try again.";
-      errorMessage.classList.remove("hidden");
-      errorMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showMessage(errorMessage);
     } finally {
       setLoading(false);
     }

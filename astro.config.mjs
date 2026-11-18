@@ -2,7 +2,6 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import icon from "astro-icon";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { SITE } from "./src/config/site.mjs";
@@ -13,7 +12,6 @@ export default defineConfig({
   integrations: [
     react(),
     icon(),
-    mdx(),
     sitemap({
       filter: (page) =>
         new URL(page).pathname.replace(/\/$/, "") !== "/use-cases",

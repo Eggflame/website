@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -63,4 +64,144 @@ h6 {
 
 [data-theme="dark"] :is(input, textarea)[aria-invalid="true"] {
   border-color: var(--color-red-400);
+}
+
+/* Shared shadcn tokens, matched to Eggflame's existing theme switcher. */
+:root {
+  --background: #faf9f6;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --primary: #c53b12;
+  --primary-foreground: #ffffff;
+  --secondary: #ffedd5;
+  --secondary-foreground: #9a3412;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --accent: #fff0db;
+  --accent-foreground: #9a3412;
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #c53b12;
+  --destructive: #dc2626;
+  --radius: 0.75rem;
+}
+[data-theme="dark"] {
+  --background: #111318;
+  --foreground: #f3f4f6;
+  --card: #181b22;
+  --card-foreground: #f3f4f6;
+  --primary: #ffdf64;
+  --primary-foreground: #111827;
+  --secondary: #38251d;
+  --secondary-foreground: #fed7aa;
+  --muted: #1f2937;
+  --muted-foreground: #d1d5db;
+  --accent: #38251d;
+  --accent-foreground: #fed7aa;
+  --border: #374151;
+  --input: #4b5563;
+  --ring: #fdba74;
+  --destructive: #f87171;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+@layer base {
+  [data-slot] {
+    border-color: var(--border);
+  }
+}
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: entrance 650ms ease-out both;
+  }
+  .hero-enter-delayed {
+    animation: entrance 650ms 120ms ease-out both;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* FAQ motion follows user interaction; native details still works without JS. */
+.faq-item {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.faq-item:hover {
+  border-color: color-mix(in srgb, var(--ring) 35%, var(--border));
+}
+.faq-item[data-expanded="true"],
+.faq-item:not([data-expanded])[open] {
+  border-color: color-mix(in srgb, var(--ring) 45%, var(--border));
+  box-shadow: 0 4px 16px -12px color-mix(in srgb, var(--ring) 40%, transparent);
+}
+.faq-trigger {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+.faq-trigger:hover,
+.faq-trigger:focus-visible {
+  color: var(--primary);
+}
+.faq-trigger:active {
+  background-color: var(--accent);
+}
+.faq-chevron {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease;
+}
+.faq-item[data-expanded="true"] .faq-chevron,
+.faq-item:not([data-expanded])[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"]:active {
+    transform: scale(0.98);
+  }
 }

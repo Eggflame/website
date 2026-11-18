@@ -1,173 +1,143 @@
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
 import ScrollReveal from "../components/ScrollReveal.tsx";
 import { SITE } from "../config/site.mjs";
 import mediaKit from "../data/media-kit.json";
-import Layout from "../layouts/Layout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 
 const { metrics } = mediaKit;
 ---
 
-<Layout
+<SiteLayout
   title={`Media Kit | ${SITE.title}`}
   description="Eggflame Media Kit – reach millions of developers and AI professionals through trusted creators."
   canonicalURL={`${SITE.url}/mediakit`}
 >
-  <Header />
+  <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
+    <ScrollReveal client:idle>
+      <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400">
+        Media Kit
+      </p>
+    </ScrollReveal>
 
-  <main id="main-content" role="main">
-    <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
-      <ScrollReveal client:idle>
-        <p
-          class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400"
-        >
-          Media Kit
-        </p>
-      </ScrollReveal>
+    <ScrollReveal client:load delay={0.05}>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100">
+        Reach millions of developers through trusted creators
+      </h1>
+    </ScrollReveal>
 
-      <ScrollReveal client:load delay={0.05}>
-        <h1
-          class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100"
-        >
-          Reach millions of developers through trusted creators
-        </h1>
-      </ScrollReveal>
+    <ScrollReveal client:load delay={0.1}>
+      <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300">
+        Eggflame is a network of top-performing creators in AI and software
+        engineering, reaching millions of developers across YouTube, LinkedIn,
+        X, and newsletters.
+      </p>
+    </ScrollReveal>
 
-      <ScrollReveal client:load delay={0.1}>
-        <p
-          class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300"
-        >
-          Eggflame is a network of top-performing creators in AI and software
-          engineering, reaching millions of developers across YouTube, LinkedIn,
-          X, and newsletters.
-        </p>
-      </ScrollReveal>
+    <ScrollReveal client:load delay={0.15}>
+      <section class="pt-24 md:pt-28">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 dark:text-gray-100">
+          Network reach
+        </h2>
 
-      <ScrollReveal client:load delay={0.15}>
-        <section class="pt-24 md:pt-28">
-          <h2
-            class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 dark:text-gray-100"
-          >
-            Network reach
-          </h2>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {
-              metrics.map((metric) => (
-                <div>
-                  <p class="text-4xl font-bold text-gray-900 dark:text-gray-100">
-                    {metric.value}
-                  </p>
-                  <p class="text-gray-600 dark:text-gray-300">{metric.label}</p>
-                </div>
-              ))
-            }
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal client:load delay={0.3}>
-        <section class="pt-24 md:pt-28">
-          <h2
-            class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 dark:text-gray-100"
-          >
-            Example creator profiles
-          </h2>
-
-          <div class="grid md:grid-cols-2 gap-6">
-            <div
-              class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800"
-            >
-              <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                Educator · Machine Learning
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          {metrics.map((metric) => (
+            <div>
+              <p class="text-4xl font-bold text-gray-900 dark:text-gray-100">
+                {metric.value}
               </p>
-              <p class="text-gray-700 mb-4 dark:text-gray-300">
-                MLOps, machine learning, and data science content.
-              </p>
-              <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
-                <li>LinkedIn: 70K</li>
-                <li>Newsletter: 15K</li>
-              </ul>
+              <p class="text-gray-600 dark:text-gray-300">{metric.label}</p>
             </div>
+          ))}
+        </div>
+      </section>
+    </ScrollReveal>
 
-            <div
-              class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800"
-            >
-              <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                Professor · AI / Machine Learning
-              </p>
-              <p class="text-gray-700 mb-4 dark:text-gray-300">
-                Academic creator producing AI content.
-              </p>
-              <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
-                <li>LinkedIn: 80K</li>
-                <li>YouTube: 15K</li>
-                <li>Newsletter: 30K</li>
-              </ul>
-            </div>
+    <ScrollReveal client:load delay={0.3}>
+      <section class="pt-24 md:pt-28">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 dark:text-gray-100">
+          Example creator profiles
+        </h2>
 
-            <div
-              class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800"
-            >
-              <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                Data Scientist · AI / Python
-              </p>
-              <p class="text-gray-700 mb-4 dark:text-gray-300">
-                Content on data science, AI, and Python.
-              </p>
-              <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
-                <li>LinkedIn: 50K</li>
-                <li>Newsletter: 10K</li>
-              </ul>
-            </div>
-
-            <div
-              class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800"
-            >
-              <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
-                Software Engineer · Python
-              </p>
-              <p class="text-gray-700 mb-4 dark:text-gray-300">
-                Software engineering and Python-focused content.
-              </p>
-              <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
-                <li>LinkedIn: 1M</li>
-                <li>YouTube: 1.25M</li>
-                <li>Newsletter: 1M+</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal client:load delay={0.35}>
-        <section class="pt-24 md:pt-28">
-          <div
-            class="rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-700"
-          >
-            <h2 class="text-3xl md:text-4xl font-bold mb-5">
-              Ready to run a campaign?
-            </h2>
-
-            <p class="text-lg text-gray-300 leading-relaxed max-w-2xl">
-              We are currently working with a limited number of partners. Reach
-              out to discuss your campaign.
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
+            <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+              Educator · Machine Learning
             </p>
-
-            <div class="mt-8 md:mt-10">
-              <a
-                href="mailto:reach@eggflame.com"
-                class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-              >
-                Contact us at reach@eggflame.com
-              </a>
-            </div>
+            <p class="text-gray-700 mb-4 dark:text-gray-300">
+              MLOps, machine learning, and data science content.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
+              <li>LinkedIn: 70K</li>
+              <li>Newsletter: 15K</li>
+            </ul>
           </div>
-        </section>
-      </ScrollReveal>
-    </section>
-  </main>
 
-  <Footer />
-</Layout>
+          <div class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
+            <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+              Professor · AI / Machine Learning
+            </p>
+            <p class="text-gray-700 mb-4 dark:text-gray-300">
+              Academic creator producing AI content.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
+              <li>LinkedIn: 80K</li>
+              <li>YouTube: 15K</li>
+              <li>Newsletter: 30K</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
+            <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+              Data Scientist · AI / Python
+            </p>
+            <p class="text-gray-700 mb-4 dark:text-gray-300">
+              Content on data science, AI, and Python.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
+              <li>LinkedIn: 50K</li>
+              <li>Newsletter: 10K</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
+            <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">
+              Software Engineer · Python
+            </p>
+            <p class="text-gray-700 mb-4 dark:text-gray-300">
+              Software engineering and Python-focused content.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 dark:text-gray-300">
+              <li>LinkedIn: 1M</li>
+              <li>YouTube: 1.25M</li>
+              <li>Newsletter: 1M+</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </ScrollReveal>
+
+    <ScrollReveal client:load delay={0.35}>
+      <section class="pt-24 md:pt-28">
+        <div class="rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-700">
+          <h2 class="text-3xl md:text-4xl font-bold mb-5">
+            Ready to run a campaign?
+          </h2>
+
+          <p class="text-lg text-gray-300 leading-relaxed max-w-2xl">
+            We are currently working with a limited number of partners. Reach
+            out to discuss your campaign.
+          </p>
+
+          <div class="mt-8 md:mt-10">
+            <a
+              href="mailto:reach@eggflame.com"
+              class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+            >
+              Contact us at reach@eggflame.com
+            </a>
+          </div>
+        </div>
+      </section>
+    </ScrollReveal>
+  </section>
+</SiteLayout>

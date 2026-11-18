@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -10,45 +9,62 @@ interface ScrollRevealProps {
   scale?: boolean;
 }
 
+// Keep server-rendered content visible before hydration and without JavaScript.
 export default function ScrollReveal({
   children,
   delay = 0,
   direction = "up",
-  distance = 50,
-  duration = 0.8,
+  distance = 24,
+  duration = 0.6,
   scale = false,
 }: ScrollRevealProps) {
-  const variants = {
-    hidden: {
-      opacity: 0,
-      y: direction === "up" ? distance : direction === "down" ? -distance : 0,
-      x:
-        direction === "left" ? distance : direction === "right" ? -distance : 0,
-      scale: scale ? 0.9 : 1,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-      scale: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-        mass: 1,
-        delay,
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element) return;
+    let animation: Animation | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (preference.matches) return;
+        const x =
+          direction === "left"
+            ? distance
+            : direction === "right"
+              ? -distance
+              : 0;
+        const y =
+          direction === "up" ? distance : direction === "down" ? -distance : 0;
+        animation = element.animate(
+          [
+            {
+              opacity: 0,
+              transform: `translate(${x}px, ${y}px) scale(${scale ? 0.97 : 1})`,
+            },
+            { opacity: 1, transform: "translate(0, 0) scale(1)" },
+          ],
+          {
+            duration: duration * 1000,
+            delay: delay * 1000,
+            easing: "ease-out",
+            fill: "backwards",
+          },
+        );
       },
-    },
-  };
-
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={variants}
-    >
-      {children}
-    </motion.div>
-  );
+      { threshold: 0.08 },
+    );
+    const cancel = () => {
+      if (preference.matches) animation?.cancel();
+    };
+    preference.addEventListener("change", cancel);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      animation?.cancel();
+      preference.removeEventListener("change", cancel);
+    };
+  }, [delay, direction, distance, duration, scale]);
+  return <div ref={ref}>{children}</div>;
 }

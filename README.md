@@ -1,294 +1,69 @@
-# Astro Base
+# Eggflame website
 
-A minimal, modern starter template for building fast websites with Astro. This template includes everything you need to get started with a beautiful landing page, complete with animations, icons, and content management capabilities.
+A static Astro website for Eggflame's creator-marketing services. It uses
+Tailwind CSS and shadcn/ui, with React islands for interactive components.
 
-## ✨ Features
+## Development
 
-- **🚀 Astro** - Lightning-fast static site generation
-- **⚛️ React** - Component-based UI library for interactive components
-- **🎨 Tailwind CSS v4** - Utility-first CSS framework for rapid styling
-- **🎭 Framer Motion** - Smooth scroll reveal animations with spring physics
-- **🎯 Astro Icons** - Beautiful icon component library with Tabler icon set
-- **📝 MDX** - Write JSX in your Markdown documents
-- **💅 Sass** - CSS preprocessor with variables, mixins, and nesting
-- **📖 Tailwind Typography** - Beautiful typography styles for markdown content
-
-## 🛠️ Tech Stack
-
-### Core Framework
-
-- **Astro** `^5.16.6` - The web framework for content-driven websites
-
-### Integrations
-
-- **@astrojs/react** `^4.4.2` - React integration for Astro
-- **@astrojs/mdx** `^4.3.13` - MDX support for writing JSX in Markdown
-- **astro-icon** `^1.1.5` - Icon component library
-
-### Styling
-
-- **tailwindcss** `^4.1.18` - Utility-first CSS framework
-- **@tailwindcss/vite** `^4.1.18` - Tailwind CSS Vite plugin
-- **@tailwindcss/typography** `^0.5.19` - Typography plugin for beautiful markdown styling
-- **sass** `^1.97.2` - CSS preprocessor
-
-### UI & Animation
-
-- **framer-motion** `^12.24.7` - Production-ready motion library for React
-- **react** `^19.2.3` - UI library
-- **react-dom** `^19.2.3` - React DOM renderer
-
-### Icons
-
-- **@iconify-json/tabler** `^1.2.26` - Tabler icon set for astro-icon
-
-## 📁 Project Structure
-
-```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── assets/          # Static assets (images, SVGs)
-│   ├── components/      # Reusable Astro components
-│   │   ├── CTA.astro           # Call-to-action section
-│   │   ├── Features.astro      # Features showcase
-│   │   ├── Footer.astro        # Site footer
-│   │   ├── Header.astro        # Site header/navigation
-│   │   ├── Hero.astro          # Hero section
-│   │   ├── ScrollReveal.tsx    # Scroll animation component
-│   │   └── SassExample.astro   # Sass usage example
-│   ├── layouts/
-│   │   └── Layout.astro        # Base page layout
-│   ├── pages/          # Routes (file-based routing)
-│   │   ├── index.astro         # Homepage
-│   │   ├── about.astro         # About page
-│   │   ├── contact.astro      # Contact page
-│   │   ├── features.astro      # Features page
-│   │   └── example.mdx         # MDX example page
-│   └── styles/
-│       ├── global.css          # Global styles & Tailwind imports
-│       └── example.scss        # Sass example file
-├── astro.config.mjs    # Astro configuration
-├── tailwind.config.mjs # Tailwind configuration
-└── package.json
+```sh
+npm ci
+npm run dev
 ```
 
-## 🚀 Getting Started
+The development site runs at `http://localhost:4321`.
 
-### Prerequisites
-
-- Node.js 18+
-- npm, pnpm, or yarn
-
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/jonnysmillie/astro-base.git
-   cd astro-base
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:4321`
-
-## 📜 Available Scripts
-
-| Command           | Action                                           |
-| :---------------- | :----------------------------------------------- |
-| `npm install`     | Installs dependencies                            |
-| `npm run dev`     | Starts local dev server at `localhost:4321`      |
-| `npm run build`   | Build your production site to `./dist/`          |
-| `npm run preview` | Preview your build locally                       |
-| `npm run astro`   | Run CLI commands like `astro add`, `astro check` |
-
-## 🎨 Styling
-
-### Tailwind CSS
-
-This project uses Tailwind CSS v4 for styling. All components use Tailwind utility classes.
-
-**Global Styles:**
-
-- Located in `src/styles/global.css`
-- Imports Tailwind CSS
-- Includes Tailwind Typography plugin for markdown styling
-
-**Configuration:**
-
-- `tailwind.config.mjs` - Tailwind configuration with Typography plugin
-
-### Sass
-
-Sass is installed and ready to use. You can use Sass in component `<style>` blocks:
-
-```astro
-<style lang="scss">
-  $primary-color: #000;
-
-  .my-component {
-    color: $primary-color;
-  }
-</style>
+```sh
+npm test                 # Validation and contact-form regression checks
+npm run type-check       # Astro and TypeScript diagnostics
+npm run build            # Static production output in dist/
+npm run preview          # Preview the production build
 ```
 
-See `src/components/SassExample.astro` for a complete example.
+`npm run check` also invokes lint and formatting checks. ESLint currently needs
+an `eslint.config.*` file before that combined command can complete.
 
-## 🎭 Components
+## Structure
 
-### ScrollReveal
+- `src/pages/`: Home, About, Media Kit, FAQ, Contact, and Use Cases.
+- `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
+- `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
+  Pages pass their SEO props through this layout and provide content in its slot.
+- `src/components/`: Page sections and shared UI.
+- `src/components/ui/`: Locally owned shadcn/ui components.
+- `src/data/faq.ts`: FAQ categories, question order, and stable answer IDs.
+- `src/data/faq/*.md`: FAQ answers, including links, lists, and tables.
+- `src/data/media-kit.json` and `src/data/use-cases.json`: Structured page content.
+- `src/config/site.mjs`: Site metadata and the Web3Forms access key.
+- `src/styles/global.css`: Tailwind setup, theme tokens, and interaction styles.
+- `src/utils/validation.ts`: Shared contact-field validators.
 
-A React component using Framer Motion for scroll-triggered animations:
+The Use Cases page is intentionally excluded from the sitemap.
 
-```tsx
-import ScrollReveal from "./ScrollReveal.tsx";
+## Contact form
 
-<ScrollReveal client:load delay={0.2} scale={true}>
-  <div>Your content here</div>
-</ScrollReveal>;
-```
+The form posts directly to Web3Forms; there is no local contact API. Configure
+`SITE.web3formsAccessKey` in `src/config/site.mjs`. A missing key prevents client
+submissions and displays an error message.
 
-**Props:**
+Blur and submit events share the same validation rules: a name of 2–100
+characters, a valid email address, and a message of 10–5000 characters. Validation
+ignores surrounding whitespace. Required-field errors are announced and an
+invalid submission focuses its first invalid field. Regression tests mock network
+requests and never send real messages.
 
-- `delay` - Animation delay in seconds (default: 0)
-- `direction` - Animation direction: "up" | "down" | "left" | "right" (default: "up")
-- `distance` - Distance to travel in pixels (default: 50)
-- `scale` - Enable scale animation (default: false)
+## UI components and motion
 
-### Icons
+`components.json` configures shadcn's registry and the `@/*` import alias. Add a
+component with `npx shadcn@latest add <component>`. Component licenses are in
+`THIRD_PARTY_NOTICES.md`.
 
-Use Tabler icons with astro-icon:
+- Campaign links use Button variants; cards use Card and Badge with static styling.
+- Mobile navigation uses Sheet for focus management and dismissal.
+- Contact controls use Input, Textarea, Label, and Button.
+- FAQ accordions enhance native details with reversible transitions and retain
+  keyboard activation, direct links, and copy-link controls.
+- ScrollReveal keeps content visible without JavaScript and respects reduced motion.
 
-```astro
----
-import { Icon } from "astro-icon/components";
----
-
-<Icon name="tabler:heart" class="w-6 h-6" />
-```
-
-Browse available icons at [Tabler Icons](https://tabler.io/icons).
-
-## 📝 MDX Support
-
-Write JSX in your Markdown documents. Create `.mdx` files in the `src/pages` directory:
-
-```mdx
----
-import Layout from "../layouts/Layout.astro";
----
-
-<Layout>
-  # My MDX Page This is **markdown** with <Component /> support!
-</Layout>
-```
-
-See `src/pages/example.mdx` for a complete example.
-
-## 🎯 Pages
-
-- **/** - Homepage with hero, features, and CTA sections
-- **/features** - Features showcase page
-- **/about** - About page
-- **/contact** - Contact form page
-- **/example** - MDX example page demonstrating markdown features
-
-## 🔧 Configuration
-
-### Astro Config (`astro.config.mjs`)
-
-```javascript
-export default defineConfig({
-  integrations: [
-    react(), // React support
-    icon(), // Astro Icons
-    mdx(), // MDX support
-  ],
-  vite: {
-    plugins: [tailwindcss()],
-  },
-});
-```
-
-### Tailwind Config (`tailwind.config.mjs`)
-
-```javascript
-import typography from "@tailwindcss/typography";
-
-export default {
-  plugins: [typography],
-};
-```
-
-## 📦 Key Dependencies
-
-### Core
-
-- **Astro** - Web framework
-- **React** - UI library for interactive components
-- **Tailwind CSS** - Utility-first CSS framework
-
-### Integrations
-
-- **@astrojs/react** - React integration
-- **@astrojs/mdx** - MDX support
-- **astro-icon** - Icon component library
-
-### Styling
-
-- **@tailwindcss/typography** - Typography plugin
-- **sass** - CSS preprocessor
-
-### Animation
-
-- **framer-motion** - Motion library
-
-### Icons
-
-- **@iconify-json/tabler** - Tabler icon set
-
-## 🎨 Design Features
-
-- **Black & White Color Scheme** - Minimal, clean design
-- **Responsive Layout** - Mobile-first approach
-- **Smooth Animations** - Scroll reveal effects with spring physics
-- **Modern Typography** - Beautiful text styling with Tailwind Typography
-- **Component-Based** - Reusable, modular components
-
-## 📚 Learn More
-
-- [Astro Documentation](https://docs.astro.build)
-- [Tailwind CSS Documentation](https://tailwindcss.com)
-- [Framer Motion Documentation](https://www.framer.com/motion/)
-- [Astro Icons Documentation](https://www.astroicon.dev)
-- [MDX Documentation](https://mdxjs.com)
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🙏 Credits
-
-Built with:
-
-- [Astro](https://astro.build)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Tabler Icons](https://tabler.io/icons)
-
----
-
-**Ready to build something amazing?** [Download this template](https://github.com/jonnysmillie/astro-base) and start creating!
+Theme tokens follow the existing `data-theme` preference. Interaction motion and
+scroll reveals respect reduced-motion settings. Only interactive React islands
+hydrate in the browser; other React components render on the server.

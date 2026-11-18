@@ -11,7 +11,8 @@ export interface ValidationResult {
  * Validates an email address
  */
 export function validateEmail(email: string): ValidationResult {
-  if (!email || email.trim() === "") {
+  email = email.trim();
+  if (!email) {
     return { isValid: false, error: "Email is required" };
   }
 
@@ -36,7 +37,7 @@ export function validateName(name: string): ValidationResult {
   }
 
   if (name.trim().length > 100) {
-    return { isValid: false, error: "Name must be less than 100 characters" };
+    return { isValid: false, error: "Name must be at most 100 characters" };
   }
 
   return { isValid: true };
@@ -55,18 +56,8 @@ export function validateMessage(message: string): ValidationResult {
   }
 
   if (message.trim().length > 5000) {
-    return { isValid: false, error: "Message must be less than 5000 characters" };
+    return { isValid: false, error: "Message must be at most 5000 characters" };
   }
 
   return { isValid: true };
-}
-
-/**
- * Sanitizes input to prevent XSS attacks
- */
-export function sanitizeInput(input: string): string {
-  return input
-    .trim()
-    .replace(/[<>]/g, "") // Remove potential HTML tags
-    .slice(0, 5000); // Limit length
 }

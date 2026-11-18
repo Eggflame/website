@@ -1,178 +1,63 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import { Icon } from "astro-icon/components";
+import MobileNavigation, { navigation } from "./MobileNavigation";
+import { buttonVariants } from "./ui/button";
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<header
-  class="w-full py-4 px-4 border-b border-gray-200 bg-white sticky top-0 z-50 dark:border-gray-800 dark:bg-gray-900"
-  role="banner"
->
+<header class="sticky top-0 z-40 w-full border-b border-border bg-white/90 px-4 py-4 backdrop-blur-xl dark:bg-gray-900/90">
   <nav
-    class="max-w-6xl mx-auto flex items-center justify-between"
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4"
     aria-label="Main navigation"
   >
     <a
       href="/"
-      class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors dark:text-gray-100 dark:hover:text-gray-300"
       aria-label="Eggflame - Home"
+      class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-ring"
     >
       <img
         src="/eggflame_logo.svg"
-        alt="Eggflame logo"
-        class="w-40 sm:w-52 lg:w-60 inline dark:hidden"
+        alt="Eggflame"
+        class="w-40 sm:w-52 lg:w-60 dark:hidden"
       />
       <img
         src="/eggflame_logo_dark.svg"
-        alt="Eggflame logo"
-        class="hidden w-40 sm:w-52 lg:w-60 dark:inline"
+        alt="Eggflame"
+        class="hidden w-40 sm:w-52 lg:w-60 dark:block"
       />
     </a>
-    <div class="flex items-center gap-2 md:order-last md:ml-5">
+    <ul class="ml-auto hidden items-center gap-2 md:flex">
+      {navigation.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={pathname === href ? "page" : undefined}
+            class={buttonVariants({
+              variant: href === "/contact" ? "default" : "ghost",
+              className:
+                "rounded-full aria-[current=page]:ring-2 aria-[current=page]:ring-ring/40",
+            })}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-2">
       <ThemeToggle />
-
-      <!-- Mobile menu button -->
-      <button
-        type="button"
-        class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg dark:text-gray-300 dark:hover:text-gray-100 dark:focus:ring-orange-300 dark:focus-visible:ring-offset-gray-900"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        id="mobile-menu-button"
-      >
-        <Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
-      </button>
+      <div class="md:hidden">
+        <MobileNavigation pathname={pathname} client:load />
+      </div>
     </div>
-
-    <!-- Desktop navigation -->
-    <ul class="hidden md:flex items-center gap-5 ml-auto" role="list">
-      <li>
-        <a
-          href="/about"
-          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
-          aria-current={Astro.url.pathname === "/about" ? "page" : undefined}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="/mediakit"
-          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
-          aria-current={Astro.url.pathname === "/media" ? "page" : undefined}
-        >
-          Media Kit
-        </a>
-      </li>
-
-      <li>
-        <a
-          href="/faq"
-          class="text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
-          aria-current={Astro.url.pathname.replace(/\/$/, "") === "/faq"
-            ? "page"
-            : undefined}
-        >
-          FAQ
-        </a>
-      </li>
-      <li>
-        <a
-          href="/contact"
-          class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors dark:bg-gray-800 dark:hover:bg-gray-700"
-          aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
-        >
-          Contact
-        </a>
-      </li>
-    </ul>
   </nav>
-
-  <!-- Mobile menu -->
-  <div
-    id="mobile-menu"
-    class="hidden md:hidden border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-    role="menu"
-    aria-labelledby="mobile-menu-button"
-  >
-    <ul class="flex flex-col py-4" role="list">
-      <li>
-        <a
-          href="/about"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
-          role="menuitem"
-          aria-current={Astro.url.pathname === "/about" ? "page" : undefined}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="/mediakit"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
-          role="menuitem"
-          aria-current={Astro.url.pathname === "/mediakit" ? "page" : undefined}
-        >
-          Media Kit
-        </a>
-      </li>
-
-      <li>
-        <a
-          href="/faq"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
-          role="menuitem"
-          aria-current={Astro.url.pathname.replace(/\/$/, "") === "/faq"
-            ? "page"
-            : undefined}
-        >
-          FAQ
-        </a>
-      </li>
-      <li>
-        <a
-          href="/contact"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:bg-gray-950 dark:hover:text-gray-100"
-          role="menuitem"
-          aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
-        >
-          Contact
-        </a>
-      </li>
-    </ul>
-  </div>
+  <noscript>
+    <nav
+      aria-label="Mobile navigation"
+      class="mt-4 flex flex-wrap gap-4 md:hidden"
+    >
+      {navigation.map(({ href, label }) => (
+        <a href={href}>{label}</a>
+      ))}
+    </nav>
+  </noscript>
 </header>
-
-<script>
-  // Mobile menu toggle functionality
-  const menuButton = document.getElementById("mobile-menu-button");
-  const mobileMenu = document.getElementById("mobile-menu");
-
-  if (menuButton && mobileMenu) {
-    menuButton.addEventListener("click", () => {
-      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isExpanded));
-      mobileMenu.classList.toggle("hidden");
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", (e) => {
-      if (
-        !menuButton.contains(e.target as Node) &&
-        !mobileMenu.contains(e.target as Node) &&
-        !mobileMenu.classList.contains("hidden")
-      ) {
-        menuButton.setAttribute("aria-expanded", "false");
-        mobileMenu.classList.add("hidden");
-      }
-    });
-
-    // Close menu on escape key
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
-        menuButton.setAttribute("aria-expanded", "false");
-        mobileMenu.classList.add("hidden");
-        menuButton.focus();
-      }
-    });
-  }
-</script>
