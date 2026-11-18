@@ -1,0 +1,9 @@
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Generated 0ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":" astro  v7.4.12 ready in 542 ms\n┃ Local    http://localhost:4321/\n┃ Network  http://192.168.0.4:4321/","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"Failed to load icons from \"src/icons\": ENOENT: no such file or directory, scandir 'src/icons/'","label":"astro-icon","level":"warn"}
+{"message":"[200] / 18ms","label":null,"level":"info"}
+{"message":"[200] / 3ms","label":null,"level":"info"}
+{"message":"[200] / 3ms","label":null,"level":"info"}

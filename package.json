@@ -16,29 +16,29 @@
     "check": "npm run type-check && npm run lint && npm run format:check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.1",
-    "@astrojs/react": "^6.0.6",
-    "@astrojs/sitemap": "^3.7.4",
-    "@iconify-json/tabler": "^1.2.26",
-    "@tailwindcss/vite": "^4.1.11",
-    "astro": "^7.3.3",
-    "astro-icon": "^1.1.5",
-    "framer-motion": "^12.24.7",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "sass": "^1.97.2",
-    "tailwindcss": "^4.1.18",
-    "terser": "^5.46.0"
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.5",
+    "@iconify-json/tabler": "^1.2.46",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.12",
+    "astro-icon": "^1.2.0",
+    "framer-motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
+    "tailwindcss": "^4.3.5",
+    "terser": "^5.51.2"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.19",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "eslint": "^8.57.0",
-    "eslint-plugin-astro": "^0.32.0",
-    "eslint-plugin-react": "^7.34.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "prettier": "^3.2.5",
-    "prettier-plugin-astro": "^0.14.1"
+    "@tailwindcss/typography": "^0.5.20",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/parser": "^8.73.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }
