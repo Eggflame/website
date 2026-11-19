@@ -5,6 +5,8 @@ Tailwind CSS and shadcn/ui, with React islands for interactive components.
 
 ## Development
 
+Requires Node.js 22.23.4 or newer (`.nvmrc` pins Node 26).
+
 ```sh
 npm ci
 npm run dev
@@ -14,27 +16,39 @@ The development site runs at `http://localhost:4321`.
 
 ```sh
 npm test                 # Validation and contact-form regression checks
+npm run check            # Type-check, ESLint, and Prettier format check
 npm run type-check       # Astro and TypeScript diagnostics
+npm run lint:fix         # Fix ESLint issues where possible
+npm run format           # Format all files with Prettier
 npm run build            # Static production output in dist/
 npm run preview          # Preview the production build
 ```
+
+CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test`, and
+`npm run build` on every push to `main` and on pull requests. Dependabot opens
+weekly update pull requests for npm packages and GitHub Actions.
 
 ## Structure
 
 - `src/pages/`: Home, About, Media Kit, FAQ, Contact, and Use Cases.
 - `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
 - `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
-  Pages pass their SEO props through this layout and provide content in its slot.
+  Pages pass `title`, `description`, and optionally `noindex`; the canonical URL
+  is derived from the page path.
 - `src/components/`: Page sections and shared UI.
 - `src/components/ui/`: Locally owned shadcn/ui components.
+- `src/data/navigation.ts`: Links shared by the header, mobile menu, and footer.
 - `src/data/faq.ts`: FAQ categories, question order, and stable answer IDs.
-- `src/data/faq/*.md`: FAQ answers, including links, lists, and tables.
+- `src/data/faq/<question-id>.md`: FAQ answers, including links, lists, and tables.
 - `src/data/media-kit.json` and `src/data/use-cases.json`: Structured page content.
 - `src/config/site.mjs`: Site metadata and the Web3Forms access key.
 - `src/styles/global.css`: Tailwind setup, theme tokens, and interaction styles.
 - `src/utils/validation.ts`: Shared contact-field validators.
+- `src/icons/`: Custom SVG icons for astro-icon (`<Icon name="file-name" />`);
+  built-in icons come from the Tabler set (`tabler:*`).
 
-The Use Cases page is intentionally excluded from the sitemap.
+The Use Cases page is intentionally excluded from the sitemap and marked
+`noindex`.
 
 ## Contact form
 
@@ -59,7 +73,8 @@ component with `npx shadcn@latest add <component>`. Component licenses are in
 - Contact controls use Input, Textarea, Label, and Button.
 - FAQ accordions enhance native details with reversible transitions and retain
   keyboard activation, direct links, and copy-link controls.
-- ScrollReveal keeps content visible without JavaScript and respects reduced motion.
+- ScrollReveal fades content in when it scrolls into view (optional `delay`), keeps
+  content visible without JavaScript, and respects reduced motion.
 
 Theme tokens follow the existing `data-theme` preference. Interaction motion and
 scroll reveals respect reduced-motion settings. Only interactive React islands

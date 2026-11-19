@@ -18,6 +18,11 @@ export default defineConfig({
       changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date(),
+      // Match the canonical URLs, which omit the trailing slash (except "/").
+      serialize: (item) => ({
+        ...item,
+        url: item.url.replace(/(?<=[^/])\/$/, ""),
+      }),
     }),
   ],
   vite: {
@@ -27,12 +32,7 @@ export default defineConfig({
     },
   },
   build: {
-    inlineStylesheets: "auto",
     assets: "_assets",
   },
   compressHTML: true,
-  image: {
-    domains: [],
-    remotePatterns: [],
-  },
 });
