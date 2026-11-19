@@ -34,5 +34,9 @@ export default defineConfig({
   build: {
     assets: "_assets",
   },
+  // The media kit page was replaced by /creators; keep old links working.
+  redirects: {
+    "/mediakit": "/creators",
+  },
   compressHTML: true,
 });

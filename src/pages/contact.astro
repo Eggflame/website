@@ -1,28 +1,199 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
+import { Icon } from "astro-icon/components";
 import ContactForm from "../components/ContactForm.astro";
-import ScrollReveal from "../components/ScrollReveal";
 import { SITE } from "../config/site.mjs";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const steps = [
+  {
+    icon: "tabler:message-2",
+    title: "Share your brief",
+    text: "Tell us about your product, audience, goals, and budget. It takes two minutes.",
+  },
+  {
+    icon: "tabler:list-check",
+    title: "Get a proposal",
+    text: "We suggest the right creators and formats, with a fixed price and estimated impressions and clicks.",
+  },
+  {
+    icon: "tabler:rocket",
+    title: "Launch in 3–4 weeks",
+    text: "We coordinate creators, tracking, reporting, and payments. You have one point of contact.",
+  },
+];
+
+const assurances = [
+  "No long-term commitment",
+  "Pilot campaigns from $3.5K",
+  "Fixed pricing, agreed upfront",
+];
+
+const brands = [
+  { name: "NVIDIA", logo: "nvidia" },
+  { name: "AWS", logo: "aws" },
+  { name: "AtScale", logo: "atscale" },
+  { name: "Pulumi", logo: "pulumi" },
+];
 ---
 
 <SiteLayout
-  title={`Contact | ${SITE.title}`}
-  description="Get in touch with Eggflame to discuss a creator-led campaign for your AI or developer-tool brand."
+  title={`Plan a Campaign | ${SITE.title}`}
+  description="Plan a creator-led campaign for your AI or developer-tool brand. Share your goals and get a proposal with creators, formats, and expected reach."
 >
-  <section class="max-w-2xl mx-auto px-4 py-20">
-    <ScrollReveal client:load>
-      <h1 class="text-5xl font-bold text-gray-900 mb-4 dark:text-gray-100">
-        Contact
-      </h1>
-    </ScrollReveal>
-    <ScrollReveal client:load delay={0.2}>
-      <p class="text-xl text-gray-600 mb-12 dark:text-gray-300">
-        Get in touch with us. We'd love to hear from you.
-      </p>
-    </ScrollReveal>
+  <div class="contact-surface">
+    <section
+      class="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 pt-16 pb-20 md:pt-24 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-y-0"
+      aria-labelledby="contact-heading"
+    >
+      <div class="hero-enter lg:col-start-1">
+        <p class="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+          Plan a campaign
+        </p>
+        <h1
+          id="contact-heading"
+          class="text-5xl font-bold leading-[0.95] tracking-tight text-gray-900 md:text-6xl dark:text-gray-100"
+        >
+          Let’s get your product in front of
+          <span class="text-[#c53b12] dark:text-orange-300">developers.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-gray-600 md:text-xl dark:text-gray-300">
+          Tell us what you’re launching and who you want to reach. We’ll come
+          back with a campaign plan built around creators your audience already
+          trusts.
+        </p>
+      </div>
 
-    <ScrollReveal client:load delay={0.3}>
-      <ContactForm />
-    </ScrollReveal>
-  </section>
+      <div class="hero-enter-delayed lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
+        <div class="form-card rounded-3xl border border-gray-200 bg-white p-6 shadow-xl md:p-8 dark:border-gray-800 dark:bg-gray-900">
+          <h2 class="text-2xl font-bold leading-tight text-gray-900 md:text-3xl dark:text-gray-100">
+            Tell us about your campaign
+          </h2>
+          <p class="mt-2 mb-7 text-gray-600 dark:text-gray-300">
+            No commitment. We’ll reply with creator suggestions and next steps.
+          </p>
+          <ContactForm />
+        </div>
+      </div>
+
+      <div class="hero-enter lg:col-start-1">
+        <ol role="list" class="steps relative space-y-7 lg:mt-10">
+          {steps.map(({ icon, title, text }, index) => (
+            <li
+              class="step relative flex gap-4"
+              style={{ animationDelay: `${250 + index * 150}ms` }}
+            >
+              <span class="step-icon relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange-200 bg-white text-[#c53b12] shadow-sm dark:border-orange-400/30 dark:bg-gray-900 dark:text-orange-300">
+                <Icon name={icon} class="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div class="pt-1">
+                <h2 class="text-lg font-bold leading-tight text-gray-900 dark:text-gray-100">
+                  <span class="sr-only">Step {index + 1}: </span>
+                  {title}
+                </h2>
+                <p class="mt-1 text-gray-600 dark:text-gray-300">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <ul
+          role="list"
+          class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-gray-700 dark:text-gray-200"
+        >
+          {assurances.map((item) => (
+            <li class="flex items-center gap-2">
+              <Icon
+                name="tabler:circle-check-filled"
+                class="h-5 w-5 text-[#c53b12] dark:text-orange-300"
+                aria-hidden="true"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-10 border-t border-gray-900/10 pt-6 dark:border-gray-100/10">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+            Trusted by technical brands
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {brands.map(({ name, logo }) => (
+              <img
+                src={`/logos/${logo}.svg`}
+                alt={name}
+                class:list={[
+                  "w-auto object-contain brightness-0 opacity-50 dark:invert dark:opacity-70",
+                  logo === "nvidia" ? "h-8" : "h-5",
+                ]}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </SiteLayout>
+
+<style>
+  .contact-surface {
+    background:
+      radial-gradient(ellipse at 90% 10%, #ffedd5 0%, transparent 45%),
+      radial-gradient(ellipse at 0% 0%, #fff0db 0%, transparent 40%), #faf9f6;
+  }
+  :global([data-theme="dark"]) .contact-surface {
+    background:
+      radial-gradient(ellipse at 90% 10%, #38251d 0%, transparent 45%),
+      radial-gradient(ellipse at 0% 0%, #241a16 0%, transparent 40%), #111318;
+  }
+
+  /* Vertical line connecting the step icons. */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 1.375rem;
+    bottom: 1.375rem;
+    left: calc(1.375rem - 1px);
+    width: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(#fdba74, #fed7aa 60%, transparent);
+    transform-origin: top;
+  }
+  :global([data-theme="dark"]) .steps::before {
+    background: linear-gradient(#c2410c, #7c2d12 60%, transparent);
+  }
+
+  .form-card {
+    box-shadow: 0 30px 60px -30px rgb(197 59 18 / 0.25);
+  }
+  :global([data-theme="dark"]) .form-card {
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes line-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .step {
+      animation: step-in 550ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .steps::before {
+      animation: line-grow 900ms 300ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+  }
+</style>

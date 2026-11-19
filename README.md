@@ -30,7 +30,7 @@ weekly update pull requests for npm packages and GitHub Actions.
 
 ## Structure
 
-- `src/pages/`: Home, About, Media Kit, FAQ, Contact, and Use Cases.
+- `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases.
 - `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
 - `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
   Pages pass `title`, `description`, and optionally `noindex`; the canonical URL
@@ -40,7 +40,7 @@ weekly update pull requests for npm packages and GitHub Actions.
 - `src/data/navigation.ts`: Links shared by the header, mobile menu, and footer.
 - `src/data/faq.ts`: FAQ categories, question order, and stable answer IDs.
 - `src/data/faq/<question-id>.md`: FAQ answers, including links, lists, and tables.
-- `src/data/media-kit.json` and `src/data/use-cases.json`: Structured page content.
+- `src/data/use-cases.json`: Structured page content.
 - `src/config/site.mjs`: Site metadata and the Web3Forms access key.
 - `src/styles/global.css`: Tailwind setup, theme tokens, and interaction styles.
 - `src/utils/validation.ts`: Shared contact-field validators.

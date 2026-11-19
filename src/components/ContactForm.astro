@@ -3,15 +3,25 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { Button } from "./ui/button";
+import { Icon } from "astro-icon/components";
 import { SITE } from "../config/site.mjs";
 
 const web3formsAccessKey = SITE.web3formsAccessKey || "";
+
+const goals = [
+  "Developer awareness",
+  "Product launch",
+  "Lead generation",
+  "Webinar or event",
+  "Not sure yet",
+];
+const budgets = ["$3.5K–$6K", "$6K–$15K", "$15K–$50K", "$50K+", "Not sure yet"];
 ---
 
 <form
   id="contact-form"
   class="space-y-6"
-  aria-label="Contact form"
+  aria-label="Campaign request form"
   novalidate
   action="https://api.web3forms.com/submit"
   method="POST"
@@ -22,7 +32,7 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
   )}
 
   <!-- Web3Forms Subject (optional) -->
-  <input type="hidden" name="subject" value="New Contact Form Submission" />
+  <input type="hidden" name="subject" value="New campaign request" />
 
   <!-- Web3Forms redirect (optional - prevents page reload) -->
   <input type="hidden" name="redirect" value="false" />
@@ -43,8 +53,10 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
     role="alert"
     aria-live="polite"
   >
-    <p class="font-medium">Thank you for your message!</p>
-    <p class="text-sm mt-1">We'll get back to you soon.</p>
+    <p class="font-medium">Thanks, we’ve got your campaign brief!</p>
+    <p class="text-sm mt-1">
+      We’ll get back to you with creator suggestions and next steps.
+    </p>
   </div>
 
   <!-- Error Message -->
@@ -57,62 +69,112 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
     <p class="font-medium" id="error-text"></p>
   </div>
 
-  <!-- Name Field -->
+  <div class="grid gap-6 sm:grid-cols-2">
+    <!-- Name Field -->
+    <div>
+      <Label htmlFor="name" className="mb-2 text-sm font-medium">
+        Name{" "}
+        <span class="text-red-600 dark:text-red-400" aria-label="required">
+          *
+        </span>
+      </Label>
+      <Input
+        type="text"
+        id="name"
+        name="from_name"
+        className="w-full rounded-xl px-4 py-3 h-12"
+        required
+        aria-required="true"
+        aria-describedby="name-error"
+        autoComplete="name"
+      />
+      <span
+        id="name-error"
+        class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
+        role="alert"
+        aria-live="polite"
+      ></span>
+    </div>
+
+    <!-- Email Field -->
+    <div>
+      <Label htmlFor="email" className="mb-2 text-sm font-medium">
+        Email{" "}
+        <span class="text-red-600 dark:text-red-400" aria-label="required">
+          *
+        </span>
+      </Label>
+      <Input
+        type="email"
+        id="email"
+        name="from_email"
+        className="w-full rounded-xl px-4 py-3 h-12"
+        required
+        aria-required="true"
+        aria-describedby="email-error"
+        autoComplete="email"
+      />
+      <span
+        id="email-error"
+        class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
+        role="alert"
+        aria-live="polite"
+      ></span>
+    </div>
+  </div>
+
+  <!-- Company Field -->
   <div>
-    <Label htmlFor="name" className="mb-2 text-sm font-medium">
-      Name{" "}
-      <span class="text-red-600 dark:text-red-400" aria-label="required">
-        *
+    <Label htmlFor="company" className="mb-2 text-sm font-medium">
+      Company{" "}
+      <span class="font-normal text-gray-500 dark:text-gray-400">
+        (optional)
       </span>
     </Label>
     <Input
       type="text"
-      id="name"
-      name="from_name"
+      id="company"
+      name="company"
       className="w-full rounded-xl px-4 py-3 h-12"
-      required
-      aria-required="true"
-      aria-describedby="name-error"
-      autoComplete="name"
+      autoComplete="organization"
     />
-    <span
-      id="name-error"
-      class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
-      role="alert"
-      aria-live="polite"
-    ></span>
   </div>
 
-  <!-- Email Field -->
-  <div>
-    <Label htmlFor="email" className="mb-2 text-sm font-medium">
-      Email{" "}
-      <span class="text-red-600 dark:text-red-400" aria-label="required">
-        *
-      </span>
-    </Label>
-    <Input
-      type="email"
-      id="email"
-      name="from_email"
-      className="w-full rounded-xl px-4 py-3 h-12"
-      required
-      aria-required="true"
-      aria-describedby="email-error"
-      autoComplete="email"
-    />
-    <span
-      id="email-error"
-      class="mt-1 text-sm text-red-600 hidden dark:text-red-400"
-      role="alert"
-      aria-live="polite"
-    ></span>
-  </div>
+  <!-- Goal -->
+  <fieldset>
+    <legend class="mb-2 text-sm font-medium">What’s the main goal?</legend>
+    <div class="flex flex-wrap gap-2">
+      {goals.map((goal) => (
+        <label class="choice">
+          <input type="radio" name="goal" value={goal} class="peer sr-only" />
+          <span>{goal}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <!-- Budget -->
+  <fieldset>
+    <legend class="mb-2 text-sm font-medium">Estimated budget</legend>
+    <div class="flex flex-wrap gap-2">
+      {budgets.map((budget) => (
+        <label class="choice">
+          <input
+            type="radio"
+            name="budget"
+            value={budget}
+            class="peer sr-only"
+          />
+          <span>{budget}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
 
   <!-- Message Field -->
   <div>
     <Label htmlFor="message" className="mb-2 text-sm font-medium">
-      Message{" "}
+      Tell us about your product and audience{" "}
       <span class="text-red-600 dark:text-red-400" aria-label="required">
         *
       </span>
@@ -120,8 +182,9 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
     <Textarea
       id="message"
       name="message"
-      rows={6}
-      className="w-full rounded-xl px-4 py-3 min-h-40 resize-y"
+      rows={5}
+      placeholder="What are you promoting, who do you want to reach, and when would you like to launch?"
+      className="w-full rounded-xl px-4 py-3 min-h-32 resize-y"
       required
       aria-required="true"
       aria-describedby="message-error"
@@ -135,8 +198,19 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
   </div>
 
   <!-- Submit Button -->
-  <Button type="submit" id="submit-button" className="h-12 w-full rounded-xl">
-    <span id="submit-text">Send Message</span>
+  <Button
+    type="submit"
+    id="submit-button"
+    className="group h-12 w-full rounded-full text-base font-semibold"
+  >
+    <span id="submit-text" class="flex items-center gap-2">
+      Send campaign brief
+      <Icon
+        name="tabler:arrow-right"
+        class="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-1"
+        aria-hidden="true"
+      />
+    </span>
     <span id="submit-loading" class="hidden">
       Sending...
     </span>
@@ -246,3 +320,42 @@ const web3formsAccessKey = SITE.web3formsAccessKey || "";
     }
   });
 </script>
+
+<style>
+  .choice {
+    cursor: pointer;
+  }
+  .choice span {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--input);
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+  .choice:hover span {
+    border-color: var(--ring);
+    color: var(--foreground);
+  }
+  .choice input:checked + span {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .choice input:checked + span {
+      transform: scale(1.03);
+    }
+  }
+</style>

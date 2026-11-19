@@ -3,6 +3,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 import MobileNavigation from "./MobileNavigation";
 import { navigation } from "../data/navigation";
 import { buttonVariants } from "./ui/button";
+import { Icon } from "astro-icon/components";
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
@@ -33,13 +34,20 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
           <a
             href={href}
             aria-current={pathname === href ? "page" : undefined}
+            data-cta={href === "/contact" ? "" : undefined}
             class={buttonVariants({
               variant: href === "/contact" ? "default" : "ghost",
-              className:
-                "rounded-full aria-[current=page]:ring-2 aria-[current=page]:ring-ring/40",
+              className: "nav-link relative rounded-full",
             })}
           >
             {label}
+            {href === "/contact" && (
+              <Icon
+                name="tabler:arrow-up-right"
+                class="h-4 w-4"
+                aria-hidden="true"
+              />
+            )}
           </a>
         </li>
       ))}
@@ -62,3 +70,26 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
     </nav>
   </noscript>
 </header>
+
+<style>
+  /* Current page: accent text with a short bar underneath instead of a ring. */
+  .nav-link:not([data-cta])::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.125rem;
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 9999px;
+    background: var(--primary);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link[aria-current="page"]:not([data-cta]) {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .nav-link[aria-current="page"]:not([data-cta])::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+</style>
