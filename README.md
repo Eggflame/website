@@ -19,9 +19,6 @@ npm run build            # Static production output in dist/
 npm run preview          # Preview the production build
 ```
 
-`npm run check` also invokes lint and formatting checks. ESLint currently needs
-an `eslint.config.*` file before that combined command can complete.
-
 ## Structure
 
 - `src/pages/`: Home, About, Media Kit, FAQ, Contact, and Use Cases.
