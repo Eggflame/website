@@ -1,85 +1,58 @@
 ---
 import CampaignLink from "./CampaignLink";
-import { Badge } from "./ui/badge";
 import { buttonVariants } from "./ui/button";
 import { Icon } from "astro-icon/components";
 
 const brands = [
-  { name: "AWS", logo: "aws", width: "110px" },
   { name: "NVIDIA", logo: "nvidia", width: "120px" },
-  { name: "Pulumi", logo: "pulumi", width: "145px" },
+  { name: "AWS", logo: "aws", width: "110px" },
   { name: "AtScale", logo: "atscale", width: "145px" },
+  { name: "Pulumi", logo: "pulumi", width: "145px" },
+];
+
+const services = [
+  { icon: "tabler:user-search", label: "Sourcing creators" },
+  { icon: "tabler:arrows-exchange", label: "Negotiation" },
+  { icon: "tabler:file-certificate", label: "Contracts" },
+  { icon: "tabler:messages", label: "Communication" },
+  { icon: "tabler:target-arrow", label: "Tracking" },
+  { icon: "tabler:chart-bar", label: "Analytics" },
+  { icon: "tabler:credit-card", label: "Payments" },
 ];
 
 const stats = [
-  { icon: "tabler:users", value: "30+", label: "Technical creators" },
-  { icon: "tabler:eye", value: "6M+", label: "Combined followers" },
-  {
-    icon: "tabler:stack-2",
-    value: "One point of contact",
-    label: "We handle everything, end to end.",
-  },
+  { count: 30, value: "30+", label: "Technical creators" },
+  { count: 6, value: "6M+", label: "Combined followers" },
+  { count: 8, value: "8M+", label: "Community members" },
+  { value: "1", label: "Point of contact" },
 ];
 ---
 
-<div class="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-  <ul
-    role="list"
-    class="mx-auto max-w-6xl px-4 grid grid-cols-2 gap-y-4 py-4 sm:grid-cols-[1fr_1fr_1.4fr] sm:divide-x sm:divide-gray-900/10 sm:py-5 dark:sm:divide-gray-100/10"
-  >
-    {stats.map(({ icon, value, label }) => (
-      <li class="flex items-center justify-center gap-3 px-3 text-left last:hidden sm:px-5 sm:last:flex">
-        <Icon
-          name={icon}
-          class="h-6 w-6 shrink-0 text-[#c53b12] sm:h-7 sm:w-7 dark:text-orange-400"
-          aria-hidden="true"
-        />
-        <div class="flex flex-col gap-1">
-          <p class="order-2 text-sm text-gray-600 dark:text-gray-300">
-            {label}
-          </p>
-          <p class="text-lg font-bold leading-tight sm:text-xl text-gray-900 dark:text-gray-100">
-            {value}
-          </p>
-        </div>
-      </li>
-    ))}
-  </ul>
-</div>
-
 <section class="hero-surface overflow-hidden" aria-labelledby="hero-heading">
-  <div class="max-w-6xl mx-auto px-4 pt-14 pb-12 md:pt-24 md:pb-16 lg:pt-28">
-    <div class="mx-auto max-w-4xl text-center hero-enter">
-      <Badge variant="secondary" className="mb-6 px-3 py-1.5">
-        Technical products. Trusted voices.
-      </Badge>
-      <div>
+  <div class="mx-auto max-w-6xl px-4 pt-12 pb-14 md:pt-20 md:pb-20">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+      <div class="hero-enter text-center lg:text-left">
         <h1
           id="hero-heading"
-          class="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.98] tracking-tight dark:text-gray-100"
+          class="text-5xl font-bold leading-[0.98] tracking-tight text-gray-900 sm:text-6xl lg:text-7xl dark:text-gray-100"
         >
-          Creator marketing
-          <br class="sm:hidden" /> for
-          <span class="text-[#c53b12] dark:text-orange-300">
-            complex tech
-            <br class="sm:hidden" /> products.
-          </span>
+          Trusted creator campaigns for AI &amp; software
+          <span class="text-[#c53b12] dark:text-orange-300">companies.</span>
         </h1>
-        <p class="mx-auto mt-7 max-w-3xl text-lg md:mt-8 md:text-xl text-gray-600 leading-relaxed dark:text-gray-300">
-          We help AI and software engineering companies reach developers through
-          creators their audience already trusts. From finding the right voices
-          to managing campaigns, tracking results, and handling payments — we
-          take care of it all.
+        <p class="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-gray-600 md:mt-8 md:text-xl lg:mx-0 dark:text-gray-300">
+          We connect technical brands with creators who can explain, demo, and
+          recommend complex products. You focus on your product, we run the
+          rest.
         </p>
-        <div class="mt-8 flex flex-col md:mt-10 justify-center gap-3 sm:flex-row">
-          <CampaignLink label="Let’s talk about your campaign" />
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:mt-10 lg:justify-start">
+          <CampaignLink label="Plan a campaign" />
           <a
             href="#why-creators"
             class={buttonVariants({
               variant: "outline",
               size: "lg",
               className:
-                "h-12 rounded-full px-6 bg-white/60 dark:bg-gray-900/60",
+                "h-12 rounded-full bg-white/60 px-6 dark:bg-gray-900/60",
             })}
           >
             Why creators?
@@ -87,38 +60,353 @@ const stats = [
           </a>
         </div>
       </div>
+
+      <div
+        class="creator-stack hero-enter-delayed relative mx-auto h-[22rem] w-full max-w-[30rem] sm:h-[25rem]"
+        role="img"
+        aria-label="Creator cards for Arjan Egges of ArjanCodes, Robbert van Vlijmen of AIgents, and 30+ more technical creators"
+      >
+        <div
+          class="hero-glow absolute inset-8 rounded-full blur-3xl"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Left card -->
+        <div class="card-slot card-left absolute top-12 left-0 w-[37%] sm:top-14">
+          <div class="float float-b creator-card p-2.5 pb-4">
+            <img
+              src="/images/robbert.jpg"
+              alt=""
+              width="500"
+              height="500"
+              loading="eager"
+              class="aspect-square w-full rounded-xl object-cover"
+            />
+            <p class="mt-3 truncate pl-1 font-['Blinker'] text-lg font-bold">
+              Robbert
+            </p>
+            <p class="flex items-center gap-1.5 pl-1 text-xs text-gray-600 dark:text-gray-300">
+              <Icon
+                name="tabler:users-group"
+                class="h-4 w-4"
+                aria-hidden="true"
+              />
+              AIgents
+            </p>
+          </div>
+        </div>
+
+        <!-- Right card -->
+        <div class="card-slot card-right absolute top-12 right-0 w-[37%] sm:top-14">
+          <div class="float float-c creator-card flex aspect-[4/5] flex-col items-end justify-center gap-2 py-4 pr-4 pl-[30%] text-right">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ffedd5] text-[#c53b12] dark:bg-[#38251d] dark:text-orange-300">
+              <Icon
+                name="tabler:users-plus"
+                class="h-7 w-7"
+                aria-hidden="true"
+              />
+            </div>
+            <p class="font-['Blinker'] text-3xl font-bold leading-none">30+</p>
+            <p class="text-xs leading-snug text-gray-600 dark:text-gray-300">
+              creators in AI, data, Python &amp; DevOps
+            </p>
+          </div>
+        </div>
+
+        <!-- Front card -->
+        <div class="card-slot card-front absolute top-0 left-1/2 z-10 w-[47%] -translate-x-1/2">
+          <div class="float float-a creator-card p-3 pb-5 shadow-2xl">
+            <img
+              src="/images/arjan.jpg"
+              alt=""
+              width="500"
+              height="500"
+              loading="eager"
+              class="aspect-square w-full rounded-xl object-cover"
+            />
+            <p class="mt-3 text-center font-['Blinker'] text-xl font-bold sm:text-2xl">
+              Arjan Egges
+            </p>
+            <div class="mt-2 flex flex-col items-center gap-1.5 text-sm text-gray-700 dark:text-gray-200">
+              <span class="flex items-center gap-2">
+                <Icon
+                  name="tabler:brand-youtube-filled"
+                  class="h-5 w-5 text-[#c53b12] dark:text-orange-300"
+                  aria-hidden="true"
+                />
+                300K+
+              </span>
+              <span class="flex items-center gap-2">
+                <Icon name="tabler:mail" class="h-5 w-5" aria-hidden="true" />
+                ArjanCodes
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="hero-enter-delayed mt-14 grid items-center gap-6 border-t border-gray-900/10 pt-8 md:mt-20 md:pt-10 lg:grid-cols-[12rem_1fr] lg:gap-6 dark:border-gray-100/10">
-      <p class="text-center text-xs font-medium uppercase tracking-[0.18em] text-gray-500 lg:border-r lg:border-gray-900/10 lg:pr-6 lg:text-left dark:text-gray-400 dark:lg:border-gray-100/10">
-        Trusted by technical brands
+    <div class="mt-14 flex flex-col items-center gap-4 md:mt-20">
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+        We handle the busywork
       </p>
-      <div class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-6">
-        {brands.map(({ name, logo, width }) => (
-          <div class="flex h-16 items-center justify-center px-4 sm:h-12 sm:px-3">
-            <img
-              src={`/logos/${logo}.svg`}
-              alt={name}
-              class:list={[
-                "max-w-full object-contain brightness-0 opacity-60 transition-opacity hover:opacity-100 dark:invert dark:opacity-80 dark:hover:opacity-100",
-                logo === "nvidia" ? "h-12 sm:h-10" : "h-8 sm:h-7",
-              ]}
-              style={{ width }}
-            />
-          </div>
+      <ul
+        role="list"
+        class="service-track relative isolate flex flex-wrap justify-center gap-2 sm:gap-3"
+      >
+        {services.map(({ icon, label }, index) => (
+          <li
+            class="service-pill group relative flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-medium text-gray-700 shadow-sm transition duration-300 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:text-gray-200"
+            style={{ "--i": index, animationDelay: `${300 + index * 70}ms` }}
+          >
+            <span class="service-icon flex h-7 w-7 items-center justify-center rounded-full transition duration-300 group-hover:rotate-[-8deg]">
+              <Icon name={icon} class="h-4 w-4" aria-hidden="true" />
+            </span>
+            {label}
+          </li>
         ))}
+      </ul>
+    </div>
+
+    <div class="hero-enter-delayed mt-10 rounded-3xl border border-gray-200 bg-white/80 p-6 shadow-sm backdrop-blur md:mt-12 md:p-8 dark:border-gray-800 dark:bg-gray-900/70">
+      <ul
+        role="list"
+        class="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:divide-x md:divide-gray-900/10 dark:md:divide-gray-100/10"
+      >
+        {stats.map(({ count, value, label }) => (
+          <li class="px-2 md:px-6 md:first:pl-0">
+            <p
+              class="font-['Blinker'] text-4xl font-bold leading-none text-gray-900 md:text-5xl dark:text-gray-100"
+              data-count={count}
+            >
+              {value}
+            </p>
+            <p class="mt-2 text-sm text-gray-600 md:text-base dark:text-gray-300">
+              {label}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 grid items-center gap-5 border-t border-gray-900/10 pt-6 lg:grid-cols-[12rem_1fr] dark:border-gray-100/10">
+        <p class="text-center text-xs font-medium uppercase tracking-[0.18em] text-gray-500 lg:text-left dark:text-gray-400">
+          Trusted by technical brands
+        </p>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-6">
+          {brands.map(({ name, logo, width }) => (
+            <div class="flex h-14 items-center justify-center px-4 sm:h-12 sm:px-3">
+              <img
+                src={`/logos/${logo}.svg`}
+                alt={name}
+                class:list={[
+                  "max-w-full object-contain brightness-0 opacity-60 transition duration-300 hover:opacity-100 motion-safe:hover:-translate-y-0.5 dark:invert dark:opacity-80 dark:hover:opacity-100",
+                  logo === "nvidia" ? "h-12 sm:h-10" : "h-8 sm:h-7",
+                ]}
+                style={{ width }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<script>
+  // Count stats up from zero when they scroll into view. The final values are
+  // server-rendered, so nothing changes without JS or with reduced motion.
+  const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          const element = target as HTMLElement;
+          const end = Number(element.dataset.count);
+          const suffix = element.textContent!.trim().replace(/^\d+/, "");
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min((now - start) / 1200, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = `${Math.round(end * eased)}${suffix}`;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    counters.forEach((counter) => observer.observe(counter));
+  }
+</script>
+
 <style>
   .hero-surface {
     background:
-      radial-gradient(ellipse at 50% 0%, #ffedd5 0%, transparent 48%), #faf9f6;
+      radial-gradient(ellipse at 80% 20%, #ffedd5 0%, transparent 45%),
+      radial-gradient(ellipse at 10% 0%, #fff0db 0%, transparent 40%), #faf9f6;
   }
   :global([data-theme="dark"]) .hero-surface {
     background:
-      radial-gradient(ellipse at 50% 0%, #38251d 0%, transparent 48%), #111318;
+      radial-gradient(ellipse at 80% 20%, #38251d 0%, transparent 45%),
+      radial-gradient(ellipse at 10% 0%, #241a16 0%, transparent 40%), #111318;
+  }
+
+  .hero-glow {
+    background: radial-gradient(circle, #fdba74 0%, transparent 70%);
+    opacity: 0.45;
+  }
+  :global([data-theme="dark"]) .hero-glow {
+    background: radial-gradient(circle, #c2410c 0%, transparent 70%);
+    opacity: 0.35;
+  }
+
+  .creator-card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-gray-200);
+    background: #fff;
+    box-shadow: 0 18px 40px -20px rgb(17 24 39 / 0.35);
+  }
+  :global([data-theme="dark"]) .creator-card {
+    border-color: var(--color-gray-700);
+    background: #181b22;
+  }
+
+  .card-slot {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-left {
+    transform: rotate(-7deg);
+  }
+  .card-right {
+    transform: rotate(7deg);
+  }
+  .creator-stack:hover .card-left {
+    transform: translateX(-10px) rotate(-10deg);
+  }
+  .creator-stack:hover .card-right {
+    transform: translateX(10px) rotate(10deg);
+  }
+  .creator-stack:hover .card-front {
+    transform: translateY(-6px);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Service pills: gradient border, tinted icon bubble, and a glow that
+     travels along the row like a campaign moving through the pipeline. */
+  .service-pill {
+    --pill-bg: rgb(255 255 255 / 0.9);
+    --pill-edge: #e5e7eb;
+    --pill-accent: #c53b12;
+    --pill-tint: #ffedd5;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--pill-bg), var(--pill-bg)) padding-box,
+      linear-gradient(135deg, #fdba74, var(--pill-edge) 45%, var(--pill-edge))
+        border-box;
+    backdrop-filter: blur(8px);
+  }
+  .service-pill:hover {
+    background:
+      linear-gradient(var(--pill-bg), var(--pill-bg)) padding-box,
+      linear-gradient(135deg, var(--pill-accent), #fdba74) border-box;
+  }
+  :global([data-theme="dark"]) .service-pill {
+    --pill-bg: rgb(24 27 34 / 0.85);
+    --pill-edge: #374151;
+    --pill-accent: #fdba74;
+    --pill-tint: #38251d;
+  }
+  .service-icon {
+    background: var(--pill-tint);
+    color: var(--pill-accent);
+  }
+  .service-pill:hover .service-icon {
+    background: var(--pill-accent);
+    color: var(--pill-bg);
+  }
+  :global([data-theme="dark"]) .service-pill:hover .service-icon {
+    color: #111318;
+  }
+
+  /* Connector line behind the pills, only when they fit on one row. */
+  @media (min-width: 1024px) {
+    .service-track::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 2rem;
+      right: 2rem;
+      height: 1px;
+      z-index: -1;
+      background: repeating-linear-gradient(
+        90deg,
+        #fdba74 0 6px,
+        transparent 6px 12px
+      );
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes service-glow {
+    0%,
+    14%,
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    5% {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px
+        color-mix(in srgb, var(--pill-accent) 18%, transparent);
+    }
+  }
+  @keyframes track-flow {
+    to {
+      background-position: 24px 0;
+    }
+  }
+
+  @keyframes pill-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-pill {
+      animation: pill-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .service-icon {
+      animation: service-glow 7s ease-in-out infinite;
+      animation-delay: calc(1.5s + var(--i) * 1s);
+    }
+    .service-track::before {
+      animation: track-flow 1.2s linear infinite;
+    }
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+    .float-b {
+      animation-delay: -2s;
+    }
+    .float-c {
+      animation-delay: -4s;
+    }
   }
 </style>
