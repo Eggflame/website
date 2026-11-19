@@ -1,0 +1,486 @@
+---
+import { Icon } from "astro-icon/components";
+import CampaignLink from "../components/CampaignLink";
+import { SITE } from "../config/site.mjs";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const platforms = {
+  youtube: { icon: "tabler:brand-youtube-filled", label: "YouTube" },
+  linkedin: { icon: "tabler:brand-linkedin-filled", label: "LinkedIn" },
+  newsletter: { icon: "tabler:mail", label: "Newsletter" },
+} as const;
+
+type Platform = keyof typeof platforms;
+
+const creators: {
+  name: string;
+  image?: string;
+  reach: { platform: Platform; value: string }[];
+  topics: string[];
+}[] = [
+  {
+    name: "Damien Benveniste",
+    reach: [
+      { platform: "linkedin", value: "173K+" },
+      { platform: "newsletter", value: "80K+" },
+    ],
+    topics: ["Machine learning", "LLMs"],
+  },
+  {
+    name: "Lan Chu",
+    reach: [{ platform: "linkedin", value: "35K+" }],
+    topics: ["Data science", "LLMs", "AI"],
+  },
+  {
+    name: "Shirin Khosravi Jam",
+    reach: [
+      { platform: "linkedin", value: "140K+" },
+      { platform: "newsletter", value: "60K+" },
+    ],
+    topics: ["ML engineering", "AI"],
+  },
+  {
+    name: "Neo Kim",
+    reach: [
+      { platform: "linkedin", value: "380K+" },
+      { platform: "newsletter", value: "250K+" },
+    ],
+    topics: ["System design", "Backend"],
+  },
+  {
+    name: "Arjan Egges",
+    image: "/images/arjan.jpg",
+    reach: [
+      { platform: "youtube", value: "300K+" },
+      { platform: "newsletter", value: "40K+" },
+    ],
+    topics: ["Python", "Software design"],
+  },
+];
+
+// First and last initial, e.g. "Shirin Khosravi Jam" -> "SJ".
+const initials = (name: string) => {
+  const parts = name.split(" ");
+  return parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "");
+};
+
+const communities = [
+  {
+    name: "AI & Machine Learning",
+    members: "2.8M+",
+    icon: "tabler:cpu",
+    color: "",
+  },
+  {
+    name: "Data Science",
+    members: "1M+",
+    icon: "tabler:chart-bar",
+    color: "",
+  },
+  {
+    name: "Business Intelligence, Analytics & Data Visualization",
+    members: "1M+",
+    icon: "tabler:stack-2",
+    color: "",
+  },
+  {
+    name: "Python Developers",
+    members: "2.8M+",
+    icon: "tabler:brand-python",
+    color: "text-[#3776ab] dark:text-[#6aa5d8]",
+  },
+  {
+    name: "Java Developers",
+    members: "1M+",
+    icon: "tabler:coffee",
+    color: "text-[#e76f00] dark:text-[#f89820]",
+  },
+];
+
+const newsletterStats = [
+  { icon: "tabler:users", value: "40K+", label: "Subscribers" },
+  { icon: "tabler:mail-opened", value: "40%", label: "Open rate" },
+  { icon: "tabler:pointer", value: "2K–3K", label: "Clicks per issue" },
+];
+---
+
+<SiteLayout
+  title={`Creators & Media | ${SITE.title}`}
+  description="Meet the technical creators and developer-focused media behind Eggflame campaigns: YouTube, LinkedIn communities, and newsletters."
+>
+  <div class="page-surface">
+    <section
+      class="mx-auto max-w-6xl px-4 pt-16 pb-12 md:pt-24 md:pb-16"
+      aria-labelledby="creators-heading"
+    >
+      <div class="hero-enter">
+        <p class="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+          Creator roster
+        </p>
+        <h1
+          id="creators-heading"
+          class="max-w-4xl text-5xl font-bold leading-[0.95] tracking-tight text-gray-900 md:text-6xl lg:text-7xl dark:text-gray-100"
+        >
+          Reach developers through the people
+          <span class="text-[#c53b12] dark:text-orange-300">they trust.</span>
+        </h1>
+        <p class="mt-6 max-w-3xl text-xl leading-relaxed text-gray-600 md:text-2xl dark:text-gray-300">
+          30+ leading voices in AI and software engineering, ready to explain,
+          demo, and recommend your product.
+        </p>
+      </div>
+
+      <ul
+        role="list"
+        class="mt-14 grid grid-cols-2 gap-3 sm:gap-5 md:mt-16 md:grid-cols-3 lg:grid-cols-5 lg:gap-4"
+      >
+        {creators.map(({ name, image, reach, topics }, index) => (
+          <li
+            class="creator-card group flex flex-col items-center rounded-3xl border border-gray-200 bg-white/90 p-4 text-center shadow-sm sm:p-6 transition duration-300 hover:border-orange-300 hover:shadow-xl motion-safe:hover:-translate-y-1 dark:border-gray-800 dark:bg-gray-900/80 dark:hover:border-orange-400/50"
+            style={{ animationDelay: `${150 + index * 80}ms` }}
+          >
+            <div class="avatar-ring rounded-full p-1 transition duration-300">
+              {image ? (
+                <img
+                  src={image}
+                  alt=""
+                  width="500"
+                  height="500"
+                  class="h-20 w-20 rounded-full object-cover sm:h-28 sm:w-28"
+                />
+              ) : (
+                <span
+                  class="avatar-initials flex h-20 w-20 items-center justify-center rounded-full font-['Blinker'] text-3xl sm:h-28 sm:w-28 sm:text-4xl font-bold"
+                  aria-hidden="true"
+                >
+                  {initials(name)}
+                </span>
+              )}
+            </div>
+            <h2 class="mt-4 text-xl font-bold leading-tight lg:text-lg text-gray-900 dark:text-gray-100">
+              {name}
+            </h2>
+            <ul role="list" class="mt-3 flex flex-col items-center gap-1.5">
+              {reach.map(({ platform, value }) => (
+                <li class="flex items-center gap-2 text-gray-700 dark:text-gray-200">
+                  <Icon
+                    name={platforms[platform].icon}
+                    class:list={[
+                      "h-5 w-5 shrink-0",
+                      platform === "youtube" && "text-[#ff0000]",
+                      platform === "linkedin" &&
+                        "text-[#0a66c2] dark:text-[#3b8fe0]",
+                      platform === "newsletter" &&
+                        "text-gray-500 dark:text-gray-400",
+                    ]}
+                    aria-hidden="true"
+                  />
+                  <span class="sr-only">{platforms[platform].label}:</span>
+                  <span class="font-['Blinker'] text-lg font-bold">
+                    {value}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto w-full pt-5">
+              <p class="topic-line border-t border-gray-200 pt-4 text-sm leading-snug lg:text-xs xl:text-[13px] text-gray-600 transition-colors duration-300 dark:border-gray-800 dark:text-gray-400">
+                <span class="sr-only">Topics: </span>
+                {topics.map((topic, i) => (
+                  <>
+                    {i > 0 && (
+                      <span
+                        class="mx-1 text-[#c53b12] lg:mx-0.5 dark:text-orange-300"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                    )}
+                    <span class="whitespace-nowrap">{topic}</span>
+                  </>
+                ))}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-center text-gray-600 dark:text-gray-300">
+        …and 25+ more creators across AI, data, Python, Java &amp; DevOps.
+      </p>
+    </section>
+  </div>
+
+  <section
+    class="mx-auto max-w-6xl px-4 py-16 md:py-24"
+    aria-labelledby="media-heading"
+  >
+    <p class="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+      Owned media
+    </p>
+    <h2
+      id="media-heading"
+      class="max-w-4xl text-4xl font-bold leading-[0.95] tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-gray-100"
+    >
+      Developer-focused media we
+      <span class="text-[#c53b12] dark:text-orange-300">own and operate.</span>
+    </h2>
+
+    <div class="mt-12 grid gap-6 md:mt-14 lg:grid-cols-2">
+      <article
+        class="media-card rounded-3xl border border-gray-200 bg-white p-6 md:p-8 dark:border-gray-800 dark:bg-gray-900"
+        aria-labelledby="linkedin-heading"
+      >
+        <header class="flex items-start gap-4">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0a66c2] text-white shadow-md">
+            <Icon
+              name="tabler:brand-linkedin-filled"
+              class="h-8 w-8"
+              aria-hidden="true"
+            />
+          </span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h3
+                id="linkedin-heading"
+                class="text-2xl font-bold leading-tight text-gray-900 md:text-3xl dark:text-gray-100"
+              >
+                LinkedIn communities
+              </h3>
+              <span class="rounded-full bg-[#ffedd5] px-2.5 py-0.5 text-xs font-semibold text-[#9a3412] dark:bg-[#38251d] dark:text-orange-200">
+                8M+ members
+              </span>
+            </div>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              Five large, developer-focused communities.
+            </p>
+          </div>
+        </header>
+
+        <ul
+          role="list"
+          class="mt-6 divide-y divide-gray-200 dark:divide-gray-800"
+        >
+          {communities.map(({ name, members, icon, color }) => (
+            <li class="community-row group flex items-center gap-4 py-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffedd5] transition duration-300 group-hover:scale-110 group-hover:-rotate-6 dark:bg-[#38251d]">
+                <Icon
+                  name={icon}
+                  class:list={[
+                    "h-6 w-6",
+                    color || "text-[#c53b12] dark:text-orange-300",
+                  ]}
+                  aria-hidden="true"
+                />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="font-semibold leading-snug text-gray-900 dark:text-gray-100">
+                  {name}
+                </p>
+              </div>
+              <p class="font-['Blinker'] text-xl font-bold text-gray-900 dark:text-gray-100">
+                {members}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article
+        class="media-card flex flex-col rounded-3xl border border-gray-200 bg-white p-6 md:p-8 dark:border-gray-800 dark:bg-gray-900"
+        aria-labelledby="newsletter-heading"
+      >
+        <header class="flex items-start gap-4">
+          <img
+            src="/logos/arjancodes.png"
+            alt="ArjanCodes"
+            width="56"
+            height="56"
+            class="h-14 w-14 shrink-0 rounded-2xl shadow-md"
+          />
+          <div>
+            <h3
+              id="newsletter-heading"
+              class="text-2xl font-bold leading-tight text-gray-900 md:text-3xl dark:text-gray-100"
+            >
+              ArjanCodes newsletter
+            </h3>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              A weekly newsletter for developers, data and AI engineers.
+            </p>
+          </div>
+        </header>
+
+        <dl class="mt-8 grid grid-cols-3 divide-x divide-gray-200 dark:divide-gray-800">
+          {newsletterStats.map(({ icon, value, label }) => (
+            <div class="flex flex-col items-center gap-1 px-2 text-center">
+              <Icon
+                name={icon}
+                class="mb-1 h-7 w-7 text-[#c53b12] dark:text-orange-300"
+                aria-hidden="true"
+              />
+              <dt class="order-2 text-sm text-gray-600 dark:text-gray-300">
+                {label}
+              </dt>
+              <dd class="font-['Blinker'] text-3xl font-bold leading-none text-gray-900 md:text-4xl dark:text-gray-100">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div
+          class="newsletter-preview relative mt-8 flex-1 overflow-hidden rounded-t-2xl border border-b-0 border-gray-200 bg-[#faf9f6] px-6 pt-6 shadow-[0_-12px_30px_-20px_rgb(17_24_39_/_0.35)] dark:border-gray-700 dark:bg-[#111318]"
+          aria-hidden="true"
+        >
+          <p class="flex items-center justify-center gap-2 font-['Blinker'] text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <img
+              src="/logos/arjancodes.png"
+              alt=""
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-lg"
+            />
+            ArjanCodes
+          </p>
+          <p class="mt-1 text-center text-sm font-medium text-gray-500 dark:text-gray-400">
+            Become a better software developer
+          </p>
+          <div class="mt-5 space-y-2.5">
+            <div class="skeleton h-2.5 w-full"></div>
+            <div class="skeleton h-2.5 w-4/5"></div>
+          </div>
+          <div class="mt-5 flex gap-4 pb-6">
+            <div class="sponsor-slot relative flex h-20 w-2/5 shrink-0 items-end overflow-hidden rounded-lg bg-gradient-to-br from-[#fdba74] to-[#c53b12] p-2">
+              <span class="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9a3412]">
+                Your product
+              </span>
+            </div>
+            <div class="flex-1 space-y-2.5 pt-1">
+              <div class="skeleton h-2.5 w-full"></div>
+              <div class="skeleton h-2.5 w-11/12"></div>
+              <div class="skeleton h-2.5 w-3/5"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="mt-16 rounded-3xl bg-gray-900 px-8 py-10 text-white md:mt-20 md:px-10 md:py-12 dark:ring-1 dark:ring-gray-700">
+      <h2 class="mb-5 text-3xl font-bold md:text-4xl">
+        Put your product in front of the right developers
+      </h2>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">
+        Tell us who you want to reach and we’ll put together the right mix of
+        creators, communities, and newsletters for your campaign.
+      </p>
+      <CampaignLink
+        label="Plan a campaign"
+        className="mt-8 bg-white text-gray-900 hover:bg-white/90 dark:bg-white dark:text-gray-900"
+      />
+    </section>
+  </section>
+</SiteLayout>
+
+<style>
+  .page-surface {
+    background:
+      radial-gradient(ellipse at 85% 0%, #ffedd5 0%, transparent 45%),
+      radial-gradient(ellipse at 0% 10%, #fff0db 0%, transparent 40%), #faf9f6;
+  }
+  :global([data-theme="dark"]) .page-surface {
+    background:
+      radial-gradient(ellipse at 85% 0%, #38251d 0%, transparent 45%),
+      radial-gradient(ellipse at 0% 10%, #241a16 0%, transparent 40%), #111318;
+  }
+
+  .avatar-ring {
+    background: linear-gradient(135deg, #fdba74, #e5e7eb 60%);
+  }
+  .creator-card:hover .avatar-ring {
+    background: linear-gradient(135deg, #c53b12, #fdba74);
+  }
+  :global([data-theme="dark"]) .avatar-ring {
+    background: linear-gradient(135deg, #c2410c, #374151 60%);
+  }
+  :global([data-theme="dark"]) .creator-card:hover .avatar-ring {
+    background: linear-gradient(135deg, #fdba74, #c2410c);
+  }
+
+  .creator-card:hover .topic-line {
+    border-color: #fdba74;
+  }
+  :global([data-theme="dark"]) .creator-card:hover .topic-line {
+    border-color: rgb(251 146 60 / 0.4);
+  }
+
+  .avatar-initials {
+    background: linear-gradient(135deg, #fff0db, #ffedd5);
+    color: #c53b12;
+  }
+  :global([data-theme="dark"]) .avatar-initials {
+    background: linear-gradient(135deg, #38251d, #241a16);
+    color: #fdba74;
+  }
+
+  .skeleton {
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background-size: 200% 100%;
+  }
+  :global([data-theme="dark"]) .skeleton {
+    background: linear-gradient(90deg, #1f2937 0%, #374151 50%, #1f2937 100%);
+    background-size: 200% 100%;
+  }
+
+  .sponsor-slot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+  @keyframes sheen {
+    0%,
+    60% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .creator-card {
+      animation: card-in 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .skeleton {
+      animation: shimmer 2.4s linear infinite;
+    }
+    .sponsor-slot::after {
+      animation: sheen 4s ease-in-out infinite;
+    }
+  }
+</style>
