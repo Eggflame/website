@@ -54,10 +54,7 @@ export default function CampaignCards() {
             <CardHeader>
               <div className="mb-4 flex items-center justify-between">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
-                  <Icon
-                    aria-hidden="true"
-                    className="size-6"
-                  />
+                  <Icon aria-hidden="true" className="size-6" />
                 </span>
                 <span
                   aria-hidden="true"

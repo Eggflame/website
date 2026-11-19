@@ -1,6 +1,7 @@
 export const SITE = {
   title: "Eggflame",
-  description: "Eggflame connects AI and software companies with trusted creators to reach developers through high-quality, technical content.",
+  description:
+    "Eggflame connects AI and software companies with trusted creators to reach developers through high-quality, technical content.",
   defaultLanguage: "en",
   url: "https://www.eggflame.com", // Update this with your actual site URL
   author: "Eggflame",

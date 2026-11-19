@@ -59,7 +59,7 @@ const robotsContent = [
         try {
           const stored = localStorage.getItem(key);
           if (stored === "light" || stored === "dark") preference = stored;
-        } catch{
+        } catch {
           // Storage unavailable (e.g. private mode): fall back to system theme.
         }
 
@@ -100,7 +100,7 @@ const robotsContent = [
               : "dark";
           try {
             localStorage.setItem(key, preference);
-          } catch{
+          } catch {
             // Storage unavailable: the choice applies to this page only.
           }
           applyTheme();
