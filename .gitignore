@@ -1,3 +1,18 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Build output and generated Astro files
+dist/
+.astro/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS files
 .DS_Store
-dist
