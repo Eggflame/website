@@ -1,38 +1,54 @@
 [
   {
-    "title": "Reaching Python and AI engineers",
-    "description": "A multi-creator campaign for a developer tool, reaching Python and AI engineers through newsletters and LinkedIn.",
-    "client": "Confidential",
-    "productType": "Developer tool",
-    "campaignGoals": "Brand awareness; User acquisition",
-    "targetAudience": "Python Engineers, AI Engineers",
-    "creators": "4",
-    "platforms": "Newsletters, LinkedIn",
-    "impressions": "175K",
-    "clicks": "1,056"
+    "client": "AWS",
+    "logo": "/logos/aws.svg",
+    "title": "Developer awareness",
+    "description": "Several creators teamed up to put an AWS developer e-book in front of Python and AI engineers.",
+    "stats": [
+      { "label": "Impressions", "value": "175K", "icon": "tabler:eye" },
+      { "label": "Clicks", "value": "1,056", "icon": "tabler:pointer" },
+      { "label": "Leads", "value": "53", "icon": "tabler:users-group" }
+    ],
+    "creators": [
+      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
+      { "name": "Robbert van Vlijmen", "image": "/images/robbert.jpg" },
+      { "name": "Newsletters", "icon": "tabler:mail" }
+    ],
+    "moreCreators": 2
   },
   {
-    "title": "Use case 02",
-    "description": null,
-    "client": null,
-    "productType": null,
-    "campaignGoals": null,
-    "targetAudience": null,
-    "creators": null,
-    "platforms": null,
-    "impressions": null,
-    "clicks": null
+    "client": "Orq.ai",
+    "logo": null,
+    "title": "Product launch",
+    "description": "Launch buzz and demand generation across newsletters, LinkedIn and YouTube.",
+    "stats": [
+      { "label": "Impressions", "value": "110K", "icon": "tabler:eye" },
+      { "label": "Clicks", "value": "601", "icon": "tabler:pointer" },
+      { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
+    ],
+    "creators": [
+      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
+      { "name": "Robbert van Vlijmen", "image": "/images/robbert.jpg" },
+      { "name": "YouTube", "icon": "tabler:brand-youtube" },
+      { "name": "AI publications", "icon": "tabler:stack-2" }
+    ],
+    "moreCreators": 3
   },
   {
-    "title": "Use case 03",
-    "description": null,
-    "client": null,
-    "productType": null,
-    "campaignGoals": null,
-    "targetAudience": null,
-    "creators": null,
-    "platforms": null,
-    "impressions": null,
-    "clicks": null
+    "client": "AtScale",
+    "logo": "/logos/atscale.svg",
+    "title": "Webinar promotion",
+    "description": "Filling seats for a technical webinar on data quality and AI accuracy.",
+    "stats": [
+      { "label": "Impressions", "value": "53K", "icon": "tabler:eye" },
+      { "label": "Leads", "value": "53", "icon": "tabler:pointer" },
+      { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
+    ],
+    "creators": [
+      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
+      { "name": "Python community", "icon": "tabler:brand-python" },
+      { "name": "Newsletters", "icon": "tabler:mail" }
+    ],
+    "moreCreators": 1
   }
 ]

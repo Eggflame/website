@@ -4,10 +4,16 @@ import { SITE } from "../config/site.mjs";
 import useCases from "../data/use-cases.json";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const platformIcons: Record<string, string> = {
-  Newsletters: "tabler:mail",
-  LinkedIn: "tabler:brand-linkedin",
-};
+// Show at most four circles per card, including the "+N" circle.
+const MAX_CIRCLES = 4;
+const cards = useCases.map((useCase) => {
+  const total = useCase.creators.length + useCase.moreCreators;
+  const shown =
+    total <= MAX_CIRCLES
+      ? useCase.creators
+      : useCase.creators.slice(0, MAX_CIRCLES - 1);
+  return { ...useCase, shown, hidden: total - shown.length };
+});
 ---
 
 <SiteLayout
@@ -15,109 +21,106 @@ const platformIcons: Record<string, string> = {
   description="Explore creator-led campaigns connecting developer-tool brands with Python and AI engineers."
   noindex
 >
-  <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
+  <section class="max-w-6xl mx-auto px-4 py-20 md:py-28">
     <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400">
       Use cases
     </p>
-    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100">
-      Technical audiences. Meaningful results.
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] tracking-tight mb-8 max-w-4xl dark:text-gray-100">
+      How brands put our
+      <span class="text-[#c53b12] dark:text-orange-300">creators</span> to work.
     </h1>
     <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300">
-      See how brands reach developers and AI engineers through trusted creators
-      and publications.
+      From first impression to qualified lead: real campaigns reaching
+      developers and AI engineers through voices they trust.
     </p>
 
-    <div class="mt-16 md:mt-20 space-y-8">
-      {useCases.map((useCase, index) => (
+    <div class="mt-16 md:mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {cards.map((useCase, index) => (
         <article
           aria-labelledby={`use-case-${index + 1}`}
-          class="rounded-3xl border border-gray-200 bg-white p-6 md:p-10 dark:border-gray-700 dark:bg-gray-900"
+          class="flex flex-col rounded-3xl border border-gray-200 bg-white p-6 md:p-7 dark:border-gray-700 dark:bg-gray-900"
         >
-          <header class="grid gap-6 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-8">
-            <div class="flex items-center gap-3 sm:min-h-24 sm:border-r sm:border-gray-200 sm:pr-8 dark:sm:border-gray-700">
-              <Icon
-                name="tabler:building"
-                class="h-10 w-10 shrink-0 text-orange-600 dark:text-orange-400"
-                aria-hidden="true"
-              />
-              <div>
-                <p class="text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-                  Campaign {String(index + 1).padStart(2, "0")}
-                </p>
-                <p class="mt-1 font-semibold text-gray-900 dark:text-gray-100">
-                  {useCase.client ?? "Brand to be announced"}
-                </p>
-              </div>
+          <header class="flex min-h-16 items-center gap-5">
+            <div class="flex w-28 shrink-0 items-center">
+              {useCase.logo ? (
+                <img
+                  src={useCase.logo}
+                  alt={useCase.client}
+                  class="max-h-10 w-full object-contain object-left dark:brightness-0 dark:invert"
+                />
+              ) : (
+                <span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                  {useCase.client}
+                </span>
+              )}
             </div>
-            <h2
-              id={`use-case-${index + 1}`}
-              class="text-2xl md:text-3xl font-bold leading-tight text-gray-900 dark:text-gray-100"
-            >
-              {useCase.title}
-            </h2>
+            <div class="self-stretch border-l border-gray-200 dark:border-gray-700" />
+            <div>
+              <p class="text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                Campaign {String(index + 1).padStart(2, "0")}
+              </p>
+              <h2
+                id={`use-case-${index + 1}`}
+                class="mt-1 text-lg font-bold leading-snug text-gray-900 dark:text-gray-100"
+              >
+                {useCase.title}
+              </h2>
+            </div>
           </header>
 
-          <p class="mt-8 text-lg sm:text-xl leading-relaxed text-gray-600 dark:text-gray-300">
-            {useCase.description ?? "Campaign details coming soon."}
-          </p>
-          <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
-            <span class="font-semibold">Goals:</span>{" "}
-            {useCase.campaignGoals ?? "To be added"}
+          <p class="mt-6 leading-relaxed text-gray-600 dark:text-gray-300">
+            {useCase.description}
           </p>
 
-          <dl class="my-8 grid grid-cols-2 divide-x divide-gray-200 border-y border-gray-200 py-7 dark:divide-gray-700 dark:border-gray-700">
-            {[
-              ["Impressions", useCase.impressions, "tabler:eye"],
-              ["Clicks", useCase.clicks, "tabler:pointer"],
-            ].map(([label, value, icon]) => (
-              <div class="flex flex-col items-center gap-2 px-3 text-center">
+          <dl class="my-6 grid grid-cols-3 divide-x divide-gray-200 border-y border-gray-200 py-6 dark:divide-gray-700 dark:border-gray-700">
+            {useCase.stats.map(({ label, value, icon }) => (
+              <div class="flex flex-col items-center gap-1 px-2 text-center">
                 <Icon
-                  name={icon!}
-                  class="mb-1 h-8 w-8 text-orange-600 dark:text-orange-400"
+                  name={icon}
+                  class="mb-2 h-7 w-7 text-[#c53b12] dark:text-orange-400"
                   aria-hidden="true"
                 />
-                <dt class="order-2 text-sm sm:text-base text-gray-600 dark:text-gray-300">
+                <dt class="order-2 text-sm text-gray-600 dark:text-gray-300">
                   {label}
                 </dt>
-                <dd class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-                  {value ?? (
-                    <span class="text-base font-medium tracking-normal text-gray-500 dark:text-gray-400">
-                      To be added
-                    </span>
-                  )}
+                <dd class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                  {value}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
-            Creators / publications involved
+          <h3 class="mt-auto text-sm font-semibold text-gray-900 dark:text-gray-100">
+            Creators &amp; publications involved
           </h3>
-          <div class="mt-5 flex flex-wrap items-center gap-4">
-            <div class="flex h-20 min-w-20 flex-col items-center justify-center rounded-2xl border border-gray-200 px-4 dark:border-gray-700">
-              <span class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                {useCase.creators ?? "—"}
-              </span>
-              <span class="text-xs text-gray-500 dark:text-gray-400">
-                {useCase.creators ? "involved" : "Coming soon"}
-              </span>
-            </div>
-            {useCase.platforms &&
-              useCase.platforms.split(",").map((platform) => (
-                <div class="flex h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-gray-200 px-4 dark:border-gray-700">
-                  {platformIcons[platform.trim()] && (
+          <ul role="list" class="mt-4 flex flex-wrap items-center gap-3">
+            {useCase.shown.map((creator) => (
+              <li title={creator.name}>
+                {creator.image ? (
+                  <img
+                    src={creator.image}
+                    alt={creator.name}
+                    class="h-14 w-14 rounded-full object-cover ring-1 ring-gray-200 dark:ring-gray-700"
+                  />
+                ) : (
+                  <span class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 bg-orange-50 dark:border-gray-700 dark:bg-gray-800">
                     <Icon
-                      name={platformIcons[platform.trim()]}
-                      class="h-7 w-7 text-orange-600 dark:text-orange-400"
+                      name={creator.icon!}
+                      class="h-7 w-7 text-[#c53b12] dark:text-orange-400"
                       aria-hidden="true"
                     />
-                  )}
-                  <span class="text-xs font-medium text-gray-600 dark:text-gray-300">
-                    {platform.trim()}
+                    <span class="sr-only">{creator.name}</span>
                   </span>
-                </div>
-              ))}
-          </div>
+                )}
+              </li>
+            ))}
+            {useCase.hidden > 0 && (
+              <li class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 text-sm font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                <span aria-hidden="true">+{useCase.hidden}</span>
+                <span class="sr-only">and {useCase.hidden} more</span>
+              </li>
+            )}
+          </ul>
         </article>
       ))}
     </div>
