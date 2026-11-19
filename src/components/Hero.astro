@@ -1,6 +1,7 @@
 ---
 import CampaignLink from "./CampaignLink";
 import { buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 import { Icon } from "astro-icon/components";
 
 const brands = [
@@ -48,15 +49,17 @@ const stats = [
           <CampaignLink label="Plan a campaign" />
           <a
             href="#why-creators"
-            class={buttonVariants({
-              variant: "outline",
-              size: "lg",
-              className:
-                "h-12 rounded-full bg-white/60 px-6 dark:bg-gray-900/60",
-            })}
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "group h-12 rounded-full bg-white/60 px-6 font-semibold motion-safe:hover:-translate-y-0.5 dark:bg-gray-900/60",
+            )}
           >
             Why creators?
-            <Icon name="tabler:arrow-down" class="h-4 w-4" aria-hidden="true" />
+            <Icon
+              name="tabler:arrow-down"
+              class="h-4 w-4 transition-transform motion-safe:group-hover:translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
@@ -64,7 +67,7 @@ const stats = [
       <div
         class="creator-stack hero-enter-delayed relative mx-auto h-[22rem] w-full max-w-[30rem] sm:h-[25rem]"
         role="img"
-        aria-label="Creator cards for Arjan Egges of ArjanCodes, Robbert van Vlijmen of AIgents, and 30+ more technical creators"
+        aria-label="Creator cards for Arjan of ArjanCodes, Robbert of AI without the PhD (45K+ on LinkedIn), and 30+ more technical creators"
       >
         <div
           class="hero-glow absolute inset-8 rounded-full blur-3xl"
@@ -85,13 +88,21 @@ const stats = [
             <p class="mt-3 truncate pl-1 font-['Blinker'] text-lg font-bold">
               Robbert
             </p>
-            <p class="flex items-center gap-1.5 pl-1 text-xs text-gray-600 dark:text-gray-300">
+            <p class="mt-1 flex items-center gap-1.5 pl-1 text-xs text-gray-700 dark:text-gray-200">
               <Icon
-                name="tabler:users-group"
-                class="h-4 w-4"
+                name="tabler:brand-linkedin-filled"
+                class="h-4 w-4 shrink-0 text-[#0a66c2] dark:text-[#3b8fe0]"
                 aria-hidden="true"
               />
-              AIgents
+              45K+
+            </p>
+            <p class="mt-1 flex items-start gap-1.5 pr-[36%] pl-1 text-xs leading-tight text-gray-600 dark:text-gray-300">
+              <Icon
+                name="tabler:users-group"
+                class="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              AI without the PhD
             </p>
           </div>
         </div>
@@ -125,13 +136,13 @@ const stats = [
               class="aspect-square w-full rounded-xl object-cover"
             />
             <p class="mt-3 text-center font-['Blinker'] text-xl font-bold sm:text-2xl">
-              Arjan Egges
+              Arjan
             </p>
             <div class="mt-2 flex flex-col items-center gap-1.5 text-sm text-gray-700 dark:text-gray-200">
               <span class="flex items-center gap-2">
                 <Icon
                   name="tabler:brand-youtube-filled"
-                  class="h-5 w-5 text-[#c53b12] dark:text-orange-300"
+                  class="h-5 w-5 text-[#ff0000]"
                   aria-hidden="true"
                 />
                 300K+
