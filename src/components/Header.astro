@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import MobileNavigation, { navigation } from "./MobileNavigation";
+import MobileNavigation from "./MobileNavigation";
+import { navigation } from "../data/navigation";
 import { buttonVariants } from "./ui/button";
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---

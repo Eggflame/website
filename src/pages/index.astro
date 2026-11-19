@@ -10,10 +10,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 <SiteLayout
   title={SITE.title}
   description="Creator marketing for AI, data & software companies. Eggflame connects technical brands with creators who can explain, demo, and sell complex products—while we handle strategy, tracking, and optimization."
-  canonicalURL={SITE.url}
 >
   <Hero />
-  <ScrollReveal client:visible>
+  <ScrollReveal client:load>
     <CampaignCards />
   </ScrollReveal>
   <MarketingComparison />

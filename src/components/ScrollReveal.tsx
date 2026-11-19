@@ -2,51 +2,34 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
+  /** Delay in seconds before the reveal starts. */
   delay?: number;
-  direction?: "up" | "down" | "left" | "right";
-  distance?: number;
-  duration?: number;
-  scale?: boolean;
 }
 
-// Keep server-rendered content visible before hydration and without JavaScript.
+// Fades content up when it scrolls into view. Server-rendered content stays
+// visible before hydration, without JavaScript, and with reduced motion.
 export default function ScrollReveal({
   children,
   delay = 0,
-  direction = "up",
-  distance = 24,
-  duration = 0.6,
-  scale = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = ref.current;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     if (!element) return;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let animation: Animation | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        if (preference.matches) return;
-        const x =
-          direction === "left"
-            ? distance
-            : direction === "right"
-              ? -distance
-              : 0;
-        const y =
-          direction === "up" ? distance : direction === "down" ? -distance : 0;
+        if (reducedMotion.matches) return;
         animation = element.animate(
           [
-            {
-              opacity: 0,
-              transform: `translate(${x}px, ${y}px) scale(${scale ? 0.97 : 1})`,
-            },
-            { opacity: 1, transform: "translate(0, 0) scale(1)" },
+            { opacity: 0, transform: "translateY(24px)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
           {
-            duration: duration * 1000,
+            duration: 600,
             delay: delay * 1000,
             easing: "ease-out",
             fill: "backwards",
@@ -56,15 +39,15 @@ export default function ScrollReveal({
       { threshold: 0.08 },
     );
     const cancel = () => {
-      if (preference.matches) animation?.cancel();
+      if (reducedMotion.matches) animation?.cancel();
     };
-    preference.addEventListener("change", cancel);
+    reducedMotion.addEventListener("change", cancel);
     observer.observe(element);
     return () => {
       observer.disconnect();
       animation?.cancel();
-      preference.removeEventListener("change", cancel);
+      reducedMotion.removeEventListener("change", cancel);
     };
-  }, [delay, direction, distance, duration, scale]);
+  }, [delay]);
   return <div ref={ref}>{children}</div>;
 }

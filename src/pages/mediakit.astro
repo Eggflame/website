@@ -1,5 +1,5 @@
 ---
-import ScrollReveal from "../components/ScrollReveal.tsx";
+import ScrollReveal from "../components/ScrollReveal";
 import { SITE } from "../config/site.mjs";
 import mediaKit from "../data/media-kit.json";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -10,10 +10,9 @@ const { metrics } = mediaKit;
 <SiteLayout
   title={`Media Kit | ${SITE.title}`}
   description="Eggflame Media Kit – reach millions of developers and AI professionals through trusted creators."
-  canonicalURL={`${SITE.url}/mediakit`}
 >
   <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
-    <ScrollReveal client:idle>
+    <ScrollReveal client:load>
       <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400">
         Media Kit
       </p>

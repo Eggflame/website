@@ -10,13 +10,7 @@ import {
   SheetTrigger,
   SheetClose,
 } from "./ui/sheet";
-
-export const navigation = [
-  { href: "/about", label: "About" },
-  { href: "/mediakit", label: "Media Kit" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
-];
+import { navigation } from "../data/navigation";
 
 export default function MobileNavigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
