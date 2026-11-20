@@ -30,7 +30,7 @@ weekly update pull requests for npm packages and GitHub Actions.
 
 ## Structure
 
-- `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases.
+- `src/pages/`: Home, About, FAQ, Contact, and Use Cases. `_creators.astro` is a draft creators page, unpublished until creators approve; rename it to `creators.astro` and re-add the nav link to publish.
 - `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
 - `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
   Pages pass `title`, `description`, and optionally `noindex`; the canonical URL
