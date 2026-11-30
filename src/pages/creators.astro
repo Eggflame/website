@@ -32,20 +32,20 @@ const creators: {
     topics: ["Data science", "LLMs", "AI"],
   },
   {
-    name: "Shirin Khosravi Jam",
-    reach: [
-      { platform: "linkedin", value: "140K+" },
-      { platform: "newsletter", value: "60K+" },
-    ],
-    topics: ["ML engineering", "AI"],
-  },
-  {
     name: "Neo Kim",
     reach: [
       { platform: "linkedin", value: "380K+" },
       { platform: "newsletter", value: "250K+" },
     ],
     topics: ["System design", "Backend"],
+  },
+  {
+    name: "Maria Vechtomova",
+    reach: [
+      { platform: "linkedin", value: "60K+" },
+      { platform: "newsletter", value: "13K+" },
+    ],
+    topics: ["MLOps", "ML engineering"],
   },
   {
     name: "Arjan Egges",
@@ -56,9 +56,15 @@ const creators: {
     ],
     topics: ["Python", "Software design"],
   },
+  {
+    name: "Robbert van Vlijmen",
+    image: "/images/robbert.jpg",
+    reach: [{ platform: "linkedin", value: "45K+" }],
+    topics: ["AI", "Data science"],
+  },
 ];
 
-// First and last initial, e.g. "Shirin Khosravi Jam" -> "SJ".
+// First and last initial, e.g. "Maria Vechtomova" -> "MV".
 const initials = (name: string) => {
   const parts = name.split(" ");
   return parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "");
@@ -132,7 +138,7 @@ const newsletterStats = [
 
       <ul
         role="list"
-        class="mt-14 grid grid-cols-2 gap-3 sm:gap-5 md:mt-16 md:grid-cols-3 lg:grid-cols-5 lg:gap-4"
+        class="mt-14 grid grid-cols-2 gap-3 sm:gap-5 md:mt-16 md:grid-cols-3 lg:gap-6"
       >
         {creators.map(({ name, image, reach, topics }, index) => (
           <li
@@ -157,7 +163,7 @@ const newsletterStats = [
                 </span>
               )}
             </div>
-            <h2 class="mt-4 text-xl font-bold leading-tight lg:text-lg text-gray-900 dark:text-gray-100">
+            <h2 class="mt-4 text-xl font-bold leading-tight text-gray-900 dark:text-gray-100">
               {name}
             </h2>
             <ul role="list" class="mt-3 flex flex-col items-center gap-1.5">
@@ -183,13 +189,13 @@ const newsletterStats = [
               ))}
             </ul>
             <div class="mt-auto w-full pt-5">
-              <p class="topic-line border-t border-gray-200 pt-4 text-sm leading-snug lg:text-xs xl:text-[13px] text-gray-600 transition-colors duration-300 dark:border-gray-800 dark:text-gray-400">
+              <p class="topic-line border-t border-gray-200 pt-4 text-sm leading-snug text-gray-600 transition-colors duration-300 dark:border-gray-800 dark:text-gray-400">
                 <span class="sr-only">Topics: </span>
                 {topics.map((topic, i) => (
                   <>
                     {i > 0 && (
                       <span
-                        class="mx-1 text-[#c53b12] lg:mx-0.5 dark:text-orange-300"
+                        class="mx-1 text-[#c53b12] dark:text-orange-300"
                         aria-hidden="true"
                       >
                         ·
@@ -204,7 +210,7 @@ const newsletterStats = [
         ))}
       </ul>
       <p class="mt-8 text-center text-gray-600 dark:text-gray-300">
-        …and 25+ more creators across AI, data, Python, Java &amp; DevOps.
+        …and 20+ more creators across AI, data, Python, Java &amp; DevOps.
       </p>
     </section>
   </div>
