@@ -31,7 +31,9 @@ weekly update pull requests for npm packages and GitHub Actions.
 Development guidelines (dependencies, content about creators, gotchas, issues
 and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the
 code-quality checklist to run before finishing a change is in
-`.claude/skills/housekeeping/SKILL.md`.
+`.claude/skills/housekeeping/SKILL.md`. The audit of the built site (speed,
+accessibility, SEO, links, security headers) is in
+`.claude/skills/site-audit/SKILL.md`.
 
 ## Structure
 

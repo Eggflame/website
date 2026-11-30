@@ -14,7 +14,9 @@ skill instead of keeping their own.
   done, committing, or opening a PR. Look at the change (`git diff main`)
   and the code right around it, not the whole repo.
 - **Full pass:** when asked for housekeeping or a cleanup. Same questions,
-  over a folder, a page or the whole repo.
+  over a folder, a page or the whole repo. A full pass over the whole site
+  also runs the `site-audit` skill, which measures the built site: speed,
+  accessibility, SEO, links and security headers.
 
 Fix what you find as part of the work when it's small and clearly better.
 Something bigger or out of scope becomes an issue (see "Tracking work in
