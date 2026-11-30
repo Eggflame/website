@@ -4,43 +4,9 @@ import { Icon } from "astro-icon/components";
 import arjanCodesLogo from "../assets/logos/arjancodes.png";
 import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
+import { communities } from "../data/communities";
 import { creators, platforms, reach } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const communities: {
-  name: string;
-  members: string;
-  icon: string;
-  color?: string;
-}[] = [
-  {
-    name: "AI & Machine Learning",
-    members: "2M+",
-    icon: "tabler:cpu",
-  },
-  {
-    name: "Data Science",
-    members: "1M+",
-    icon: "tabler:chart-bar",
-  },
-  {
-    name: "Enterprise AI & Analytics",
-    members: "1M+",
-    icon: "tabler:stack-2",
-  },
-  {
-    name: "Python Developers",
-    members: "2.8M+",
-    icon: "tabler:brand-python",
-    color: "text-[#3776ab] dark:text-[#6aa5d8]",
-  },
-  {
-    name: "Java Developers",
-    members: "1M+",
-    icon: "tabler:coffee",
-    color: "text-[#e76f00] dark:text-[#f89820]",
-  },
-];
 
 const newsletterStats = [
   {
@@ -197,26 +163,39 @@ const newsletterStats = [
           role="list"
           class="mt-6 divide-y divide-gray-200 dark:divide-gray-800"
         >
-          {communities.map(({ name, members, icon, color }) => (
-            <li class="community-row group flex items-center gap-4 py-3.5">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffedd5] transition duration-300 group-hover:scale-110 group-hover:-rotate-6 dark:bg-[#38251d]">
-                <Icon
-                  name={icon}
-                  class:list={[
-                    "h-6 w-6",
-                    color || "text-[#c53b12] dark:text-orange-300",
-                  ]}
-                  aria-hidden="true"
-                />
-              </span>
-              <div class="min-w-0 flex-1">
-                <p class="font-semibold leading-snug text-gray-900 dark:text-gray-100">
+          {communities.map(({ name, members, url, icon, color }) => (
+            <li>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center gap-4 rounded-lg py-3.5"
+              >
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffedd5] transition duration-300 group-hover:scale-110 group-hover:-rotate-6 dark:bg-[#38251d]">
+                  <Icon
+                    name={icon}
+                    class:list={[
+                      "h-6 w-6",
+                      color || "text-[#c53b12] dark:text-orange-300",
+                    ]}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span class="min-w-0 flex-1 font-semibold leading-snug text-gray-900 group-hover:text-[#c53b12] group-hover:underline dark:text-gray-100 dark:group-hover:text-orange-300">
                   {name}
-                </p>
-              </div>
-              <p class="font-heading text-xl font-bold text-gray-900 dark:text-gray-100">
-                {members}
-              </p>
+                  <Icon
+                    name="tabler:external-link"
+                    class="ml-1 inline h-4 w-4 align-[-2px] text-gray-400 dark:text-gray-500"
+                    aria-hidden="true"
+                  />
+                  <span class="sr-only">
+                    (LinkedIn group, opens in a new tab)
+                  </span>
+                </span>
+                <span class="font-heading text-xl font-bold text-gray-900 dark:text-gray-100">
+                  {members}
+                </span>
+              </a>
             </li>
           ))}
         </ul>

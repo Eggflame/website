@@ -65,6 +65,10 @@ commands and where things live.
   is fine with it.
 - Keep the totals consistent: the hero's "30+ creators" and the creators
   page's "…and N+ more" have to add up.
+- The LinkedIn groups (name, link, members) are in `src/data/communities.ts`.
+  Their total is shown as "8M+" on the creators page and in the hero. To
+  recheck the member counts, open the group links in the preview browser
+  after the user signs in to LinkedIn there: group pages need a sign-in.
 
 ## Capture lessons as skills
 
