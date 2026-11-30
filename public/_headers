@@ -1,0 +1,13 @@
+# Security headers for every page, served by Cloudflare Pages. The Content
+# Security Policy itself is a <meta> tag that Astro builds with hashes of each
+# page's inline scripts (security.csp in astro.config.mjs); frame-ancestors
+# only works as a header, so it's here. HSTS leaves out includeSubDomains:
+# this file is also served on eggflame.com, and other subdomains may not
+# support HTTPS.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

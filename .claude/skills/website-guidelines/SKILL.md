@@ -90,6 +90,14 @@ commands and where things live.
   without redirecting to `/faq/`. During the build `Astro.url.pathname` is
   `/faq.html`: use `pagePath(Astro.url)` from `src/utils/page-path.ts` for
   the page's path. Links and URLs never end in `/` (except the home page).
+- The Content Security Policy (`security.csp` in `astro.config.mjs`)
+  allows only Astro's own scripts, the site's styles and Google Fonts,
+  and requests and form posts to Web3Forms. Anything new from another
+  domain (a script, font, embed, analytics, form service) has to be added
+  there or it's blocked, with only a console error to show it. Inline
+  `<script>`s are fine: Astro hashes them. The CSP isn't active in
+  `npm run dev`; test with `npm run build` and `npx astro preview`. Other
+  security headers are in `public/_headers`.
 - Dark mode is `data-theme="dark"` on the root, not the OS setting: use
   Tailwind's `dark:` variant, and `:global([data-theme="dark"]) .x` inside
   an Astro `<style>` block (those styles are scoped). Check every change in
