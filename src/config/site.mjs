@@ -5,6 +5,7 @@ export const SITE = {
   defaultLanguage: "en",
   url: "https://www.eggflame.com",
   author: "Eggflame",
+  email: "reach@eggflame.com",
   ogImage: "/og.jpg",
   // Web3Forms public access key (safe to expose; it only allows form submissions)
   web3formsAccessKey: "8d30c930-66b1-41e1-b53d-6b3c5d173736",

@@ -5,11 +5,13 @@ import Hero from "../components/Hero.astro";
 import MarketingComparison from "../components/MarketingComparison.astro";
 import { SITE } from "../config/site.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { organization } from "../utils/structured-data";
 ---
 
 <SiteLayout
   title={SITE.title}
   description="Creator marketing for AI, data & software companies. Eggflame connects technical brands with creators who explain, demo, and sell complex products."
+  structuredData={organization}
 >
   <Hero />
   <ScrollReveal client:load>

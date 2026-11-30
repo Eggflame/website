@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { SITE } from "../config/site.mjs";
 import { navigation } from "../data/navigation";
 
 const footerLinks = [
@@ -49,11 +50,11 @@ const footerLinks = [
         <ul class="space-y-3">
           <li>
             <a
-              href="mailto:reach@eggflame.com"
+              href={`mailto:${SITE.email}`}
               class="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-gray-100"
             >
               <Icon name="tabler:mail" class="w-5 h-5" aria-hidden="true" />
-              <span>reach@eggflame.com</span>
+              <span>{SITE.email}</span>
             </a>
           </li>
         </ul>
