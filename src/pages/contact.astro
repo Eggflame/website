@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import ContactForm from "../components/ContactForm.astro";
 import { SITE } from "../config/site.mjs";
+import { brands } from "../data/brands";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 const steps = [
@@ -26,13 +27,6 @@ const assurances = [
   "No long-term commitment",
   "Pilot campaigns from $3.5K",
   "Fixed pricing, agreed upfront",
-];
-
-const brands = [
-  { name: "NVIDIA", logo: "nvidia" },
-  { name: "AWS", logo: "aws" },
-  { name: "AtScale", logo: "atscale" },
-  { name: "Pulumi", logo: "pulumi" },
 ];
 ---
 

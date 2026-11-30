@@ -45,6 +45,9 @@ code-quality checklist to run before finishing a change is in
 - `src/data/navigation.ts`: Links shared by the header, mobile menu, and footer.
 - `src/data/faq.ts`: FAQ categories, question order, and stable answer IDs.
 - `src/data/faq/<question-id>.md`: FAQ answers, including links, lists, and tables.
+- `src/data/creators.ts`: Creators and their reach, shared by the home page hero
+  and the Creators page.
+- `src/data/brands.ts`: Client logos shown on the home and contact pages.
 - `src/data/use-cases.json`: Structured page content.
 - `src/config/site.mjs`: Site metadata and the Web3Forms access key.
 - `src/styles/global.css`: Tailwind setup, theme tokens, and interaction styles.

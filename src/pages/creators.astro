@@ -2,67 +2,8 @@
 import { Icon } from "astro-icon/components";
 import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
+import { creators, platforms, reach } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const platforms = {
-  youtube: { icon: "tabler:brand-youtube-filled", label: "YouTube" },
-  linkedin: { icon: "tabler:brand-linkedin-filled", label: "LinkedIn" },
-  newsletter: { icon: "tabler:mail", label: "Newsletter" },
-} as const;
-
-type Platform = keyof typeof platforms;
-
-const creators: {
-  name: string;
-  image?: string;
-  reach: { platform: Platform; value: string }[];
-  topics: string[];
-}[] = [
-  {
-    name: "Damien Benveniste",
-    reach: [
-      { platform: "linkedin", value: "173K+" },
-      { platform: "newsletter", value: "80K+" },
-    ],
-    topics: ["Machine learning", "LLMs"],
-  },
-  {
-    name: "Lan Chu",
-    reach: [{ platform: "linkedin", value: "35K+" }],
-    topics: ["Data science", "LLMs", "AI"],
-  },
-  {
-    name: "Neo Kim",
-    reach: [
-      { platform: "linkedin", value: "380K+" },
-      { platform: "newsletter", value: "250K+" },
-    ],
-    topics: ["System design", "Backend"],
-  },
-  {
-    name: "Maria Vechtomova",
-    reach: [
-      { platform: "linkedin", value: "60K+" },
-      { platform: "newsletter", value: "13K+" },
-    ],
-    topics: ["MLOps", "ML engineering"],
-  },
-  {
-    name: "Arjan Egges",
-    image: "/images/arjan.jpg",
-    reach: [
-      { platform: "youtube", value: "300K+" },
-      { platform: "newsletter", value: "40K+" },
-    ],
-    topics: ["Python", "Software design"],
-  },
-  {
-    name: "Robbert van Vlijmen",
-    image: "/images/robbert.jpg",
-    reach: [{ platform: "linkedin", value: "45K+" }],
-    topics: ["AI", "Data science"],
-  },
-];
 
 // First and last initial, e.g. "Maria Vechtomova" -> "MV".
 const initials = (name: string) => {
@@ -70,24 +11,26 @@ const initials = (name: string) => {
   return parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "");
 };
 
-const communities = [
+const communities: {
+  name: string;
+  members: string;
+  icon: string;
+  color?: string;
+}[] = [
   {
     name: "AI & Machine Learning",
     members: "2.8M+",
     icon: "tabler:cpu",
-    color: "",
   },
   {
     name: "Data Science",
     members: "1M+",
     icon: "tabler:chart-bar",
-    color: "",
   },
   {
     name: "Business Intelligence, Analytics & Data Visualization",
     members: "1M+",
     icon: "tabler:stack-2",
-    color: "",
   },
   {
     name: "Python Developers",
@@ -104,7 +47,11 @@ const communities = [
 ];
 
 const newsletterStats = [
-  { icon: "tabler:users", value: "40K+", label: "Subscribers" },
+  {
+    icon: "tabler:users",
+    value: reach("Arjan Egges", "newsletter"),
+    label: "Subscribers",
+  },
   { icon: "tabler:mail-opened", value: "40%", label: "Open rate" },
   { icon: "tabler:pointer", value: "2K–3K", label: "Clicks per issue" },
 ];

@@ -4,6 +4,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 body {
+  font-family: "Inter", sans-serif;
   color: var(--color-gray-900);
 }
 [data-theme="dark"] body {
@@ -17,11 +18,6 @@ body {
   color: var(--color-gray-400);
 }
 
-/* Body font */
-body {
-  font-family: "Inter", sans-serif;
-}
-
 /* Headings */
 h1,
 h2,
@@ -30,10 +26,6 @@ h4,
 h5,
 h6 {
   font-family: "Blinker", sans-serif;
-}
-
-[data-theme="dark"] :is(input, textarea)[aria-invalid="true"] {
-  border-color: var(--color-red-400);
 }
 
 /* Shared shadcn tokens, matched to Eggflame's existing theme switcher. */

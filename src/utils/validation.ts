@@ -1,5 +1,5 @@
 /**
- * Validation utilities for form inputs
+ * Validation for the contact form fields. Surrounding whitespace is ignored.
  */
 
 export interface ValidationResult {
@@ -7,57 +7,37 @@ export interface ValidationResult {
   error?: string;
 }
 
-/**
- * Validates an email address
- */
+const valid: ValidationResult = { isValid: true };
+const invalid = (error: string): ValidationResult => ({
+  isValid: false,
+  error,
+});
+
 export function validateEmail(email: string): ValidationResult {
   email = email.trim();
-  if (!email) {
-    return { isValid: false, error: "Email is required" };
+  if (!email) return invalid("Email is required");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return invalid("Please enter a valid email address");
   }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return { isValid: false, error: "Please enter a valid email address" };
-  }
-
-  return { isValid: true };
+  return valid;
 }
 
-/**
- * Validates a name field
- */
 export function validateName(name: string): ValidationResult {
-  if (!name || name.trim() === "") {
-    return { isValid: false, error: "Name is required" };
-  }
-
-  if (name.trim().length < 2) {
-    return { isValid: false, error: "Name must be at least 2 characters" };
-  }
-
-  if (name.trim().length > 100) {
-    return { isValid: false, error: "Name must be at most 100 characters" };
-  }
-
-  return { isValid: true };
+  name = name.trim();
+  if (!name) return invalid("Name is required");
+  if (name.length < 2) return invalid("Name must be at least 2 characters");
+  if (name.length > 100) return invalid("Name must be at most 100 characters");
+  return valid;
 }
 
-/**
- * Validates a message field
- */
 export function validateMessage(message: string): ValidationResult {
-  if (!message || message.trim() === "") {
-    return { isValid: false, error: "Message is required" };
+  message = message.trim();
+  if (!message) return invalid("Message is required");
+  if (message.length < 10) {
+    return invalid("Message must be at least 10 characters");
   }
-
-  if (message.trim().length < 10) {
-    return { isValid: false, error: "Message must be at least 10 characters" };
+  if (message.length > 5000) {
+    return invalid("Message must be at most 5000 characters");
   }
-
-  if (message.trim().length > 5000) {
-    return { isValid: false, error: "Message must be at most 5000 characters" };
-  }
-
-  return { isValid: true };
+  return valid;
 }

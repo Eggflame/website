@@ -20,11 +20,15 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
       <img
         src="/eggflame_logo.svg"
         alt="Eggflame"
+        width="1640"
+        height="389"
         class="w-40 sm:w-52 lg:w-60 dark:hidden"
       />
       <img
         src="/eggflame_logo_dark.svg"
         alt="Eggflame"
+        width="1640"
+        height="389"
         class="hidden w-40 sm:w-52 lg:w-60 dark:block"
       />
     </a>
@@ -55,7 +59,10 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
     <div class="flex items-center gap-2">
       <ThemeToggle />
       <div class="md:hidden">
-        <MobileNavigation pathname={pathname} client:load />
+        <MobileNavigation
+          pathname={pathname}
+          client:media="(max-width: 767px)"
+        />
       </div>
     </div>
   </nav>
