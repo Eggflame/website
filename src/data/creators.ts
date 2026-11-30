@@ -10,12 +10,13 @@ type Platform = keyof typeof platforms;
 
 export const creators: {
   name: string;
-  image?: string;
+  image: string;
   reach: { platform: Platform; value: string }[];
   topics: string[];
 }[] = [
   {
     name: "Damien Benveniste",
+    image: "/images/damien.jpg",
     reach: [
       { platform: "linkedin", value: "173K+" },
       { platform: "newsletter", value: "80K+" },
@@ -24,11 +25,13 @@ export const creators: {
   },
   {
     name: "Lan Chu",
+    image: "/images/lan.jpg",
     reach: [{ platform: "linkedin", value: "35K+" }],
     topics: ["Data science", "LLMs", "AI"],
   },
   {
     name: "Neo Kim",
+    image: "/images/neo.jpg",
     reach: [
       { platform: "linkedin", value: "380K+" },
       { platform: "newsletter", value: "250K+" },
@@ -37,6 +40,7 @@ export const creators: {
   },
   {
     name: "Maria Vechtomova",
+    image: "/images/maria.jpg",
     reach: [
       { platform: "linkedin", value: "60K+" },
       { platform: "newsletter", value: "13K+" },
