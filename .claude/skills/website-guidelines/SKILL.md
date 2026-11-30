@@ -50,7 +50,9 @@ commands and where things live.
 
 - The site names real creators and shows their reach. Only show a creator
   who has agreed to appear; a creator who declines is removed everywhere
-  (pages, hero, use cases, alt text).
+  (pages, hero, use cases, alt text). Creators and their reach live in
+  `src/data/creators.ts` (used by the hero and the creators page); use cases
+  list theirs in `src/data/use-cases.json`.
 - Reach numbers are rounded down (`60K+`). When a number comes from a
   public tracker rather than from the creator, say so in the PR so someone
   confirms it.
