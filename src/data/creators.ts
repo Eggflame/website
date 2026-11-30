@@ -7,7 +7,8 @@ import arjan from "../assets/images/arjan.jpg";
 import robbert from "../assets/images/robbert.jpg";
 
 // Creators shown on the site, with their reach. Only list creators who have
-// agreed to appear; round reach numbers down (e.g. "60K+").
+// agreed to appear. Reach is rounded down to a multiple of 5K (e.g. 83,171 ->
+// "80K+"); last checked 30 Nov 2026.
 export const platforms = {
   youtube: { icon: "tabler:brand-youtube-filled", label: "YouTube" },
   linkedin: { icon: "tabler:brand-linkedin-filled", label: "LinkedIn" },
@@ -26,7 +27,7 @@ export const creators: {
     name: "Damien Benveniste",
     image: damien,
     reach: [
-      { platform: "linkedin", value: "173K+" },
+      { platform: "linkedin", value: "170K+" },
       { platform: "newsletter", value: "80K+" },
     ],
     topics: ["Machine learning", "LLMs"],
@@ -42,7 +43,7 @@ export const creators: {
     image: neo,
     reach: [
       { platform: "linkedin", value: "380K+" },
-      { platform: "newsletter", value: "250K+" },
+      { platform: "newsletter", value: "255K+" },
     ],
     topics: ["System design", "Backend"],
   },
@@ -51,7 +52,7 @@ export const creators: {
     image: maria,
     reach: [
       { platform: "linkedin", value: "80K+" },
-      { platform: "newsletter", value: "13K+" },
+      { platform: "newsletter", value: "10K+" },
     ],
     topics: ["MLOps", "ML engineering"],
   },
@@ -59,7 +60,7 @@ export const creators: {
     name: "Arjan Egges",
     image: arjan,
     reach: [
-      { platform: "youtube", value: "300K+" },
+      { platform: "youtube", value: "345K+" },
       { platform: "newsletter", value: "40K+" },
     ],
     topics: ["Python", "Software design"],
@@ -79,7 +80,7 @@ export function photo(name: string) {
   return creator.image;
 }
 
-/** A creator's reach on one platform, e.g. reach("Arjan Egges", "youtube") -> "300K+". */
+/** A creator's reach on one platform, e.g. reach("Arjan Egges", "youtube") -> "345K+". */
 export function reach(name: string, platform: Platform) {
   const value = creators
     .find((creator) => creator.name === name)
