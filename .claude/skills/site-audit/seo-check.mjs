@@ -9,7 +9,15 @@ const pages = readdirSync("dist", { recursive: true })
   .sort();
 const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
 
-const attr = (html, pattern) => html.match(pattern)?.[1] ?? "";
+// Decode the entities Astro writes, so lengths match what search results show.
+const decode = (text) =>
+  text
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+const attr = (html, pattern) => decode(html.match(pattern)?.[1] ?? "");
 const seen = { title: new Map(), description: new Map() };
 let problems = 0;
 
