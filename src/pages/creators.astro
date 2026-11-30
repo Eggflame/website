@@ -5,12 +5,6 @@ import { SITE } from "../config/site.mjs";
 import { creators, platforms, reach } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-// First and last initial, e.g. "Maria Vechtomova" -> "MV".
-const initials = (name: string) => {
-  const parts = name.split(" ");
-  return parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "");
-};
-
 const communities: {
   name: string;
   members: string;
@@ -93,22 +87,13 @@ const newsletterStats = [
             style={{ animationDelay: `${150 + index * 80}ms` }}
           >
             <div class="avatar-ring rounded-full p-1 transition duration-300">
-              {image ? (
-                <img
-                  src={image}
-                  alt=""
-                  width="500"
-                  height="500"
-                  class="h-20 w-20 rounded-full object-cover sm:h-28 sm:w-28"
-                />
-              ) : (
-                <span
-                  class="avatar-initials flex h-20 w-20 items-center justify-center rounded-full font-['Blinker'] text-3xl sm:h-28 sm:w-28 sm:text-4xl font-bold"
-                  aria-hidden="true"
-                >
-                  {initials(name)}
-                </span>
-              )}
+              <img
+                src={image}
+                alt=""
+                width="500"
+                height="500"
+                class="h-20 w-20 rounded-full object-cover sm:h-28 sm:w-28"
+              />
             </div>
             <h2 class="mt-4 text-xl font-bold leading-tight text-gray-900 dark:text-gray-100">
               {name}
@@ -363,15 +348,6 @@ const newsletterStats = [
   }
   :global([data-theme="dark"]) .creator-card:hover .topic-line {
     border-color: rgb(251 146 60 / 0.4);
-  }
-
-  .avatar-initials {
-    background: linear-gradient(135deg, #fff0db, #ffedd5);
-    color: #c53b12;
-  }
-  :global([data-theme="dark"]) .avatar-initials {
-    background: linear-gradient(135deg, #38251d, #241a16);
-    color: #fdba74;
   }
 
   .skeleton {
