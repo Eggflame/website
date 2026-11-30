@@ -18,11 +18,6 @@ export default defineConfig({
       changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date(),
-      // Match the canonical URLs, which omit the trailing slash (except "/").
-      serialize: (item) => ({
-        ...item,
-        url: item.url.replace(/(?<=[^/])\/$/, ""),
-      }),
     }),
   ],
   vite: {
@@ -31,8 +26,12 @@ export default defineConfig({
       cssMinify: "lightningcss",
     },
   },
+  // Build pages as faq.html, which Cloudflare Pages serves at /faq. With
+  // faq/index.html it redirects /faq to /faq/, away from the canonical URL.
+  trailingSlash: "never",
   build: {
     assets: "_assets",
+    format: "file",
   },
   // The media kit page was replaced by /creators; keep old links working.
   redirects: {

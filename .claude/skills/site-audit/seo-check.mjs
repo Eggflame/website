@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const pages = readdirSync("dist", { recursive: true })
-  .filter((file) => file.endsWith("index.html"))
+  .filter((file) => file.endsWith(".html"))
   .map((file) => join("dist", file))
   .sort();
 const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");

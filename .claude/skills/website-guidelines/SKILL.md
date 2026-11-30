@@ -85,6 +85,11 @@ commands and where things live.
   mobile menu and footer), links in FAQ answers (`src/data/faq/*.md`) and
   on pages (`faq.astro`), redirects in `astro.config.mjs` and the README's
   page list. `grep -rn "/<page>" src README.md astro.config.mjs` finds them.
+- Pages are built as `faq.html`, not `faq/index.html` (`build.format:
+"file"` in `astro.config.mjs`), so Cloudflare Pages serves them at `/faq`
+  without redirecting to `/faq/`. During the build `Astro.url.pathname` is
+  `/faq.html`: use `pagePath(Astro.url)` from `src/utils/page-path.ts` for
+  the page's path. Links and URLs never end in `/` (except the home page).
 - Dark mode is `data-theme="dark"` on the root, not the OS setting: use
   Tailwind's `dark:` variant, and `:global([data-theme="dark"]) .x` inside
   an Astro `<style>` block (those styles are scoped). Check every change in
