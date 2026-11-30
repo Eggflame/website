@@ -57,6 +57,8 @@ accessibility, SEO, links, security headers) is in
 - `src/utils/validation.ts`: Shared contact-field validators.
 - `src/icons/`: Custom SVG icons for astro-icon (`<Icon name="file-name" />`);
   built-in icons come from the Tabler set (`tabler:*`).
+- `src/assets/`: Creator photos and raster logos, served through Astro's
+  `<Image />` as WebP in the sizes each page needs.
 
 The Use Cases page is intentionally excluded from the sitemap and marked
 `noindex`.

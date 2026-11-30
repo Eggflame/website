@@ -10,8 +10,8 @@
       { "label": "Leads", "value": "53", "icon": "tabler:users-group" }
     ],
     "creators": [
-      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
-      { "name": "Robbert van Vlijmen", "image": "/images/robbert.jpg" },
+      { "name": "Arjan Egges" },
+      { "name": "Robbert van Vlijmen" },
       { "name": "Newsletters", "icon": "tabler:mail" }
     ],
     "moreCreators": 2
@@ -27,8 +27,8 @@
       { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
     ],
     "creators": [
-      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
-      { "name": "Robbert van Vlijmen", "image": "/images/robbert.jpg" },
+      { "name": "Arjan Egges" },
+      { "name": "Robbert van Vlijmen" },
       { "name": "YouTube", "icon": "tabler:brand-youtube" },
       { "name": "AI publications", "icon": "tabler:stack-2" }
     ],
@@ -45,7 +45,7 @@
       { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
     ],
     "creators": [
-      { "name": "Arjan Egges", "image": "/images/arjan.jpg" },
+      { "name": "Arjan Egges" },
       { "name": "Python community", "icon": "tabler:brand-python" },
       { "name": "Newsletters", "icon": "tabler:mail" }
     ],

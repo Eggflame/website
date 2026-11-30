@@ -56,10 +56,13 @@ commands and where things live.
 - Reach numbers are rounded down (`60K+`). When a number comes from a
   public tracker rather than from the creator, say so in the PR so someone
   confirms it.
-- Creator photos are 500×500 JPEGs in `public/images/`, shown as circles:
-  crop out any frame or ring baked into a profile picture. When a photo
-  comes from a public profile rather than from the creator, say so in the PR
-  so someone confirms the creator is fine with it.
+- Creator photos are 500×500 JPEGs in `src/assets/images/`, shown as
+  circles: crop out any frame or ring baked into a profile picture. Import
+  a new one in `src/data/creators.ts`; pages get it with `photo(name)` and
+  show it with Astro's `<Image />` (WebP, sized to how it's shown), never a
+  plain `<img src="/…">`. When a photo comes from a public profile rather
+  than from the creator, say so in the PR so someone confirms the creator
+  is fine with it.
 - Keep the totals consistent: the hero's "30+ creators" and the creators
   page's "…and N+ more" have to add up.
 
