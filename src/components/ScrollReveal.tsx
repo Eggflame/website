@@ -1,53 +1,46 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
-interface ScrollRevealProps {
-  children: ReactNode;
-  /** Delay in seconds before the reveal starts. */
-  delay?: number;
-}
-
 // Fades content up when it scrolls into view. Server-rendered content stays
 // visible before hydration, without JavaScript, and with reduced motion.
-export default function ScrollReveal({
-  children,
-  delay = 0,
-}: ScrollRevealProps) {
+// Only content that's off screen when this hydrates is hidden and revealed:
+// hiding content that's already been seen would show it twice. For a page's
+// intro, use the CSS `hero-enter` class instead.
+export default function ScrollReveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
     let animation: Animation | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (reducedMotion.matches) return;
-        animation = element.animate(
-          [
-            { opacity: 0, transform: "translateY(24px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          {
-            duration: 600,
-            delay: delay * 1000,
-            easing: "ease-out",
-            fill: "backwards",
-          },
-        );
-      },
-      { threshold: 0.08 },
-    );
-    const cancel = () => {
-      if (reducedMotion.matches) animation?.cancel();
-    };
-    reducedMotion.addEventListener("change", cancel);
+    let firstCheck = true;
+    const show = () => element.style.removeProperty("opacity");
+    const observer = new IntersectionObserver(([entry]) => {
+      const onScreen = entry.isIntersecting;
+      if (firstCheck) {
+        firstCheck = false;
+        if (onScreen) return observer.disconnect();
+        element.style.opacity = "0";
+        return;
+      }
+      if (!onScreen) return;
+      observer.disconnect();
+      show();
+      if (reducedMotion.matches) return; // switched on after the page loaded
+      animation = element.animate(
+        [
+          { opacity: 0, transform: "translateY(24px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 600, easing: "ease-out" },
+      );
+    });
     observer.observe(element);
     return () => {
       observer.disconnect();
       animation?.cancel();
-      reducedMotion.removeEventListener("change", cancel);
+      show();
     };
-  }, [delay]);
+  }, []);
   return <div ref={ref}>{children}</div>;
 }
