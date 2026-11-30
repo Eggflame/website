@@ -88,8 +88,10 @@ component with `npx shadcn@latest add <component>`. Component licenses are in
 - Contact controls use Input, Textarea, Label, and Button.
 - FAQ accordions enhance native details with reversible transitions and retain
   keyboard activation, direct links, and copy-link controls.
-- ScrollReveal fades content in when it scrolls into view (optional `delay`), keeps
-  content visible without JavaScript, and respects reduced motion.
+- ScrollReveal fades content in when it scrolls into view. It leaves content
+  that's already on screen when the page loads alone (a page's intro uses the
+  CSS `hero-enter` class instead), keeps content visible without JavaScript,
+  and respects reduced motion.
 
 Theme tokens follow the existing `data-theme` preference. Interaction motion and
 scroll reveals respect reduced-motion settings. Only interactive React islands
