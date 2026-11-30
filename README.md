@@ -37,7 +37,8 @@ accessibility, SEO, links, security headers) is in
 
 ## Structure
 
-- `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases.
+- `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases, plus
+  `robots.txt.ts`, which builds `robots.txt` from the site URL.
 - `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
 - `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
   Pages pass `title`, `description`, and optionally `noindex`; the canonical URL
