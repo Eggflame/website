@@ -38,4 +38,29 @@ export default defineConfig({
     "/mediakit": "/creators",
   },
   compressHTML: true,
+  // No code in the FAQ answers; Shiki's inline styles don't work with the CSP.
+  markdown: { syntaxHighlight: false },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self' https://fonts.gstatic.com",
+        "connect-src 'self' https://api.web3forms.com",
+        "form-action 'self' https://api.web3forms.com",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+      // Scripts are limited to Astro's hashes. Inline styles are allowed:
+      // style="…" attributes and the <style> the mobile menu adds to lock
+      // scrolling can't be hashed, and styles can't run code.
+      styleDirective: {
+        resources: [
+          "'self'",
+          "https://fonts.googleapis.com",
+          "'unsafe-inline'",
+        ],
+      },
+    },
+  },
 });

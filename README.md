@@ -61,6 +61,9 @@ accessibility, SEO, links, security headers) is in
   built-in icons come from the Tabler set (`tabler:*`).
 - `src/assets/`: Creator photos and raster logos, served through Astro's
   `<Image />` as WebP in the sizes each page needs.
+- `public/_headers`: Security headers served by Cloudflare Pages. The Content
+  Security Policy is built per page by Astro (`security.csp` in
+  `astro.config.mjs`).
 
 The Use Cases page is intentionally excluded from the sitemap and marked
 `noindex`.

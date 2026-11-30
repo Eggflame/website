@@ -136,11 +136,16 @@ curl -sI https://www.eggflame.com/
 ```
 
 Look for `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
-`Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy`
-(or at least `frame-ancestors`/`X-Frame-Options`) that still allows what
-the site loads (Google Fonts, Web3Forms). http:// and the bare domain
-should redirect to https://www.eggflame.com. https://securityheaders.com
-gives a quick grade.
+`Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` and
+`Content-Security-Policy: frame-ancestors 'none'`. The rest of the CSP is a
+`<meta>` tag in each page, which Astro builds (`security.csp` in
+`astro.config.mjs`). http:// and the bare domain should redirect to
+https://www.eggflame.com. https://securityheaders.com gives a quick grade.
+
+The CSP only applies to a build (`astro preview`), not to `npm run dev`. To
+check that nothing is blocked, open every page in the preview with the
+browser console open, use the theme toggle, mobile menu, FAQ and contact
+form, and look for "Content Security Policy" errors.
 
 ## Gotchas
 
