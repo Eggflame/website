@@ -86,16 +86,13 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
 
     <!-- Resource Hints -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Preload Critical Resources -->
-    <link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>

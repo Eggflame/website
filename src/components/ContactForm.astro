@@ -42,7 +42,6 @@ const budgets = ["$3.5K–$6K", "$6K–$15K", "$15K–$50K", "$50K+", "Not sure 
     type="checkbox"
     name="botcheck"
     class="hidden"
-    style="display: none;"
     tabindex="-1"
     autocomplete="off"
   />
@@ -245,9 +244,8 @@ const budgets = ["$3.5K–$6K", "$6K–$15K", "$15K–$50K", "$50K+", "Not sure 
   }));
 
   function validateField({ input, error, validate }: (typeof fields)[number]) {
-    const result = validate(input.value.trim());
+    const result = validate(input.value);
     input.setAttribute("aria-invalid", String(!result.isValid));
-    input.classList.toggle("border-red-500", !result.isValid);
     error.textContent = result.error || "";
     error.classList.toggle("hidden", result.isValid);
     return result.isValid;
