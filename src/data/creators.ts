@@ -50,7 +50,7 @@ export const creators: {
     name: "Maria Vechtomova",
     image: maria,
     reach: [
-      { platform: "linkedin", value: "60K+" },
+      { platform: "linkedin", value: "80K+" },
       { platform: "newsletter", value: "13K+" },
     ],
     topics: ["MLOps", "ML engineering"],
