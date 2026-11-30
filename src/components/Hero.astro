@@ -2,9 +2,10 @@
 import CampaignLink from "./CampaignLink";
 import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { brands } from "../data/brands";
-import { reach } from "../data/creators";
+import { photo, reach } from "../data/creators";
 
 const arjanYouTube = reach("Arjan Egges", "youtube");
 const robbertLinkedIn = reach("Robbert van Vlijmen", "linkedin");
@@ -72,14 +73,15 @@ const stats = [
           aria-hidden="true"
         ></div>
 
-        <!-- Left card -->
+        <!-- Left card. The image sizes follow the stack: up to 30rem wide,
+             cards at 37% and 47% of it, minus their padding. -->
         <div class="card-slot card-left absolute top-12 left-0 w-[37%] sm:top-14">
           <div class="float float-b creator-card p-2.5 pb-4">
-            <img
-              src="/images/robbert.jpg"
+            <Image
+              src={photo("Robbert van Vlijmen")}
               alt=""
-              width="500"
-              height="500"
+              widths={[160, 240, 320]}
+              sizes="(min-width: 512px) 158px, calc(37vw - 32px)"
               loading="eager"
               class="aspect-square w-full rounded-xl object-cover"
             />
@@ -125,11 +127,11 @@ const stats = [
         <!-- Front card -->
         <div class="card-slot card-front absolute top-0 left-1/2 z-10 w-[47%] -translate-x-1/2">
           <div class="float float-a creator-card p-3 pb-5 shadow-2xl">
-            <img
-              src="/images/arjan.jpg"
+            <Image
+              src={photo("Arjan Egges")}
               alt=""
-              width="500"
-              height="500"
+              widths={[208, 312, 416]}
+              sizes="(min-width: 512px) 202px, calc(47vw - 39px)"
               loading="eager"
               class="aspect-square w-full rounded-xl object-cover"
             />

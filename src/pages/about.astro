@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import ScrollReveal from "../components/ScrollReveal";
 import { SITE } from "../config/site.mjs";
+import { photo } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
@@ -113,11 +115,11 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
         <div class="grid md:grid-cols-2 gap-8">
           <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <img
-              src="/images/arjan.jpg"
+            <Image
+              src={photo("Arjan Egges")}
               alt="Arjan Egges"
-              width="500"
-              height="500"
+              widths={[320, 500]}
+              sizes="(min-width: 768px) 430px, calc(100vw - 72px)"
               loading="lazy"
               class="w-full object-cover rounded-2xl mb-5"
             />
@@ -160,11 +162,11 @@ import SiteLayout from "../layouts/SiteLayout.astro";
           </article>
 
           <article class="rounded-3xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <img
-              src="/images/robbert.jpg"
+            <Image
+              src={photo("Robbert van Vlijmen")}
               alt="Robbert van Vlijmen"
-              width="500"
-              height="500"
+              widths={[320, 500]}
+              sizes="(min-width: 768px) 430px, calc(100vw - 72px)"
               loading="lazy"
               class="w-full object-cover rounded-2xl mb-5"
             />

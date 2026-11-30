@@ -1,3 +1,11 @@
+import type { ImageMetadata } from "astro";
+import damien from "../assets/images/damien.jpg";
+import lan from "../assets/images/lan.jpg";
+import neo from "../assets/images/neo.jpg";
+import maria from "../assets/images/maria.jpg";
+import arjan from "../assets/images/arjan.jpg";
+import robbert from "../assets/images/robbert.jpg";
+
 // Creators shown on the site, with their reach. Only list creators who have
 // agreed to appear; round reach numbers down (e.g. "60K+").
 export const platforms = {
@@ -10,13 +18,13 @@ type Platform = keyof typeof platforms;
 
 export const creators: {
   name: string;
-  image: string;
+  image: ImageMetadata;
   reach: { platform: Platform; value: string }[];
   topics: string[];
 }[] = [
   {
     name: "Damien Benveniste",
-    image: "/images/damien.jpg",
+    image: damien,
     reach: [
       { platform: "linkedin", value: "173K+" },
       { platform: "newsletter", value: "80K+" },
@@ -25,13 +33,13 @@ export const creators: {
   },
   {
     name: "Lan Chu",
-    image: "/images/lan.jpg",
+    image: lan,
     reach: [{ platform: "linkedin", value: "35K+" }],
     topics: ["Data science", "LLMs", "AI"],
   },
   {
     name: "Neo Kim",
-    image: "/images/neo.jpg",
+    image: neo,
     reach: [
       { platform: "linkedin", value: "380K+" },
       { platform: "newsletter", value: "250K+" },
@@ -40,7 +48,7 @@ export const creators: {
   },
   {
     name: "Maria Vechtomova",
-    image: "/images/maria.jpg",
+    image: maria,
     reach: [
       { platform: "linkedin", value: "60K+" },
       { platform: "newsletter", value: "13K+" },
@@ -49,7 +57,7 @@ export const creators: {
   },
   {
     name: "Arjan Egges",
-    image: "/images/arjan.jpg",
+    image: arjan,
     reach: [
       { platform: "youtube", value: "300K+" },
       { platform: "newsletter", value: "40K+" },
@@ -58,11 +66,18 @@ export const creators: {
   },
   {
     name: "Robbert van Vlijmen",
-    image: "/images/robbert.jpg",
+    image: robbert,
     reach: [{ platform: "linkedin", value: "45K+" }],
     topics: ["AI", "Data science"],
   },
 ];
+
+/** A creator's photo, e.g. photo("Arjan Egges"). */
+export function photo(name: string) {
+  const creator = creators.find((creator) => creator.name === name);
+  if (!creator) throw new Error(`No photo for ${name}`);
+  return creator.image;
+}
 
 /** A creator's reach on one platform, e.g. reach("Arjan Egges", "youtube") -> "300K+". */
 export function reach(name: string, platform: Platform) {

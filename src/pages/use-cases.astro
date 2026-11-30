@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
+import { photo } from "../data/creators";
 import useCases from "../data/use-cases.json";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
@@ -97,21 +99,23 @@ const cards = useCases.map((useCase) => {
           <ul role="list" class="mt-4 flex flex-wrap items-center gap-3">
             {useCase.shown.map((creator) => (
               <li title={creator.name}>
-                {creator.image ? (
-                  <img
-                    src={creator.image}
-                    alt={creator.name}
-                    class="h-14 w-14 rounded-full object-cover ring-1 ring-gray-200 dark:ring-gray-700"
-                  />
-                ) : (
+                {creator.icon ? (
                   <span class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 bg-orange-50 dark:border-gray-700 dark:bg-gray-800">
                     <Icon
-                      name={creator.icon!}
+                      name={creator.icon}
                       class="h-7 w-7 text-[#c53b12] dark:text-orange-300"
                       aria-hidden="true"
                     />
                     <span class="sr-only">{creator.name}</span>
                   </span>
+                ) : (
+                  <Image
+                    src={photo(creator.name)}
+                    alt={creator.name}
+                    width={56}
+                    densities={[1, 2]}
+                    class="h-14 w-14 rounded-full object-cover ring-1 ring-gray-200 dark:ring-gray-700"
+                  />
                 )}
               </li>
             ))}

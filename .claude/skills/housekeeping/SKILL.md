@@ -34,10 +34,10 @@ something to show: "nothing to tidy" is a fine answer.
    layers; a few clear lines over a clever general solution. Does it need
    to be a React island, or can it be plain Astro?
 3. **Unused things.** Is there a component, prop, type, CSS rule, Tailwind
-   class, image in `public/`, icon in `src/icons/`, data entry or dependency
-   that nothing uses any more, including what this change made obsolete?
-   Remove it. A dependency is used only if something imports it: grep for
-   it, don't trust the name.
+   class, image in `public/` or `src/assets/`, icon in `src/icons/`, data
+   entry or dependency that nothing uses any more, including what this
+   change made obsolete? Remove it. A dependency is used only if something
+   imports it: grep for it, don't trust the name.
 4. **Performance, cheaply.** Is there an easy win that adds no complexity:
    a React island that could render on the server, a `client:load` that
    could be `client:visible`, an image without `width`/`height` or far
