@@ -1,6 +1,6 @@
 ---
 name: housekeeping
-description: Review and tidy code before finishing development work in the Eggflame website repo — simplicity, performance, unused code, styles and dependencies, outdated packages, design (coupling, cohesion, DRY, KISS, YAGNI, single responsibility). Run the short pass before finishing any change (before saying it's done, committing or opening a PR); run the full pass when asked for housekeeping or a cleanup.
+description: Review and tidy code before finishing development work in the Eggflame website repo — simplicity, performance, unused code, styles and dependencies, small style inconsistencies, outdated packages, design (coupling, cohesion, DRY, KISS, YAGNI, single responsibility). Run the short pass before finishing any change (before saying it's done, committing or opening a PR); run the full pass when asked for housekeeping or a cleanup.
 ---
 
 # Housekeeping
@@ -63,10 +63,22 @@ something to show: "nothing to tidy" is a fine answer.
    width, with reduced motion and without JavaScript? Do images have the
    right `alt` (empty when decorative), and controls a name and keyboard
    access?
-7. **Easier to work on.** Would a better name, a short comment saying
+7. **Small style inconsistencies.** Does it match how the rest of the site
+   does the same thing? Look for near-misses that tools don't catch: a
+   one-off spacing, radius, shadow or font size where the neighbours use
+   another step of the scale; a raw colour or arbitrary value
+   (`text-[#…]`, `mt-[13px]`) where a theme token or standard utility
+   exists; a button, card, link or heading styled by hand instead of with
+   the variant used elsewhere; headings and button labels in different
+   capitalisation; mixed punctuation (straight and curly quotes, `-` for
+   `–`); and code written in a different shape from its siblings (naming,
+   file layout, prop order). Bring the odd one out in line with the
+   common pattern. When there's no common pattern yet, pick one and note
+   it instead of fixing every place in this change.
+8. **Easier to work on.** Would a better name, a short comment saying
    _why_, a test for the case just fixed, or a gotcha added to a skill save
    the next person time? Does the README still match the code?
-8. **Outdated packages.** Run `npm outdated` (and `npm audit` for known
+9. **Outdated packages.** Run `npm outdated` (and `npm audit` for known
    vulnerabilities). Updates within the current major version, and any
    security fix, go in a PR of their own, as "Updating dependencies" in
    website-guidelines describes; don't mix them into the change at hand.
