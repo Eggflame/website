@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { faqCategories } from "../data/faq";
@@ -78,7 +79,7 @@ import { faqCategories } from "../data/faq";
     </div>
 
     <section
-      class="mt-16 md:mt-24 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-700"
+      class="mt-16 md:mt-24 rounded-3xl bg-gray-900 px-8 py-10 md:px-10 md:py-12 text-white dark:ring-1 dark:ring-gray-700"
       aria-labelledby="more-questions"
     >
       <h2 id="more-questions" class="text-3xl md:text-4xl font-bold mb-5">
@@ -90,12 +91,7 @@ import { faqCategories } from "../data/faq";
         with no long-term commitment.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-6">
-        <a
-          href="/contact"
-          class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-        >
-          Discuss your campaign
-        </a>
+        <CampaignLink className="bg-white text-gray-900 hover:bg-white/90 dark:bg-white dark:text-gray-900" />
         <a
           href="/creators"
           class="font-semibold underline underline-offset-4 hover:text-gray-300"

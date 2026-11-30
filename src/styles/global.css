@@ -25,7 +25,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Blinker", sans-serif;
+  font-family: var(--font-heading);
 }
 
 /* Shared shadcn tokens, matched to Eggflame's existing theme switcher. */
@@ -67,6 +67,7 @@ h6 {
   --destructive: #f87171;
 }
 @theme inline {
+  --font-heading: "Blinker", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
