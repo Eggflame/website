@@ -53,9 +53,18 @@ commands and where things live.
   (pages, hero, use cases, alt text). Creators and their reach live in
   `src/data/creators.ts` (used by the hero and the creators page); use cases
   list theirs in `src/data/use-cases.json`.
-- Reach numbers are rounded down (`60K+`). When a number comes from a
-  public tracker rather than from the creator, say so in the PR so someone
-  confirms it.
+- Reach numbers are rounded down to a multiple of 5K (83,171 → `80K+`,
+  346,618 → `345K+`). When a number comes from a public tracker rather
+  than from the creator, say so in the PR so someone confirms it.
+- To recheck reach: LinkedIn followers are on each profile (needs a
+  sign-in in the preview browser; find a profile with LinkedIn's people
+  search); newsletter counts are on the Substack homepage ("Over N
+  subscribers"); YouTube shows a cookie consent page in the preview
+  browser, so ask Arjan for his count. Arjan's newsletter count isn't
+  public either. Profiles: `linkedin.com/in/` `damienbenveniste`,
+  `lanchuhuong`, `nk-systemdesign-one`, `maria-vechtomova`,
+  `robbert-van-vlijmen`; newsletters `newsletter.theaiedge.io`,
+  `newsletter.systemdesign.one`, `marvelousmlops.substack.com`.
 - Creator photos are 500×500 JPEGs in `src/assets/images/`, shown as
   circles: crop out any frame or ring baked into a profile picture. Import
   a new one in `src/data/creators.ts`; pages get it with `photo(name)` and
