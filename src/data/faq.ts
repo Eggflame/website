@@ -134,6 +134,10 @@ export const faqCategories = categories.map((category) => ({
   questions: category.questions.map((question) => {
     const answer = answers[`./faq/${question.id}.md`];
     if (!answer) throw new Error(`Missing FAQ answer: faq/${question.id}.md`);
-    return { ...question, Answer: answer.Content };
+    return {
+      ...question,
+      Answer: answer.Content,
+      html: answer.compiledContent,
+    };
   }),
 }));

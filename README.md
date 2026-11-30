@@ -52,9 +52,11 @@ accessibility, SEO, links, security headers) is in
   and the Creators page.
 - `src/data/brands.ts`: Client logos shown on the home and contact pages.
 - `src/data/use-cases.json`: Structured page content.
-- `src/config/site.mjs`: Site metadata and the Web3Forms access key.
+- `src/config/site.mjs`: Site metadata, contact email, and the Web3Forms access key.
 - `src/styles/global.css`: Tailwind setup, theme tokens, and interaction styles.
 - `src/utils/validation.ts`: Shared contact-field validators.
+- `src/utils/structured-data.ts`: schema.org JSON-LD (Organization on the home
+  page, FAQPage on the FAQ), built from the site config and FAQ data.
 - `src/icons/`: Custom SVG icons for astro-icon (`<Icon name="file-name" />`);
   built-in icons come from the Tabler set (`tabler:*`).
 - `src/assets/`: Creator photos and raster logos, served through Astro's

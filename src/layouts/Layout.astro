@@ -1,17 +1,21 @@
 ---
 import { SITE } from "../config/site.mjs";
 import "../styles/global.css";
+import { toJsonLd } from "../utils/structured-data";
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** schema.org data for search engines, from src/utils/structured-data.ts. */
+  structuredData?: object;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   noindex = false,
+  structuredData,
 } = Astro.props;
 
 // Canonical URL without a trailing slash (the root stays "/").
@@ -120,6 +124,14 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    {structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={toJsonLd(structuredData)}
+      />
+    )}
   </head>
   <body class="min-h-screen bg-gray-50 dark:bg-gray-950">
     <a

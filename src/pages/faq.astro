@@ -4,11 +4,13 @@ import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { faqCategories } from "../data/faq";
+import { faqPage } from "../utils/structured-data";
 ---
 
 <SiteLayout
   title={`Frequently Asked Questions | ${SITE.title}`}
   description="Answers about Eggflame campaign budgets, expected reach and clicks, content, audiences, and following creator involvement in your dashboard."
+  structuredData={await faqPage(faqCategories)}
 >
   <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
     <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400">
