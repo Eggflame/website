@@ -28,6 +28,11 @@ CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test`, and
 `npm run build` on every push to `main` and on pull requests. Dependabot opens
 weekly update pull requests for npm packages and GitHub Actions.
 
+Development guidelines (dependencies, content about creators, gotchas, issues
+and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the
+code-quality checklist to run before finishing a change is in
+`.claude/skills/housekeeping/SKILL.md`.
+
 ## Structure
 
 - `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases.

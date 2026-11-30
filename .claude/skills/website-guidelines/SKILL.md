@@ -1,0 +1,125 @@
+---
+name: website-guidelines
+description: Standard working guidelines for the Eggflame website. Use for any development work in this repo — writing or changing pages, components, content or styles, adding or updating dependencies, and opening or merging PRs.
+---
+
+# Eggflame website working guidelines
+
+Follow these whenever you work in this repo. The README has the setup, the
+commands and where things live.
+
+## Code quality: the housekeeping skill
+
+- The rules for simple, well-designed code (shortest solution, KISS, YAGNI,
+  DRY, cohesion, coupling, unused code and dependencies) are in the
+  `housekeeping` skill. Write code with them in mind from the start.
+- **Before finishing any development work** (saying it's done, committing,
+  opening a PR), run the housekeeping skill's short pass.
+
+## Prefer existing dependencies
+
+- Before adding a dependency, check `package.json` and what's already in
+  the repo:
+  - UI pieces: the shadcn/ui components in `src/components/ui/`. Add a new
+    one with `npx shadcn@latest add <component>` rather than another UI
+    library, and list its license in `THIRD_PARTY_NOTICES.md`.
+  - Icons: Tabler through astro-icon (`<Icon name="tabler:…" />`) in Astro
+    files, `lucide-react` in React islands, custom SVGs in `src/icons/`.
+  - Class names: `cn()` (clsx + tailwind-merge) and
+    `class-variance-authority` for variants.
+- Use an existing dependency (or the platform: CSS, plain Astro) when it
+  can do the job reasonably. Only add a new one when nothing in place fits,
+  and say why in your summary.
+- Prefer Astro components; make it a React island only when it needs
+  JavaScript in the browser.
+
+## Updating dependencies
+
+- `npm outdated` lists what can move. Updates within the current major go
+  together in one PR with `npm install <pkg>@^<version>` so `package.json`
+  moves too (`npm update` only changes the lockfile).
+- Before a major update, check the peer dependencies of what builds on it
+  (`npm view <pkg>@latest peerDependencies`). An `ERESOLVE` error from
+  `npm install` names the package that's holding it back.
+- Run `npm run check`, `npm test` and `npm run build` after updating.
+- Dependabot opens weekly PRs (`.github/dependabot.yml`). When a PR of ours
+  covers one, close it with a comment naming the PR that replaces it. Leave
+  blocked major updates open: they're still to do.
+
+## Content about real people
+
+- The site names real creators and shows their reach. Only show a creator
+  who has agreed to appear; a creator who declines is removed everywhere
+  (pages, hero, use cases, alt text).
+- Reach numbers are rounded down (`60K+`). When a number comes from a
+  public tracker rather than from the creator, say so in the PR so someone
+  confirms it.
+- Keep the totals consistent: the hero's "30+ creators" and the creators
+  page's "…and N+ more" have to add up.
+
+## Capture lessons as skills
+
+- When you learn something during development that would make the work go
+  better next time (a gotcha, a working command, a pattern that fits this
+  codebase, a mistake to avoid), record it as a skill in `.claude/skills/`.
+- Add it to an existing skill when it fits one (including this file);
+  otherwise create a new skill with a focused name and a clear
+  `description` saying when to use it.
+- Keep entries short and concrete. Update or remove ones that turn out to
+  be wrong.
+
+## Gotchas
+
+- Astro skips files in `src/pages/` whose name starts with `_`: that's how
+  a page is kept as an unpublished draft. Publishing or unpublishing one
+  also means the nav link (`src/data/navigation.ts`, shared by header,
+  mobile menu and footer), links in FAQ answers (`src/data/faq/*.md`) and
+  on pages (`faq.astro`), redirects in `astro.config.mjs` and the README's
+  page list. `grep -rn "/<page>" src README.md astro.config.mjs` finds them.
+- Dark mode is `data-theme="dark"` on the root, not the OS setting: use
+  Tailwind's `dark:` variant, and `:global([data-theme="dark"]) .x` inside
+  an Astro `<style>` block (those styles are scoped). Check every change in
+  both themes.
+- The brand accent is `#c53b12` in light mode and `orange-300` in dark
+  mode; tinted surfaces use `#ffedd5` / `#38251d`. Reuse these and the
+  theme tokens in `src/styles/global.css` rather than new colours.
+- Animations go inside `@media (prefers-reduced-motion: no-preference)` or
+  use `motion-safe:`; content must stay visible without JavaScript.
+- Before a `git checkout <file>` or `git restore` to undo a failed
+  experiment, check `git diff` for other changes in that file: it throws
+  them away too. A failed `npm install` (ERESOLVE) changes nothing, so
+  there's nothing to undo.
+
+## Tracking work in GitHub issues
+
+Bugs, features and chores are tracked as issues on `Eggflame/website`.
+
+- **Before starting larger work**, look for its issue (`gh issue list
+--search "<words>" --state all`). Open one if there is none, unless the
+  change is small (copy, a one-line fix, a routine update). Link the issue
+  to the thread (`link_issue`) when that tool is available.
+- **One label per issue for its kind:** `bug`, `enhancement` or
+  `documentation`; dependency work uses `dependencies`.
+- **Keep issues short:** what and why in a few lines, then "Done when"
+  with what has to be true. For a bug: the steps, what happens, what
+  should happen.
+- **Found something you won't fix now?** Open an issue for it instead of
+  leaving it only in a PR description, and mention its number in the PR.
+- **PRs close their issue:** put `Closes #N` in the PR description (one
+  line per issue) so merging closes it.
+- The repository is private, but the site isn't: nothing private about
+  creators or clients goes on a page without their agreement.
+
+## PRs and merging
+
+- Work on a branch, never directly on `main`. One change per PR: a content
+  update and a dependency update are two PRs.
+- In the PR description, say what changed and why, how you checked it, and
+  anything someone still has to confirm.
+- CI (`npm run check`, `npm test`, `npm run build`) and a Cloudflare Pages
+  preview run on every PR. Look at the preview for visible changes. Branch
+  protection isn't available on this plan, so auto-merge doesn't work:
+  merge by hand once both pass. Squash-merge.
+- Cloudflare Pages deploys `main` to the live site.
+- After merging, switch the checkout back to `main`, pull, and delete the
+  local branch.
