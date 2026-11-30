@@ -1,6 +1,7 @@
 ---
 import { SITE } from "../config/site.mjs";
 import "../styles/global.css";
+import { pagePath } from "../utils/page-path";
 import { toJsonLd } from "../utils/structured-data";
 
 interface Props {
@@ -19,8 +20,7 @@ const {
 } = Astro.props;
 
 // Canonical URL without a trailing slash (the root stays "/").
-const pageURL = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), SITE.url)
-  .href;
+const pageURL = new URL(pagePath(Astro.url), SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 ---
 

@@ -30,8 +30,8 @@ npx astro preview          # runs detached on http://localhost:4321
 npx astro preview stop
 ```
 
-The pages are the `index.html` files in `dist/`. `dist/mediakit/` is a
-redirect, so skip it.
+The pages are the `.html` files in `dist/` (`faq.html` is served at
+`/faq`). `mediakit.html` is a redirect, so skip it.
 
 ## The checks
 

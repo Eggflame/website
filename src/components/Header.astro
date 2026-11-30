@@ -4,7 +4,9 @@ import MobileNavigation from "./MobileNavigation";
 import { navigation } from "../data/navigation";
 import { buttonVariants } from "./ui/button";
 import { Icon } from "astro-icon/components";
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+import { pagePath } from "../utils/page-path";
+
+const pathname = pagePath(Astro.url);
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-border bg-white/90 px-4 py-4 backdrop-blur-xl dark:bg-gray-900/90">
