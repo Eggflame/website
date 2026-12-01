@@ -8,6 +8,33 @@ description: Standard working guidelines for the Eggflame website. Use for any d
 Follow these whenever you work in this repo. The README has the setup, the
 commands and where things live.
 
+## Work in a worktree
+
+Several development jobs can run at the same time, so each one gets its own
+git worktree; nobody edits the main checkout directly.
+
+- **Before changing any file**, get a worktree on a new branch from the
+  latest `origin/main`, and do all the work there. Questions that only read
+  the code need none.
+  - **In T3 Code** (its `t3_*` tools are there): move the thread into one
+    with `t3_worktree_handoff` (`startFromOrigin: true`), so T3's own run
+    command starts the site from the same folder. A worktree made with
+    `git worktree add` is unknown to T3: its run command then starts the
+    main checkout, without the change. `t3_worktree_status` says whether
+    the thread has one.
+  - **Elsewhere:** `git fetch origin && git worktree add
+.claude/worktrees/<name> -b <branch> origin/main` (or `EnterWorktree`).
+- A new worktree has no `node_modules`: run `npm install` there before
+  building, testing or starting the dev server.
+- **When the PR is merged**, clean up: leave the worktree, remove it (`git
+worktree remove <path>`, the path `t3_worktree_status` or `git worktree
+list` gives), delete the branch locally and on GitHub (`git branch -D
+<branch>`, `git push origin --delete <branch>` if the merge didn't),
+  `git worktree prune`, and `git pull` on `main` in the main checkout. The
+  main checkout's `npm install` may be behind after a pull that added or
+  updated packages: run it there too.
+- Do this cleanup **before** settling or organizing the thread.
+
 ## Code quality: the housekeeping skill
 
 - The rules for simple, well-designed code (shortest solution, KISS, YAGNI,
@@ -147,7 +174,8 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
 
 ## PRs and merging
 
-- Work on a branch, never directly on `main`. One change per PR: a content
+- Work on a branch in a worktree, never directly on `main` (see "Work in
+  a worktree"). One change per PR: a content
   update and a dependency update are two PRs.
 - In the PR description, say what changed and why, how you checked it, and
   anything someone still has to confirm.
@@ -156,5 +184,5 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
 - Cloudflare Pages deploys `main` to the live site.
-- After merging, switch the checkout back to `main`, pull, and delete the
-  local branch.
+- After merging, remove the worktree and branch and pull `main` in the
+  main checkout (see "Work in a worktree").
