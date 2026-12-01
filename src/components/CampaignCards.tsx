@@ -58,7 +58,7 @@ export default function CampaignCards() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-sm tabular-nums text-muted-foreground"
+                  className="text-sm text-muted-foreground tabular-nums"
                 >
                   0{index + 1}
                 </span>

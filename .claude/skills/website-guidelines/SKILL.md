@@ -145,6 +145,11 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
 - The brand accent is `#c53b12` in light mode and `orange-300` in dark
   mode; tinted surfaces use `#ffedd5` / `#38251d`. Reuse these and the
   theme tokens in `src/styles/global.css` rather than new colours.
+- Prettier sorts Tailwind classes (`prettier-plugin-tailwindcss`, listed
+  last in `.prettierrc`), including inside `cn()` and `cva()`. Until a
+  release fixes it (#40), it doesn't sort `.astro` files: prettier-plugin-astro
+  1.x changed its AST. Keep classes there in the plugin's order by hand when
+  convenient; `npm run format` won't flag them.
 - Animations go inside `@media (prefers-reduced-motion: no-preference)` or
   use `motion-safe:`; content must stay visible without JavaScript.
 - Before a `git checkout <file>` or `git restore` to undo a failed
