@@ -19,7 +19,7 @@ npm test                 # Validation and contact-form regression checks
 npm run check            # Type-check, ESLint, and Prettier format check
 npm run type-check       # Astro and TypeScript diagnostics
 npm run lint:fix         # Fix ESLint issues where possible
-npm run format           # Format all files with Prettier
+npm run format           # Format all files with Prettier (also sorts Tailwind classes)
 npm run build            # Static production output in dist/
 npm run preview          # Preview the production build
 ```

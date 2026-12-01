@@ -22,7 +22,7 @@ export default function CampaignLink({
         {label}
         <ArrowUpRight
           aria-hidden="true"
-          className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+          className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
       </a>
     </Button>
