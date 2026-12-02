@@ -256,12 +256,14 @@ const stats = [
   .hero-surface {
     background:
       radial-gradient(ellipse at 80% 20%, #ffedd5 0%, transparent 45%),
-      radial-gradient(ellipse at 10% 0%, #fff0db 0%, transparent 40%), #faf9f6;
+      radial-gradient(ellipse at 10% 0%, #fff0db 0%, transparent 40%),
+      var(--background);
   }
   :global([data-theme="dark"]) .hero-surface {
     background:
       radial-gradient(ellipse at 80% 20%, #38251d 0%, transparent 45%),
-      radial-gradient(ellipse at 10% 0%, #241a16 0%, transparent 40%), #111318;
+      radial-gradient(ellipse at 10% 0%, #241a16 0%, transparent 40%),
+      var(--background);
   }
 
   .hero-glow {

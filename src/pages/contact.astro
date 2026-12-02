@@ -132,12 +132,14 @@ const assurances = [
   .contact-surface {
     background:
       radial-gradient(ellipse at 90% 10%, #ffedd5 0%, transparent 45%),
-      radial-gradient(ellipse at 0% 0%, #fff0db 0%, transparent 40%), #faf9f6;
+      radial-gradient(ellipse at 0% 0%, #fff0db 0%, transparent 40%),
+      var(--background);
   }
   :global([data-theme="dark"]) .contact-surface {
     background:
       radial-gradient(ellipse at 90% 10%, #38251d 0%, transparent 45%),
-      radial-gradient(ellipse at 0% 0%, #241a16 0%, transparent 40%), #111318;
+      radial-gradient(ellipse at 0% 0%, #241a16 0%, transparent 40%),
+      var(--background);
   }
 
   /* Vertical line connecting the step icons. */
