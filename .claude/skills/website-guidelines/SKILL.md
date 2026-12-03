@@ -143,8 +143,11 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
   an Astro `<style>` block (those styles are scoped). Check every change in
   both themes.
 - The brand accent is `#c53b12` in light mode and `orange-300` in dark
-  mode; tinted surfaces use `#ffedd5` / `#38251d`. Reuse these and the
-  theme tokens in `src/styles/global.css` rather than new colours.
+  mode: use `text-brand` (the `--brand` token), not the raw colours.
+  `text-primary` isn't the same: primary is yellow in dark mode. Tinted
+  surfaces are `bg-secondary` (`#ffedd5` / `#38251d`), with
+  `text-secondary-foreground` on top. Reuse the theme tokens in
+  `src/styles/global.css` rather than new colours.
 - Prettier sorts Tailwind classes (`prettier-plugin-tailwindcss`, listed
   last in `.prettierrc`), including inside `cn()` and `cva()`. Until a
   release fixes it (#40), it doesn't sort `.astro` files: prettier-plugin-astro
