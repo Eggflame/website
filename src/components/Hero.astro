@@ -64,7 +64,7 @@ const stats = [
       </div>
 
       <div
-        class="creator-stack hero-enter-delayed relative mx-auto h-[22rem] w-full max-w-[30rem] sm:h-[25rem]"
+        class="creator-stack hero-enter-delayed relative mx-auto h-[25rem] w-full max-w-[30rem] sm:h-[30.5rem]"
         role="img"
         aria-label={`Creator cards for Arjan of ArjanCodes (${arjanYouTube} on YouTube), Robbert of AI without the PhD (${robbertLinkedIn} on LinkedIn), and 30+ more technical creators`}
       >
@@ -73,9 +73,12 @@ const stats = [
           aria-hidden="true"
         ></div>
 
-        <!-- Left card. The image sizes follow the stack: up to 30rem wide,
-             cards at 37% and 47% of it, minus their padding. -->
-        <div class="card-slot card-left absolute top-12 left-0 w-[37%] sm:top-14">
+        <!-- Side cards sit low enough that their text clears the front card
+             and can use the full card width. The image sizes follow the
+             stack: up to 30rem wide, cards at 37% and 47% of it, minus their
+             padding. -->
+        <!-- Left card -->
+        <div class="card-slot card-left absolute top-[9.5rem] left-0 w-[37%] sm:top-[11.5rem]">
           <div class="float float-b creator-card p-2.5 pb-4">
             <Image
               src={photo("Robbert van Vlijmen")}
@@ -96,7 +99,7 @@ const stats = [
               />
               {robbertLinkedIn}
             </p>
-            <p class="mt-1 flex items-start gap-1.5 pr-[36%] pl-1 text-xs leading-tight text-gray-600 dark:text-gray-300">
+            <p class="mt-1 flex items-start gap-1.5 pl-1 text-xs leading-tight text-gray-600 dark:text-gray-300">
               <Icon
                 name="tabler:users-group"
                 class="h-4 w-4 shrink-0"
@@ -108,8 +111,8 @@ const stats = [
         </div>
 
         <!-- Right card -->
-        <div class="card-slot card-right absolute top-12 right-0 w-[37%] sm:top-14">
-          <div class="float float-c creator-card flex aspect-[4/5] flex-col items-end justify-center gap-2 py-4 pr-4 pl-[30%] text-right">
+        <div class="card-slot card-right absolute top-[9.5rem] right-0 w-[37%] sm:top-[11.5rem]">
+          <div class="float float-c creator-card flex aspect-[4/5] flex-col items-end justify-end gap-2 p-4 text-right">
             <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ffedd5] text-[#c53b12] dark:bg-[#38251d] dark:text-orange-300">
               <Icon
                 name="tabler:users-plus"
