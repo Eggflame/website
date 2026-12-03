@@ -72,3 +72,11 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+## SVG Logos (Iconify `logos` set)
+
+Source: https://github.com/gilbarbara/logos (the `python` and `java` icons in
+`src/icons/`, taken from the `@iconify-json/logos` package)
+
+CC0 1.0 Universal: dedicated to the public domain. The Python and Java logos
+themselves are trademarks of the Python Software Foundation and Oracle.
