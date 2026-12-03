@@ -163,7 +163,7 @@ const newsletterStats = [
           role="list"
           class="mt-6 divide-y divide-gray-200 dark:divide-gray-800"
         >
-          {communities.map(({ name, members, url, icon }) => (
+          {communities.map(({ name, members, url }) => (
             <li>
               <a
                 href={url}
@@ -173,7 +173,7 @@ const newsletterStats = [
               >
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffedd5] transition duration-300 group-hover:scale-110 group-hover:-rotate-6 dark:bg-[#38251d]">
                   <Icon
-                    name={icon}
+                    name="users-collaboration"
                     class="h-6 w-6 text-[#c53b12] dark:text-orange-300"
                     aria-hidden="true"
                   />
