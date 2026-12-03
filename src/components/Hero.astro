@@ -26,11 +26,12 @@ const stats = [
   { count: 8, value: "8M+", label: "Community members" },
   { value: "1", label: "Point of contact" },
 ];
+const [creatorsStat, reachStat, communityStat] = stats;
 ---
 
 <section class="hero-surface overflow-hidden" aria-labelledby="hero-heading">
   <div class="mx-auto max-w-6xl px-4 pt-12 pb-14 md:pt-20 md:pb-20">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
       <div class="hero-enter text-center lg:text-left">
         <h1
           id="hero-heading"
@@ -64,96 +65,118 @@ const stats = [
       </div>
 
       <div
-        class="creator-stack hero-enter-delayed relative mx-auto h-[25rem] w-full max-w-[30rem] sm:h-[30.5rem]"
+        class="creator-stack hero-enter-delayed relative mx-auto h-[21rem] w-full max-w-[34rem] sm:h-[24rem]"
         role="img"
-        aria-label={`Creator cards for Arjan of ArjanCodes (${arjanYouTube} on YouTube), Robbert of AI without the PhD (${robbertLinkedIn} on LinkedIn), and 30+ more technical creators`}
+        aria-label={`Cards for co-founders Arjan (${arjanYouTube} on YouTube, The Friday Loop newsletter by ArjanCodes) and Robbert (${robbertLinkedIn} on LinkedIn, ${communityStat.value} community members), and ${creatorsStat.value} technical creators with ${reachStat.value} ${reachStat.label.toLowerCase()}`}
       >
         <div
           class="hero-glow absolute inset-8 rounded-full blur-3xl"
           aria-hidden="true"
         ></div>
 
-        <!-- Side cards sit low enough that their text clears the front card
-             and can use the full card width. The image sizes follow the
-             stack: up to 30rem wide, cards at 37% and 47% of it, minus their
-             padding. -->
+        <!-- Three cards side by side, the outer ones tilted and a little
+             lower. The image sizes follow the stack: up to 34rem wide, cards
+             at 35% and 37% of it, minus their padding. -->
         <!-- Left card -->
-        <div class="card-slot card-left absolute top-[9.5rem] left-0 w-[37%] sm:top-[11.5rem]">
-          <div class="float float-b creator-card p-2.5 pb-4">
+        <div class="card-slot card-left absolute top-8 left-0 w-[35%] sm:top-10">
+          <div class="float float-b creator-card p-2 pr-4 pb-4 text-center sm:p-2.5 sm:pb-5">
             <Image
               src={photo("Robbert van Vlijmen")}
               alt=""
               widths={[160, 240, 320]}
-              sizes="(min-width: 512px) 158px, calc(37vw - 32px)"
+              sizes="(min-width: 576px) 170px, calc(35vw - 27px)"
               loading="eager"
-              class="aspect-square w-full rounded-xl object-cover"
+              class="aspect-[10/9] w-full rounded-xl object-cover"
             />
-            <p class="mt-3 truncate pl-1 font-heading text-lg font-bold">
+            <p class="mt-2.5 font-heading text-lg font-bold leading-tight sm:text-xl">
               Robbert
             </p>
-            <p class="mt-1 flex items-center gap-1.5 pl-1 text-xs text-gray-700 dark:text-gray-200">
-              <Icon
-                name="tabler:brand-linkedin-filled"
-                class="h-4 w-4 shrink-0 text-[#0a66c2] dark:text-[#3b8fe0]"
-                aria-hidden="true"
-              />
-              {robbertLinkedIn}
-            </p>
-            <p class="mt-1 flex items-start gap-1.5 pl-1 text-xs leading-tight text-gray-600 dark:text-gray-300">
-              <Icon
-                name="tabler:users-group"
-                class="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
-              AI without the PhD
-            </p>
+            <p class="role-pill">Co-founder</p>
+            <div class="card-stats">
+              <p class="card-stat">
+                <Icon
+                  name="tabler:brand-linkedin-filled"
+                  class="h-5 w-5 shrink-0 text-[#0a66c2] dark:text-[#3b8fe0]"
+                  aria-hidden="true"
+                />
+                {robbertLinkedIn}
+              </p>
+              <div>
+                <p class="card-stat">
+                  <Icon
+                    name="users-collaboration"
+                    class="h-5 w-5 shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  {communityStat.value}
+                </p>
+                <p class="card-stat-label">{communityStat.label}</p>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Right card -->
-        <div class="card-slot card-right absolute top-[9.5rem] right-0 w-[37%] sm:top-[11.5rem]">
-          <div class="float float-c creator-card flex aspect-[4/5] flex-col items-end justify-end gap-2 p-4 text-right">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-brand">
+        <div class="card-slot card-right absolute top-10 right-0 w-[35%] sm:top-12">
+          <div class="float float-c creator-card flex flex-col items-center p-2.5 pb-4 text-center sm:p-3 sm:pb-5">
+            <div class="flex aspect-square w-3/5 items-center justify-center rounded-3xl bg-secondary text-brand">
               <Icon
-                name="tabler:users-plus"
-                class="h-7 w-7"
+                name="tabler:users-group"
+                class="h-10 w-10 sm:h-12 sm:w-12"
                 aria-hidden="true"
               />
             </div>
-            <p class="font-heading text-3xl font-bold leading-none">30+</p>
-            <p class="text-xs leading-snug text-gray-600 dark:text-gray-300">
-              creators in AI, data, Python &amp; DevOps
+            <p class="mt-3 font-heading text-3xl font-bold leading-none sm:text-4xl">
+              {creatorsStat.value}
             </p>
+            <p class="card-stat-label">{creatorsStat.label}</p>
+            <div class="mt-3 w-full border-t border-gray-200 pt-3 dark:border-gray-700">
+              <p class="font-heading text-3xl font-bold leading-none sm:text-4xl">
+                {reachStat.value}
+              </p>
+              <p class="card-stat-label">{reachStat.label}</p>
+            </div>
+            <p class="role-pill text-brand">AI &amp; Software Engineering</p>
           </div>
         </div>
 
         <!-- Front card -->
-        <div class="card-slot card-front absolute top-0 left-1/2 z-10 w-[47%] -translate-x-1/2">
-          <div class="float float-a creator-card p-3 pb-5 shadow-2xl">
+        <div class="card-slot card-front absolute top-0 left-1/2 z-10 w-[37%] -translate-x-1/2">
+          <div class="float float-a creator-card p-2.5 pb-5 text-center shadow-2xl sm:p-3 sm:pb-6">
             <Image
               src={photo("Arjan Egges")}
               alt=""
               widths={[208, 312, 416]}
-              sizes="(min-width: 512px) 202px, calc(47vw - 39px)"
+              sizes="(min-width: 576px) 177px, calc(37vw - 33px)"
               loading="eager"
-              class="aspect-square w-full rounded-xl object-cover"
+              class="aspect-[10/9] w-full rounded-xl object-cover"
             />
-            <p class="mt-3 text-center font-heading text-xl font-bold sm:text-2xl">
+            <p class="mt-2.5 font-heading text-xl font-bold leading-tight sm:text-2xl">
               Arjan
             </p>
-            <div class="mt-2 flex flex-col items-center gap-1.5 text-sm text-gray-700 dark:text-gray-200">
-              <span class="flex items-center gap-2">
+            <p class="role-pill">Co-founder</p>
+            <div class="card-stats">
+              <p class="card-stat">
                 <Icon
                   name="tabler:brand-youtube-filled"
-                  class="h-5 w-5 text-[#ff0000]"
+                  class="h-5 w-5 shrink-0 text-[#ff0000]"
                   aria-hidden="true"
                 />
                 {arjanYouTube}
-              </span>
-              <span class="flex items-center gap-2">
-                <Icon name="tabler:mail" class="h-5 w-5" aria-hidden="true" />
-                ArjanCodes
-              </span>
+              </p>
+              <div class="flex items-start justify-center gap-1.5 text-left">
+                <Icon
+                  name="tabler:mail"
+                  class="mt-px h-5 w-5 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p class="text-xs font-bold leading-tight text-gray-900 sm:text-sm dark:text-gray-100">
+                    The Friday Loop
+                  </p>
+                  <p class="card-stat-label mt-0">ArjanCodes</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -289,20 +312,72 @@ const stats = [
     background: #181b22;
   }
 
+  .role-pill {
+    margin: 0.5rem auto 0;
+    width: fit-content;
+    border-radius: 1rem;
+    background: var(--secondary);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .card-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-gray-200);
+    padding-top: 0.75rem;
+  }
+  :global([data-theme="dark"]) .card-stats {
+    border-color: var(--color-gray-700);
+  }
+  .card-stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .card-stat-label {
+    margin-top: 0.125rem;
+    font-size: 0.625rem;
+    line-height: 1.3;
+    color: var(--color-gray-600);
+  }
+  :global([data-theme="dark"]) .card-stat-label {
+    color: var(--color-gray-300);
+  }
+  @media (min-width: 640px) {
+    .role-pill {
+      font-size: 0.75rem;
+    }
+    .card-stat {
+      font-size: 1.125rem;
+    }
+    .card-stat-label {
+      font-size: 0.75rem;
+    }
+  }
+
   .card-slot {
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .card-left {
-    transform: rotate(-7deg);
+    transform: rotate(-6deg);
   }
   .card-right {
-    transform: rotate(7deg);
+    transform: rotate(6deg);
   }
   .creator-stack:hover .card-left {
-    transform: translateX(-10px) rotate(-10deg);
+    transform: translateX(-10px) rotate(-8deg);
   }
   .creator-stack:hover .card-right {
-    transform: translateX(10px) rotate(10deg);
+    transform: translateX(10px) rotate(8deg);
   }
   .creator-stack:hover .card-front {
     transform: translateY(-6px);
