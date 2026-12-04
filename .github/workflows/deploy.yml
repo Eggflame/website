@@ -53,6 +53,9 @@ jobs:
         id: upload
         uses: cloudflare/wrangler-action@v4
         with:
+          # Newer versions hand `pages deploy` over to Workers, which this
+          # Pages project and its token aren't set up for.
+          wranglerVersion: "4.169.1"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=eggflame-website --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && github.head_ref || 'dev' }}
