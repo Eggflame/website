@@ -1,0 +1,66 @@
+name: Deploy
+
+# Builds the site and uploads it to Cloudflare Pages (project
+# eggflame-website), like the apps deploy from GitHub Actions:
+# - a pull request: a preview at <branch>.eggflame-website.pages.dev,
+# - a push to main: the development site, www-dev.eggflame.com (the Pages
+#   branch `dev`),
+# - a published release: production, www.eggflame.com (the Pages branch
+#   `main`, the project's production branch).
+# To redeploy or roll back production, run this workflow by hand and pick a
+# release tag under "Use workflow from". Everything except production is
+# built with NOINDEX=true, so search engines never index it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && 'production' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deploy:
+    # Dependabot and forks get no repository secrets: their PRs stop at CI.
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      PRODUCTION: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Refuse a manual run that is not on a tag
+        if: github.event_name == 'workflow_dispatch' && github.ref_type != 'tag'
+        run: |
+          echo "::error::Production deploys only a release tag. Start this workflow from a tag, not $GITHUB_REF."
+          exit 1
+
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NOINDEX: ${{ env.PRODUCTION != 'true' }}
+
+      - name: Upload to Cloudflare Pages
+        id: upload
+        uses: cloudflare/wrangler-action@v4
+        with:
+          # Newer versions hand `pages deploy` over to Workers, which this
+          # Pages project and its token aren't set up for.
+          wranglerVersion: "4.169.1"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=eggflame-website --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && github.head_ref || 'dev' }}
+
+      - name: Show the address
+        env:
+          URL: ${{ steps.upload.outputs.pages-deployment-alias-url || steps.upload.outputs.deployment-url }}
+        run: echo "Deployed to $URL" >> "$GITHUB_STEP_SUMMARY"
