@@ -34,8 +34,10 @@ The site is hosted on Cloudflare Pages (project `eggflame`), connected to this
 repository:
 
 - **Development site:** every merge to `main` deploys to
-  `https://main.eggflame.pages.dev`. It can't be crawled or indexed: its
-  `robots.txt` disallows everything, every page has
+  `https://www-dev.eggflame.com`, a custom domain for the branch alias
+  `main.eggflame.pages.dev` (all projects name their development domain
+  `<name>-dev`). It can't be crawled or indexed: its `robots.txt` disallows
+  everything, every page has
   `<meta name="robots" content="noindex, nofollow">`, and every response has an
   `X-Robots-Tag: noindex, nofollow` header. Pull request previews get the same.
 - **Production:** publishing a GitHub release (for example

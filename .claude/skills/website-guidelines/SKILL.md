@@ -192,7 +192,7 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
 - A merge to `main` deploys the development site
-  (`https://main.eggflame.pages.dev`, never indexed). Production
+  (`https://www-dev.eggflame.com`, never indexed). Production
   (`www.eggflame.com`) changes only when a GitHub release is published: the
   release workflow moves the `production` branch, which Cloudflare deploys.
   Check a change on the development site before releasing it (run the
