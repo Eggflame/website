@@ -7,7 +7,7 @@
     "stats": [
       { "label": "Impressions", "value": "175K", "icon": "tabler:eye" },
       { "label": "Clicks", "value": "1,056", "icon": "tabler:pointer" },
-      { "label": "Leads", "value": "53", "icon": "tabler:users-group" }
+      { "label": "Downloads", "value": "165", "icon": "tabler:download" }
     ],
     "creators": [
       { "name": "Arjan Egges" },
@@ -22,9 +22,9 @@
     "title": "Product launch",
     "description": "Launch buzz and demand generation across newsletters, LinkedIn and YouTube.",
     "stats": [
-      { "label": "Impressions", "value": "110K", "icon": "tabler:eye" },
-      { "label": "Clicks", "value": "601", "icon": "tabler:pointer" },
-      { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
+      { "label": "Impressions", "value": "125K", "icon": "tabler:eye" },
+      { "label": "Clicks", "value": "789", "icon": "tabler:pointer" },
+      { "label": "Signups", "value": "29", "icon": "tabler:user-plus" }
     ],
     "creators": [
       { "name": "Arjan Egges" },
@@ -40,9 +40,9 @@
     "title": "Webinar promotion",
     "description": "Filling seats for a technical webinar on data quality and AI accuracy.",
     "stats": [
-      { "label": "Impressions", "value": "53K", "icon": "tabler:eye" },
-      { "label": "Leads", "value": "53", "icon": "tabler:pointer" },
-      { "label": "MQLs", "value": "9", "icon": "tabler:users-group" }
+      { "label": "Impressions", "value": "140K", "icon": "tabler:eye" },
+      { "label": "Clicks", "value": "847", "icon": "tabler:pointer" },
+      { "label": "Registrations", "value": "198", "icon": "tabler:user-check" }
     ],
     "creators": [
       { "name": "Arjan Egges" },
