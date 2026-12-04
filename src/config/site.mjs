@@ -11,9 +11,8 @@ export const SITE = {
   web3formsAccessKey: "8d30c930-66b1-41e1-b53d-6b3c5d173736",
 };
 
-// Cloudflare Pages builds the `production` branch for www.eggflame.com. Every
-// other branch is a preview: `main` is the development site, and pull requests
-// get their own previews. Only production may be crawled and indexed. A local
-// build (no CF_PAGES_BRANCH) counts as production, so audits see the real site.
-const branch = process.env.CF_PAGES_BRANCH;
-export const INDEXABLE = !branch || branch === "production";
+// .github/workflows/deploy.yml builds the development site
+// (www-dev.eggflame.com) and pull request previews with NOINDEX=true. Only
+// production (www.eggflame.com) may be crawled and indexed; a local build
+// counts as production, so audits see the real site.
+export const INDEXABLE = process.env.NOINDEX !== "true";

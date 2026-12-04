@@ -30,25 +30,27 @@ weekly update pull requests for npm packages and GitHub Actions.
 
 ## Deployment
 
-The site is hosted on Cloudflare Pages (project `eggflame`), connected to this
-repository:
+The site is hosted on Cloudflare Pages (project `eggflame-website`) and
+deployed by `.github/workflows/deploy.yml`, the same way the apps deploy:
 
+- **Pull requests:** a preview at `<branch>.eggflame-website.pages.dev`,
+  linked from the run's summary.
 - **Development site:** every merge to `main` deploys to
-  `https://main.eggflame.pages.dev`. It can't be crawled or indexed: its
-  `robots.txt` disallows everything, every page has
-  `<meta name="robots" content="noindex, nofollow">`, and every response has an
-  `X-Robots-Tag: noindex, nofollow` header. Pull request previews get the same.
+  `https://www-dev.eggflame.com` (all projects name their development domain
+  `<name>-dev`). It can't be crawled or indexed: its `robots.txt` disallows
+  everything, every page has `<meta name="robots" content="noindex, nofollow">`,
+  and every response has an `X-Robots-Tag: noindex, nofollow` header.
+  Previews get the same.
 - **Production:** publishing a GitHub release (for example
-  `gh release create v1.2.0 --generate-notes`) runs
-  `.github/workflows/release.yml`. It points the `production` branch at the
-  release's commit, and Cloudflare deploys that to `https://www.eggflame.com`.
-  Don't push to `production` by hand.
-- **Redeploy or roll back:** run "Production deployment" in GitHub Actions and
-  pick the release tag under "Use workflow from".
+  `gh release create v1.2.0 --generate-notes`) deploys it to
+  `https://www.eggflame.com`.
+- **Redeploy or roll back:** run "Deploy" in GitHub Actions and pick the
+  release tag under "Use workflow from".
 
-Whether a build may be indexed follows `CF_PAGES_BRANCH`, which Cloudflare sets
-during its build (`INDEXABLE` in `src/config/site.mjs`). A local build counts as
-production.
+The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` (Cloudflare
+Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`. It builds everything except
+production with `NOINDEX=true` (`INDEXABLE` in `src/config/site.mjs`); a local
+build counts as production.
 
 Development guidelines (dependencies, content about creators, gotchas, issues
 and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the

@@ -187,16 +187,17 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   update and a dependency update are two PRs.
 - In the PR description, say what changed and why, how you checked it, and
   anything someone still has to confirm.
-- CI (`npm run check`, `npm test`, `npm run build`) and a Cloudflare Pages
-  preview run on every PR. Look at the preview for visible changes. Branch
+- CI (`npm run check`, `npm test`, `npm run build`) and a preview deploy
+  run on every PR. Look at the preview for visible changes. Branch
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
-- A merge to `main` deploys the development site
-  (`https://main.eggflame.pages.dev`, never indexed). Production
-  (`www.eggflame.com`) changes only when a GitHub release is published: the
-  release workflow moves the `production` branch, which Cloudflare deploys.
-  Check a change on the development site before releasing it (run the
-  site-audit skill there for larger changes). Never push to `production`
-  by hand.
+- `.github/workflows/deploy.yml` uploads every PR to a preview
+  (`<branch>.eggflame-website.pages.dev`, in the run's summary), a merge to
+  `main` to the development site (`https://www-dev.eggflame.com`, never
+  indexed), and a published GitHub release to production
+  (`www.eggflame.com`). Check a change on the development site before
+  releasing it (run the site-audit skill there for larger changes). Never
+  deploy by hand with `wrangler`; to redeploy or roll back, run the workflow
+  on a release tag.
 - After merging, remove the worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree").
