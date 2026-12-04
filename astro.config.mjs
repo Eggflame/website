@@ -4,7 +4,24 @@ import react from "@astrojs/react";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { SITE } from "./src/config/site.mjs";
+import { appendFile } from "node:fs/promises";
+import { INDEXABLE, SITE } from "./src/config/site.mjs";
+
+// Outside production, also tell crawlers by header not to index anything:
+// it covers files without a robots <meta>, like images and the sitemap.
+/** @type {import("astro").AstroIntegration} */
+const noindexHeader = {
+  name: "noindex-header",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      if (INDEXABLE) return;
+      await appendFile(
+        new URL("_headers", dir),
+        "\n/*\n  X-Robots-Tag: noindex, nofollow\n",
+      );
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,6 +36,7 @@ export default defineConfig({
       priority: 0.7,
       lastmod: new Date(),
     }),
+    noindexHeader,
   ],
   vite: {
     plugins: [tailwindcss()],

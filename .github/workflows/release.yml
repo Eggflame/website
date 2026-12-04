@@ -1,0 +1,35 @@
+name: Production deployment
+
+# Cloudflare Pages deploys the `production` branch to www.eggflame.com. A
+# published release points that branch at the release's commit, and Cloudflare
+# builds and deploys it. `main` deploys to the development site on every merge.
+#
+# To redeploy or roll back, run this workflow by hand and pick a release tag
+# under "Use workflow from".
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse a ref that is not a tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Production deploys only a release tag. Start this workflow from a tag, not $GITHUB_REF."
+          exit 1
+
+      - uses: actions/checkout@v5
+
+      # Forced, so that running this for an older tag rolls production back.
+      - name: Point the production branch at the release
+        run: git push --force origin "$GITHUB_SHA:refs/heads/production"

@@ -28,6 +28,28 @@ CI (`.github/workflows/ci.yml`) runs `npm run check`, `npm test`, and
 `npm run build` on every push to `main` and on pull requests. Dependabot opens
 weekly update pull requests for npm packages and GitHub Actions.
 
+## Deployment
+
+The site is hosted on Cloudflare Pages (project `eggflame`), connected to this
+repository:
+
+- **Development site:** every merge to `main` deploys to
+  `https://main.eggflame.pages.dev`. It can't be crawled or indexed: its
+  `robots.txt` disallows everything, every page has
+  `<meta name="robots" content="noindex, nofollow">`, and every response has an
+  `X-Robots-Tag: noindex, nofollow` header. Pull request previews get the same.
+- **Production:** publishing a GitHub release (for example
+  `gh release create v1.2.0 --generate-notes`) runs
+  `.github/workflows/release.yml`. It points the `production` branch at the
+  release's commit, and Cloudflare deploys that to `https://www.eggflame.com`.
+  Don't push to `production` by hand.
+- **Redeploy or roll back:** run "Production deployment" in GitHub Actions and
+  pick the release tag under "Use workflow from".
+
+Whether a build may be indexed follows `CF_PAGES_BRANCH`, which Cloudflare sets
+during its build (`INDEXABLE` in `src/config/site.mjs`). A local build counts as
+production.
+
 Development guidelines (dependencies, content about creators, gotchas, issues
 and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the
 code-quality checklist to run before finishing a change is in
