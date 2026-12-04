@@ -1,5 +1,5 @@
 ---
-import { SITE } from "../config/site.mjs";
+import { INDEXABLE, SITE } from "../config/site.mjs";
 import "../styles/global.css";
 import { pagePath } from "../utils/page-path";
 import { toJsonLd } from "../utils/structured-data";
@@ -22,6 +22,11 @@ const {
 // Canonical URL without a trailing slash (the root stays "/").
 const pageURL = new URL(pagePath(Astro.url), SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
+const robots = !INDEXABLE
+  ? "noindex, nofollow"
+  : noindex
+    ? "noindex, follow"
+    : "index, follow";
 ---
 
 <!doctype html>
@@ -102,10 +107,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta
-      name="robots"
-      content={noindex ? "noindex, follow" : "index, follow"}
-    />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={pageURL} />
 
     <!-- Open Graph / Facebook -->
