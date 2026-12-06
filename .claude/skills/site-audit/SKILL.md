@@ -1,6 +1,6 @@
 ---
 name: site-audit
-description: Audit the built Eggflame website the way visitors and search engines see it — page speed (Lighthouse, Core Web Vitals), accessibility (axe, keyboard, zoom), SEO and social sharing tags, broken links, and security headers. Run before a release, after changes to the layout, head, images or fonts, as part of a full housekeeping pass over the whole site, or when asked for an audit.
+description: Audit the built Eggflame website the way visitors and search engines see it — page speed (Lighthouse, Core Web Vitals), accessibility (axe, keyboard, zoom), SEO and social sharing tags, broken links, and security headers. Run before merging a larger change, after changes to the layout, head, images or fonts, as part of a full housekeeping pass over the whole site, or when asked for an audit.
 ---
 
 # Site audit
@@ -9,7 +9,7 @@ Housekeeping reviews the code; this audit measures the built site. It's
 slower (build, serve, run tools on every page), so it isn't part of every
 change. Run it:
 
-- before a release or after a larger visible change,
+- before merging a larger visible change (it goes live on merge),
 - after changes to `Layout.astro`, `SiteLayout.astro`, images, fonts or
   scripts loaded on every page,
 - in a full housekeeping pass over the whole site,

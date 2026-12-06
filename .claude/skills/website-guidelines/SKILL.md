@@ -191,13 +191,12 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   run on every PR. Look at the preview for visible changes. Branch
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
-- `.github/workflows/deploy.yml` uploads every PR to a preview
-  (`<branch>.eggflame-website.pages.dev`, in the run's summary), a merge to
-  `main` to the development site (`https://www-dev.eggflame.com`, never
-  indexed), and a published GitHub release to production
-  (`www.eggflame.com`). Check a change on the development site before
-  releasing it (run the site-audit skill there for larger changes). Never
-  deploy by hand with `wrangler`; to redeploy or roll back, run the workflow
-  on a release tag.
+- Cloudflare Pages builds every branch itself: a PR gets a preview at
+  `<branch>.<project>.pages.dev`, linked in the Cloudflare app's comment on
+  the PR (never indexed), and a merge to `main` goes straight to production
+  (`www.eggflame.com`). So check a change on its preview before merging
+  (run the site-audit skill there for larger changes). Never deploy by hand
+  with `wrangler`; to roll back, revert on `main` or roll back to an earlier
+  deployment in the Pages project.
 - After merging, remove the worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree").

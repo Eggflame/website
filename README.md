@@ -30,27 +30,43 @@ weekly update pull requests for npm packages and GitHub Actions.
 
 ## Deployment
 
-The site is hosted on Cloudflare Pages (project `eggflame-website`) and
-deployed by `.github/workflows/deploy.yml`, the same way the apps deploy:
+The site is hosted on Cloudflare Pages, which builds it from this repository
+itself: no GitHub Actions, no tokens.
 
-- **Pull requests:** a preview at `<branch>.eggflame-website.pages.dev`,
-  linked from the run's summary.
-- **Development site:** every merge to `main` deploys to
-  `https://www-dev.eggflame.com` (all projects name their development domain
-  `<name>-dev`). It can't be crawled or indexed: its `robots.txt` disallows
-  everything, every page has `<meta name="robots" content="noindex, nofollow">`,
-  and every response has an `X-Robots-Tag: noindex, nofollow` header.
-  Previews get the same.
-- **Production:** publishing a GitHub release (for example
-  `gh release create v1.2.0 --generate-notes`) deploys it to
-  `https://www.eggflame.com`.
-- **Redeploy or roll back:** run "Deploy" in GitHub Actions and pick the
-  release tag under "Use workflow from".
+- **Pull requests** get a preview at `<branch>.<project>.pages.dev`, linked in
+  a comment on the pull request. Previews can't be crawled or indexed: their
+  `robots.txt` disallows everything, every page has
+  `<meta name="robots" content="noindex, nofollow">`, and every response has
+  an `X-Robots-Tag: noindex, nofollow` header.
+- **A merge to `main`** deploys `https://www.eggflame.com`.
+- **A rollback:** revert the change on `main`, or, faster, roll back to an
+  earlier deployment under the Pages project's Deployments in Cloudflare.
 
-The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` (Cloudflare
-Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`. It builds everything except
-production with `NOINDEX=true` (`INDEXABLE` in `src/config/site.mjs`); a local
+Only a build of `main` may be indexed: `INDEXABLE` in `src/config/site.mjs`
+tells by `CF_PAGES_BRANCH`, which Cloudflare sets when it builds. A local
 build counts as production.
+
+### Setting up Cloudflare Pages (once)
+
+The old Pages project, `eggflame-website`, took uploads from GitHub Actions.
+Cloudflare can't connect an upload project to Git, so the site moves to a new
+project:
+
+1. **Workers & Pages › Create › Pages › Connect to Git**, pick
+   `Eggflame/website`, production branch `main`, framework preset Astro
+   (build command `npm run build`, output directory `dist`). Pages reads the
+   Node version from `.nvmrc`. The project name can't be `eggflame-website`
+   while the old project exists.
+2. Leave preview deployments on for all branches: the Cloudflare app then
+   comments on every pull request with its preview's address.
+3. Check the first build at `<project>.pages.dev`.
+4. Move the custom domains: remove `www.eggflame.com` (and any other domain
+   on it, like `eggflame.com`) from the old project, then add them under the
+   new project's **Custom domains**. As the DNS is on Cloudflare, it updates
+   the records and certificates itself. Remove `www-dev.eggflame.com` and its
+   DNS record: there's no development site any more.
+5. Delete the old `eggflame-website` project, and the repository secrets
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 Development guidelines (dependencies, content about creators, gotchas, issues
 and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the
