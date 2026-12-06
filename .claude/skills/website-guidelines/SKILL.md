@@ -192,7 +192,7 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
 - Cloudflare Pages builds every branch itself: a PR gets a preview at
-  `<branch>.<project>.pages.dev`, linked in the Cloudflare app's comment on
+  `<branch>.website-qy0.pages.dev`, linked in the Cloudflare app's comment on
   the PR (never indexed), and a merge to `main` goes straight to production
   (`www.eggflame.com`). So check a change on its preview before merging
   (run the site-audit skill there for larger changes). Never deploy by hand

@@ -30,10 +30,11 @@ weekly update pull requests for npm packages and GitHub Actions.
 
 ## Deployment
 
-The site is hosted on Cloudflare Pages, which builds it from this repository
+The site is hosted on Cloudflare Pages (project `website`, at
+`website-qy0.pages.dev`), which builds it from this repository
 itself: no GitHub Actions, no tokens.
 
-- **Pull requests** get a preview at `<branch>.<project>.pages.dev`, linked in
+- **Pull requests** get a preview at `<branch>.website-qy0.pages.dev`, linked in
   a comment on the pull request. Previews can't be crawled or indexed: their
   `robots.txt` disallows everything, every page has
   `<meta name="robots" content="noindex, nofollow">`, and every response has
