@@ -148,6 +148,11 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
   surfaces are `bg-secondary` (`#ffedd5` / `#38251d`), with
   `text-secondary-foreground` on top. Reuse the theme tokens in
   `src/styles/global.css` rather than new colours.
+- Keyboard focus has one style for the whole site: a 2px `--ring` outline
+  with a 2px offset, set on `:focus-visible` in `src/styles/global.css`.
+  Don't add `focus-visible:ring-*`/`outline-*` classes or `outline-none` to
+  links, buttons or fields (also strip them from new shadcn components):
+  they override or hide it.
 - Prettier sorts Tailwind classes (`prettier-plugin-tailwindcss`, listed
   last in `.prettierrc`), including inside `cn()` and `cva()`. Until a
   release fixes it (#40), it doesn't sort `.astro` files: prettier-plugin-astro
