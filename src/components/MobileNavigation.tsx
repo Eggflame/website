@@ -15,7 +15,7 @@ import { navigation } from "../data/navigation";
 export default function MobileNavigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const desktop = matchMedia("(min-width: 768px)");
+    const desktop = matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
