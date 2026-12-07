@@ -34,7 +34,7 @@ const pathname = pagePath(Astro.url);
         class="hidden w-40 sm:w-52 lg:w-60 dark:block"
       />
     </a>
-    <ul class="ml-auto hidden items-center gap-2 md:flex">
+    <ul class="ml-auto hidden items-center gap-2 lg:flex">
       {navigation.map(({ href, label }) => (
         <li>
           <a
@@ -60,10 +60,10 @@ const pathname = pagePath(Astro.url);
     </ul>
     <div class="flex items-center gap-2">
       <ThemeToggle />
-      <div class="md:hidden">
+      <div class="lg:hidden">
         <MobileNavigation
           pathname={pathname}
-          client:media="(max-width: 767px)"
+          client:media="(max-width: 1023px)"
         />
       </div>
     </div>
@@ -71,7 +71,7 @@ const pathname = pagePath(Astro.url);
   <noscript>
     <nav
       aria-label="Mobile navigation"
-      class="mt-4 flex flex-wrap gap-4 md:hidden"
+      class="mt-4 flex flex-wrap gap-4 lg:hidden"
     >
       {navigation.map(({ href, label }) => (
         <a href={href}>{label}</a>
