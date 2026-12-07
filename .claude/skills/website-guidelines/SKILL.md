@@ -196,9 +196,8 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   run on every PR. Look at the preview for visible changes. Branch
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
-- Cloudflare Pages builds every branch itself: a PR gets a preview at
-  `<branch>.website-qy0.pages.dev`, linked in the Cloudflare app's comment on
-  the PR (never indexed), and a merge to `main` goes straight to production
+- Cloudflare Pages builds every branch itself: a PR gets a preview (never
+  indexed), and a merge to `main` goes straight to production
   (`www.eggflame.com`). So check a change on its preview before merging
   (run the site-audit skill there for larger changes). Never deploy by hand
   with `wrangler`; to roll back, revert on `main` or roll back to an earlier
@@ -207,5 +206,12 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   The one exception: work done unattended (scheduled or background runs)
   in the categories the `unattended-work` skill approves in advance, or on
   an issue the user labelled `automerge`.
+- Copy a preview's address from the Cloudflare app's comment on the PR
+  (`gh pr view <n> --comments`; it comes once the "Cloudflare Pages" check
+  passes). Never build it from the branch name: Cloudflare turns `/` into
+  `-` and cuts the branch part to 28 characters
+  (`t3/update-creators-page-number` became
+  `t3-update-creators-page-numb.website-qy0.pages.dev`), and a wrong
+  address answers 404 for every page.
 - After merging, remove the worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree").
