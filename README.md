@@ -34,8 +34,9 @@ The site is hosted on Cloudflare Pages (project `website`, at
 `website-qy0.pages.dev`), which builds it from this repository
 itself: no GitHub Actions, no tokens.
 
-- **Pull requests** get a preview at `<branch>.website-qy0.pages.dev`, linked in
-  a comment on the pull request. Previews can't be crawled or indexed: their
+- **Pull requests** get a preview, linked in a comment on the pull request
+  (the address is the branch name with `/` turned into `-`, cut to 28
+  characters, then `.website-qy0.pages.dev`). Previews can't be crawled or indexed: their
   `robots.txt` disallows everything, every page has
   `<meta name="robots" content="noindex, nofollow">`, and every response has
   an `X-Robots-Tag: noindex, nofollow` header.
