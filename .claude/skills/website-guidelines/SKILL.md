@@ -203,5 +203,9 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   (run the site-audit skill there for larger changes). Never deploy by hand
   with `wrangler`; to roll back, revert on `main` or roll back to an earlier
   deployment in the Pages project.
+- Never merge a PR the user hasn't approved; CI passing is not approval.
+  The one exception: work done unattended (scheduled or background runs)
+  in the categories the `unattended-work` skill approves in advance, or on
+  an issue the user labelled `automerge`.
 - After merging, remove the worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree").
