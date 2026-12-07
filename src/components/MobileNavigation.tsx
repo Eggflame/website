@@ -45,7 +45,7 @@ export default function MobileNavigation({ pathname }: { pathname: string }) {
               <a
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className="flex items-center justify-between rounded-xl px-4 py-4 text-lg font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+                className="flex items-center justify-between rounded-xl px-4 py-4 text-lg font-medium transition-colors hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
               >
                 {label}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
