@@ -106,9 +106,6 @@ accessibility, SEO, links, security headers) is in
   Security Policy is built per page by Astro (`security.csp` in
   `astro.config.mjs`).
 
-The Use Cases page is intentionally excluded from the sitemap and marked
-`noindex`.
-
 ## Contact form
 
 The form posts directly to Web3Forms; there is no local contact API. Configure
