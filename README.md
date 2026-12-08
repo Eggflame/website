@@ -82,7 +82,8 @@ gotchas) is in `.agents/skills/project/SKILL.md`.
 ## Structure
 
 - `src/pages/`: Home, Creators, About, FAQ, Contact, and Use Cases, plus
-  `robots.txt.ts`, which builds `robots.txt` from the site URL.
+  `404.astro` (Cloudflare Pages serves it, with status 404, for unknown URLs)
+  and `robots.txt.ts`, which builds `robots.txt` from the site URL.
 - `src/layouts/Layout.astro`: HTML document, metadata, fonts, and theme setup.
 - `src/layouts/SiteLayout.astro`: Shared header, main-content landmark, and footer.
   Pages pass `title`, `description`, and optionally `noindex`; the canonical URL
