@@ -164,6 +164,10 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
   experiment, check `git diff` for other changes in that file: it throws
   them away too. A failed `npm install` (ERESOLVE) changes nothing, so
   there's nothing to undo.
+- `npm run build` in a worktree inside another checkout (such as
+  `.claude/worktrees/<name>`) fails with "Tsconfig not found
+  astro/tsconfigs/strict" when that outer checkout has no `node_modules`:
+  run `npm install` in the outer checkout too.
 
 ## Tracking work in GitHub issues
 
