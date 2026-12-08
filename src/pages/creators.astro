@@ -71,14 +71,7 @@ const newsletterStats = [
                 <li class="flex items-center gap-2 text-gray-700 dark:text-gray-200">
                   <Icon
                     name={platforms[platform].icon}
-                    class:list={[
-                      "h-5 w-5 shrink-0",
-                      platform === "youtube" && "text-[#ff0000]",
-                      platform === "linkedin" &&
-                        "text-[#0a66c2] dark:text-[#3b8fe0]",
-                      platform === "newsletter" &&
-                        "text-gray-500 dark:text-gray-400",
-                    ]}
+                    class:list={["h-5 w-5 shrink-0", platforms[platform].color]}
                     aria-hidden="true"
                   />
                   <span class="sr-only">{platforms[platform].label}:</span>
