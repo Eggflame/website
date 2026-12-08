@@ -277,7 +277,10 @@ astro preview stop`.
   `npx astro preview`.
 - Keep `src/pages/404.astro`: without a `404.html` in the build, Cloudflare
   Pages answers every unknown URL with the home page and status 200.
-  `tests/not-found-page.test.mjs` builds the site to check it.
+  `tests/build.test.mjs` builds the site to check it.
+- Tests of the built pages go in `tests/build.test.mjs`, which builds the
+  site once for all of them: two test files that each build the site run
+  their builds at the same time, and those hang.
 - Astro's `build()` takes `outDir` as a plain path: a `file:` URL string
   is read as a relative folder and builds into `./file:/…` in the repo.
 - `npm run build` in a worktree inside another checkout (such as

@@ -234,11 +234,13 @@ const [creatorsStat, reachStat, communityStat] = stats;
           Trusted by technical brands
         </p>
         <div class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-6">
-          {brands.map(({ name, logo, width }) => (
+          {brands.map(({ name, logo, width, size }) => (
             <div class="flex h-14 items-center justify-center px-4 sm:h-12 sm:px-3">
               <img
                 src={`/logos/${logo}.svg`}
                 alt={name}
+                width={size.width}
+                height={size.height}
                 class:list={[
                   "max-w-full object-contain brightness-0 opacity-60 transition duration-300 hover:opacity-100 motion-safe:hover:-translate-y-0.5 dark:invert dark:opacity-80 dark:hover:opacity-100",
                   logo === "nvidia" ? "h-12 sm:h-10" : "h-8 sm:h-7",
