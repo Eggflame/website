@@ -21,3 +21,10 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: SEO and sharing tags
+        run: node .claude/skills/site-audit/seo-check.mjs
+      - name: Internal broken links
+        run: |
+          npx astro preview --background
+          npx -y linkinator@6 http://localhost:4321/ --recurse \
+            --skip "^(?!http://localhost)" --verbosity error
