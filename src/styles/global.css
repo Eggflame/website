@@ -128,6 +128,19 @@ h6 {
     outline-offset: 2px;
   }
 }
+/* Shared type styles. In the components layer, so a utility on the element
+   (a margin, `text-brand`, a smaller `lg:` size) still overrides them. */
+@layer components {
+  /* The small uppercase label above a heading or a group. */
+  .eyebrow {
+    @apply text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase;
+  }
+  /* A page's h1. The contact page's title shares its row with the form, so
+     it stops at text-6xl (`lg:text-6xl` there); the home hero has its own. */
+  .page-title {
+    @apply text-5xl leading-[0.95] font-bold tracking-tight text-gray-900 md:text-6xl lg:text-7xl dark:text-gray-100;
+  }
+}
 /* The page background: two soft glows over --background. A page moves them
    with --glow-at and --glow-at-2. */
 .surface-glow {

@@ -60,3 +60,33 @@ test("the first row of creator photos loads right away", async () => {
   assert.match(photos[0], /fetchpriority="high"/);
   assert.match(photos[3], /loading="lazy"/);
 });
+
+// The eyebrow labels and page titles share one style each (#76); copies
+// written out per page drifted apart in size, weight and colour.
+test("page titles and eyebrow labels use the shared styles", async () => {
+  for (const page of [
+    "about",
+    "contact",
+    "creators",
+    "faq",
+    "use-cases",
+    "404",
+  ]) {
+    const html = await read(`${page}.html`);
+    const h1 = html.match(/<h1\b[^>]*>/)?.[0];
+    assert.match(h1, /class="[^"]*\bpage-title\b/, `${page}: ${h1}`);
+    assert.match(html, /class="[^"]*\beyebrow\b/, `${page} has an eyebrow`);
+  }
+  for (const page of [
+    "index",
+    "about",
+    "contact",
+    "creators",
+    "faq",
+    "use-cases",
+    "404",
+  ]) {
+    const html = await read(`${page}.html`);
+    assert.doesNotMatch(html, /tracking-\[0\.18em\]/, page);
+  }
+});
