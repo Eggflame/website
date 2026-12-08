@@ -111,10 +111,12 @@ const assurances = [
             Trusted by technical brands
           </p>
           <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
-            {brands.map(({ name, logo }) => (
+            {brands.map(({ name, logo, size }) => (
               <img
                 src={`/logos/${logo}.svg`}
                 alt={name}
+                width={size.width}
+                height={size.height}
                 class:list={[
                   "w-auto object-contain brightness-0 opacity-50 dark:invert dark:opacity-70",
                   logo === "nvidia" ? "h-8" : "h-5",

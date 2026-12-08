@@ -8,6 +8,11 @@ import { communities } from "../data/communities";
 import { creators, platforms, reach } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
+// The creator cards in the first row (three on wider screens) are above the
+// fold: their photos load right away, as the first one is the page's largest
+// element.
+const FIRST_ROW = 3;
+
 const newsletterStats = [
   {
     icon: "tabler:users",
@@ -60,6 +65,8 @@ const newsletterStats = [
                 alt=""
                 width={112}
                 densities={[1, 2]}
+                loading={index < FIRST_ROW ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
                 class="h-20 w-20 rounded-full object-cover sm:h-28 sm:w-28"
               />
             </div>
