@@ -6,5 +6,7 @@ package-lock.json
 # Shared skills come from agent-baseline unchanged (see the guidelines skill)
 .agents/skills/guidelines/
 .agents/skills/housekeeping/
+.agents/skills/ui-consistency/
+.agents/skills/architecture/
 .agents/skills/site-audit/
 .agents/skills/unattended-work/

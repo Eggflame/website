@@ -72,9 +72,11 @@ project:
 
 Instructions for coding agents are skills in `.agents/skills/` (`AGENTS.md`
 points to them; `.claude/skills` is a symlink to that folder). The shared ones
-(`guidelines`, `housekeeping`, `site-audit`, `unattended-work`) come from
+(`guidelines`, `housekeeping`, `ui-consistency`, `architecture`, `site-audit`,
+`unattended-work`) come from
 [agent-baseline](https://github.com/ArjanCodes/agent-baseline) and are changed
-there; everything about this site (commands, content about creators, deploys,
+there: `.github/workflows/shared-skills.yml` opens a PR when they change.
+Everything about this site (commands, content about creators, deploys,
 gotchas) is in `.agents/skills/project/SKILL.md`.
 
 ## Structure

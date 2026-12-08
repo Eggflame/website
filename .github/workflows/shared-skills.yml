@@ -9,7 +9,7 @@ jobs:
   sync:
     uses: ArjanCodes/agent-baseline/.github/workflows/sync-skills.yml@main
     with:
-      skills: guidelines housekeeping site-audit unattended-work
+      skills: guidelines housekeeping ui-consistency architecture site-audit unattended-work
     permissions:
       contents: write
       pull-requests: write
