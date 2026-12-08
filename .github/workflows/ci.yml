@@ -22,7 +22,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: SEO and sharing tags
-        run: node .claude/skills/site-audit/seo-check.mjs
+        run: node .agents/skills/site-audit/seo-check.mjs
       - name: Internal broken links
         run: |
           npx astro preview --background

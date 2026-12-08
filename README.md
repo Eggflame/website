@@ -70,12 +70,12 @@ project:
 5. Delete the old `eggflame-website` project, and the repository secrets
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-Development guidelines (dependencies, content about creators, gotchas, issues
-and PRs) are in `.claude/skills/website-guidelines/SKILL.md`, and the
-code-quality checklist to run before finishing a change is in
-`.claude/skills/housekeeping/SKILL.md`. The audit of the built site (speed,
-accessibility, SEO, links, security headers) is in
-`.claude/skills/site-audit/SKILL.md`.
+Instructions for coding agents are skills in `.agents/skills/` (`AGENTS.md`
+points to them; `.claude/skills` is a symlink to that folder). The shared ones
+(`guidelines`, `housekeeping`, `site-audit`, `unattended-work`) come from
+[agent-baseline](https://github.com/ArjanCodes/agent-baseline) and are changed
+there; everything about this site (commands, content about creators, deploys,
+gotchas) is in `.agents/skills/project/SKILL.md`.
 
 ## Structure
 
