@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 import arjanCodesLogo from "../assets/logos/arjancodes.png";
 import CampaignLink from "../components/CampaignLink";
 import { SITE } from "../config/site.mjs";
-import { communities } from "../data/communities";
+import { communities, communityMembers, millions } from "../data/communities";
 import { creators, platforms, reach } from "../data/creators";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
@@ -147,7 +147,7 @@ const newsletterStats = [
                 LinkedIn communities
               </h3>
               <span class="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
-                8M+ members
+                {millions(communityMembers)} members
               </span>
             </div>
             <p class="mt-1 text-gray-600 dark:text-gray-300">
@@ -183,7 +183,7 @@ const newsletterStats = [
                   </span>
                 </span>
                 <span class="font-heading text-xl font-bold text-gray-900 dark:text-gray-100">
-                  {members}
+                  {millions(members)}
                 </span>
               </a>
             </li>

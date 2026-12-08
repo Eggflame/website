@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { brands } from "../data/brands";
+import { communityMembers, millions } from "../data/communities";
 import { photo, platforms, reach } from "../data/creators";
 
 const arjanYouTube = reach("Arjan Egges", "youtube");
@@ -20,10 +21,16 @@ const services = [
   { icon: "tabler:credit-card", label: "Payments" },
 ];
 
+const communityTotal = millions(communityMembers, 0);
+
 const stats = [
   { count: 30, value: "30+", label: "Technical creators" },
   { count: 6, value: "6M+", label: "Combined followers" },
-  { count: 8, value: "8M+", label: "Community members" },
+  {
+    count: Number.parseFloat(communityTotal),
+    value: communityTotal,
+    label: "Community members",
+  },
   { value: "1", label: "Point of contact" },
 ];
 const [creatorsStat, reachStat, communityStat] = stats;
