@@ -150,6 +150,11 @@ form, and look for "Content Security Policy" errors.
 
 ## Gotchas
 
+- **Port 4321 may be another worktree's site:** when another checkout's
+  preview or dev server already holds 4321, `astro preview` quietly takes
+  the next free port, and checks against `localhost:4321` audit the wrong
+  code. Read the port `astro preview` prints (or check
+  `lsof -iTCP:4321 -sTCP:LISTEN` and that process's folder) and use that.
 - **pa11y and "needs review":** pa11y lists axe's _incomplete_ results
   (`needsFurtherReview: true`) as errors: mostly colour contrast on text
   over gradients or images that axe can't measure. On the home, creators

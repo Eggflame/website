@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { brands } from "../data/brands";
-import { photo, reach } from "../data/creators";
+import { photo, platforms, reach } from "../data/creators";
 
 const arjanYouTube = reach("Arjan Egges", "youtube");
 const robbertLinkedIn = reach("Robbert van Vlijmen", "linkedin");
@@ -95,8 +95,8 @@ const [creatorsStat, reachStat, communityStat] = stats;
             <div class="card-stats">
               <p class="card-stat">
                 <Icon
-                  name="tabler:brand-linkedin-filled"
-                  class="h-5 w-5 shrink-0 text-[#0a66c2] dark:text-[#3b8fe0]"
+                  name={platforms.linkedin.icon}
+                  class:list={["h-5 w-5 shrink-0", platforms.linkedin.color]}
                   aria-hidden="true"
                 />
                 {robbertLinkedIn}
@@ -158,8 +158,8 @@ const [creatorsStat, reachStat, communityStat] = stats;
             <div class="card-stats">
               <p class="card-stat">
                 <Icon
-                  name="tabler:brand-youtube-filled"
-                  class="h-5 w-5 shrink-0 text-[#ff0000]"
+                  name={platforms.youtube.icon}
+                  class:list={["h-5 w-5 shrink-0", platforms.youtube.color]}
                   aria-hidden="true"
                 />
                 {arjanYouTube}
@@ -398,8 +398,8 @@ const [creatorsStat, reachStat, communityStat] = stats;
   .service-pill {
     --pill-bg: rgb(255 255 255 / 0.9);
     --pill-edge: #e5e7eb;
-    --pill-accent: #c53b12;
-    --pill-tint: #ffedd5;
+    --pill-accent: var(--brand);
+    --pill-tint: var(--secondary);
     border: 1px solid transparent;
     background:
       linear-gradient(var(--pill-bg), var(--pill-bg)) padding-box,
@@ -415,8 +415,6 @@ const [creatorsStat, reachStat, communityStat] = stats;
   :global([data-theme="dark"]) .service-pill {
     --pill-bg: rgb(24 27 34 / 0.85);
     --pill-edge: #374151;
-    --pill-accent: #fdba74;
-    --pill-tint: #38251d;
   }
   .service-icon {
     background: var(--pill-tint);

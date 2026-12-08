@@ -9,10 +9,23 @@ import robbert from "../assets/images/robbert.jpg";
 // Creators shown on the site, with their reach. Only list creators who have
 // agreed to appear. Reach is rounded down to a multiple of 5K (e.g. 83,171 ->
 // "80K+"); last checked 30 Nov 2026.
+// `color` is the icon's colour: the platform's own brand colour.
 export const platforms = {
-  youtube: { icon: "tabler:brand-youtube-filled", label: "YouTube" },
-  linkedin: { icon: "tabler:brand-linkedin-filled", label: "LinkedIn" },
-  newsletter: { icon: "tabler:mail", label: "Newsletter" },
+  youtube: {
+    icon: "tabler:brand-youtube-filled",
+    label: "YouTube",
+    color: "text-[#ff0000]",
+  },
+  linkedin: {
+    icon: "tabler:brand-linkedin-filled",
+    label: "LinkedIn",
+    color: "text-[#0a66c2] dark:text-[#3b8fe0]",
+  },
+  newsletter: {
+    icon: "tabler:mail",
+    label: "Newsletter",
+    color: "text-gray-500 dark:text-gray-400",
+  },
 } as const;
 
 type Platform = keyof typeof platforms;
