@@ -19,3 +19,6 @@ npm-debug.log*
 
 # Agent worktrees
 .claude/worktrees/
+
+# Worktrees made by hand (see the guidelines skill)
+.worktrees/

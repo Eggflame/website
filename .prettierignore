@@ -2,3 +2,9 @@ dist/
 .astro/
 node_modules/
 package-lock.json
+
+# Shared skills come from agent-baseline unchanged (see the guidelines skill)
+.agents/skills/guidelines/
+.agents/skills/housekeeping/
+.agents/skills/site-audit/
+.agents/skills/unattended-work/
