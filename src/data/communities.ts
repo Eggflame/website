@@ -1,47 +1,58 @@
 // LinkedIn groups shown on the creators page, each with its own logo.
-// `members` is rounded down from the count on the group's page (checked
-// 30 Nov 2026); the creators page and the hero show their total as "8M+", so
-// update those when these change.
+// `members` is the count on the group's page (checked 8 Dec 2026). The pages
+// show it, and the total of all groups (creators page and hero), in millions
+// rounded down to one decimal with `millions()`.
 export const communities: {
   name: string;
-  members: string;
+  members: number;
   url: string;
   icon: string;
   iconClass: string;
 }[] = [
   {
     name: "AI & Machine Learning",
-    members: "2M+",
+    members: 2_052_369,
     url: "https://www.linkedin.com/groups/961087/",
     icon: "brain-network",
     iconClass: "h-8 w-8 text-community",
   },
   {
     name: "Data Science",
-    members: "1M+",
+    members: 1_126_296,
     url: "https://www.linkedin.com/groups/3063585/",
     icon: "brain-network",
     iconClass: "h-8 w-8 text-community",
   },
   {
     name: "Enterprise AI & Analytics",
-    members: "1M+",
+    members: 1_058_268,
     url: "https://www.linkedin.com/groups/40057/",
     icon: "brain-network",
     iconClass: "h-8 w-8 text-community",
   },
   {
     name: "Python Developers",
-    members: "2.8M+",
+    members: 2_817_908,
     url: "https://www.linkedin.com/groups/25827/",
     icon: "python",
     iconClass: "h-7 w-7",
   },
   {
     name: "Java Developers",
-    members: "1M+",
+    members: 1_078_153,
     url: "https://www.linkedin.com/groups/3983267/",
     icon: "java",
     iconClass: "h-7 w-7",
   },
 ];
+
+/** Millions rounded down to one decimal: 8,132,994 → "8.1M+", 1,058,268 → "1M+". */
+export function millions(count: number): string {
+  return `${Math.floor(count / 100_000) / 10}M+`;
+}
+
+/** All groups' members together. */
+export const communityMembers = communities.reduce(
+  (sum, { members }) => sum + members,
+  0,
+);

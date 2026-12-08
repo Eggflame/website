@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { brands } from "../data/brands";
+import { communityMembers, millions } from "../data/communities";
 import { photo, platforms, reach } from "../data/creators";
 
 const arjanYouTube = reach("Arjan Egges", "youtube");
@@ -20,10 +21,16 @@ const services = [
   { icon: "tabler:credit-card", label: "Payments" },
 ];
 
+const communityTotal = millions(communityMembers);
+
 const stats = [
   { count: 30, value: "30+", label: "Technical creators" },
   { count: 6, value: "6M+", label: "Combined followers" },
-  { count: 8, value: "8M+", label: "Community members" },
+  {
+    count: Number.parseFloat(communityTotal),
+    value: communityTotal,
+    label: "Community members",
+  },
   { value: "1", label: "Point of contact" },
 ];
 const [creatorsStat, reachStat, communityStat] = stats;
@@ -264,13 +271,14 @@ const [creatorsStat, reachStat, communityStat] = stats;
           if (!isIntersecting) continue;
           observer.unobserve(target);
           const element = target as HTMLElement;
-          const end = Number(element.dataset.count);
-          const suffix = element.textContent!.trim().replace(/^\d+/, "");
+          const end = element.dataset.count!;
+          const decimals = end.split(".")[1]?.length ?? 0;
+          const suffix = element.textContent!.trim().replace(/^[\d.]+/, "");
           const start = performance.now();
           const tick = (now: number) => {
             const progress = Math.min((now - start) / 1200, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = `${Math.round(end * eased)}${suffix}`;
+            element.textContent = `${(Number(end) * eased).toFixed(decimals)}${suffix}`;
             if (progress < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
