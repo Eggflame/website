@@ -65,6 +65,13 @@ check and an internal broken-link check on the build (`site-audit`, 3 and
 - Before a major update, check the peer dependencies of what builds on it
   (`npm view <pkg>@latest peerDependencies`). An `ERESOLVE` from `npm
 install` names the package that's holding it back.
+- **Every full housekeeping pass rechecks the LinkedIn groups' member
+  counts** ("Content about real people"). Unlike the rest of a full pass,
+  it changes them rather than filing an issue. When a count has changed,
+  update it and the "checked" date in `src/data/communities.ts`, and open a
+  PR of its own that waits for the maintainer's review. If the preview
+  browser isn't signed in to LinkedIn, say so in the report and leave the
+  counts as they are.
 
 ## Code
 
