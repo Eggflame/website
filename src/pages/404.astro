@@ -1,0 +1,55 @@
+---
+import { Icon } from "astro-icon/components";
+import CampaignLink from "../components/CampaignLink";
+import { SITE } from "../config/site.mjs";
+import { navigation } from "../data/navigation";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+// Cloudflare Pages serves this for every unknown URL, with status 404.
+// The contact page gets the button below instead of a card.
+const pages = [
+  { href: "/", label: "Home" },
+  ...navigation.filter(({ href }) => href !== "/contact"),
+];
+---
+
+<SiteLayout
+  title={`Page not found | ${SITE.title}`}
+  description="This page doesn't exist or has moved."
+  noindex
+>
+  <section class="max-w-5xl mx-auto px-4 py-20 md:py-28">
+    <p class="text-sm font-medium tracking-[0.18em] uppercase text-gray-500 mb-4 dark:text-gray-400">
+      404
+    </p>
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[0.95] mb-8 max-w-4xl dark:text-gray-100">
+      Page not found
+    </h1>
+    <p class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300">
+      This page doesn’t exist or has moved. Try one of these instead, or plan a
+      campaign with us.
+    </p>
+
+    <ul class="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+      {pages.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="group flex items-center justify-between rounded-2xl border border-border bg-card p-6 text-lg font-semibold text-gray-900 hover:border-brand dark:text-gray-100"
+          >
+            {label}
+            <Icon
+              name="tabler:arrow-right"
+              class="h-5 w-5 text-brand motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12">
+      <CampaignLink label="Plan a campaign" />
+    </div>
+  </section>
+</SiteLayout>
