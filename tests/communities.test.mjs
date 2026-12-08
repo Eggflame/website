@@ -9,3 +9,7 @@ test("millions() rounds down to one decimal", () => {
   assert.equal(millions(1_099_999), "1M+");
   assert.equal(millions(2_800_000), "2.8M+");
 });
+
+test("millions() with no decimals rounds down to whole millions", () => {
+  assert.equal(millions(8_932_994, 0), "8M+");
+});

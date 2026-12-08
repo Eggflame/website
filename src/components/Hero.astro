@@ -21,7 +21,7 @@ const services = [
   { icon: "tabler:credit-card", label: "Payments" },
 ];
 
-const communityTotal = millions(communityMembers);
+const communityTotal = millions(communityMembers, 0);
 
 const stats = [
   { count: 30, value: "30+", label: "Technical creators" },
@@ -271,14 +271,13 @@ const [creatorsStat, reachStat, communityStat] = stats;
           if (!isIntersecting) continue;
           observer.unobserve(target);
           const element = target as HTMLElement;
-          const end = element.dataset.count!;
-          const decimals = end.split(".")[1]?.length ?? 0;
-          const suffix = element.textContent!.trim().replace(/^[\d.]+/, "");
+          const end = Number(element.dataset.count);
+          const suffix = element.textContent!.trim().replace(/^\d+/, "");
           const start = performance.now();
           const tick = (now: number) => {
             const progress = Math.min((now - start) / 1200, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = `${(Number(end) * eased).toFixed(decimals)}${suffix}`;
+            element.textContent = `${Math.round(end * eased)}${suffix}`;
             if (progress < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
