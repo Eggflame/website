@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter);
   color: var(--color-gray-900);
 }
 [data-theme="dark"] body {
@@ -69,7 +69,7 @@ h6 {
   --destructive: #f87171;
 }
 @theme inline {
-  --font-heading: "Blinker", sans-serif;
+  --font-heading: var(--font-blinker);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

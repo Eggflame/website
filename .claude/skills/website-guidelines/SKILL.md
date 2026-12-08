@@ -131,8 +131,8 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
   `/faq.html`: use `pagePath(Astro.url)` from `src/utils/page-path.ts` for
   the page's path. Links and URLs never end in `/` (except the home page).
 - The Content Security Policy (`security.csp` in `astro.config.mjs`)
-  allows only Astro's own scripts, the site's styles and Google Fonts,
-  and requests and form posts to Web3Forms. Anything new from another
+  allows only Astro's own scripts and the site's styles and fonts, and
+  requests and form posts to Web3Forms. Anything new from another
   domain (a script, font, embed, analytics, form service) has to be added
   there or it's blocked, with only a console error to show it. Inline
   `<script>`s are fine: Astro hashes them. The CSP isn't active in
@@ -158,6 +158,12 @@ list` gives), delete the branch locally and on GitHub (`git branch -D
   release fixes it (#40), it doesn't sort `.astro` files: prettier-plugin-astro
   1.x changed its AST. Keep classes there in the plugin's order by hand when
   convenient; `npm run format` won't flag them.
+- Fonts are self-hosted with Astro's Fonts API: `fonts` in
+  `astro.config.mjs` downloads them from Google Fonts at build time, and
+  `<Font />` in `Layout.astro` adds them with a preload for the weights
+  above the fold. Use them through `--font-inter` / `--font-heading`, never
+  a font name. A new weight or family goes there (and its license in
+  `THIRD_PARTY_NOTICES.md`), not in a `<link>` to Google.
 - Animations go inside `@media (prefers-reduced-motion: no-preference)` or
   use `motion-safe:`; content must stay visible without JavaScript.
 - Before a `git checkout <file>` or `git restore` to undo a failed

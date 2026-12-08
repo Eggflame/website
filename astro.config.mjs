@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
@@ -53,6 +53,27 @@ export default defineConfig({
   redirects: {
     "/mediakit": "/creators",
   },
+  // Downloaded from Google Fonts at build time and served from our own
+  // domain: no render-blocking third-party stylesheet. Layout.astro loads
+  // them with <Font />.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Inter",
+      cssVariable: "--font-inter",
+      weights: [400, 500, 600],
+      styles: ["normal"],
+      fallbacks: ["sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Blinker",
+      cssVariable: "--font-blinker",
+      weights: [400, 600, 700],
+      styles: ["normal"],
+      fallbacks: ["sans-serif"],
+    },
+  ],
   compressHTML: true,
   // No code in the FAQ answers; Shiki's inline styles don't work with the CSP.
   markdown: { syntaxHighlight: false },
@@ -61,7 +82,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        "font-src 'self' https://fonts.gstatic.com",
+        "font-src 'self'",
         "connect-src 'self' https://api.web3forms.com",
         "form-action 'self' https://api.web3forms.com",
         "base-uri 'self'",
@@ -71,11 +92,7 @@ export default defineConfig({
       // style="…" attributes and the <style> the mobile menu adds to lock
       // scrolling can't be hashed, and styles can't run code.
       styleDirective: {
-        resources: [
-          "'self'",
-          "https://fonts.googleapis.com",
-          "'unsafe-inline'",
-        ],
+        resources: ["'self'", "'unsafe-inline'"],
       },
     },
   },

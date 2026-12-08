@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import { INDEXABLE, SITE } from "../config/site.mjs";
 import "../styles/global.css";
 import { pagePath } from "../utils/page-path";
@@ -93,15 +94,9 @@ const robots = !INDEXABLE
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Resource Hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts (self-hosted, see `fonts` in astro.config.mjs) -->
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-blinker" preload={[{ weight: 700 }]} />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
