@@ -296,7 +296,11 @@ astro preview stop`.
   `text-primary` isn't the same: primary is yellow in dark mode. Tinted
   surfaces are `bg-secondary` (`#ffedd5` / `#38251d`), with
   `text-secondary-foreground` on top. Reuse the theme tokens in
-  `src/styles/global.css` rather than new colours.
+  `src/styles/global.css` rather than new colours. Oranges that stay the
+  same in both themes (glows, rings, lines) are `--ember-200` … `--ember-900`
+  (`text-ember-300` etc.), the dark-mode yellow is `--sun`, and the tinted
+  page background is the `.surface-glow` class (move its glows with
+  `--glow-at` and `--glow-at-2`).
 - Keyboard focus has one style for the whole site: a 2px `--ring` outline
   with a 2px offset, set on `:focus-visible` in `src/styles/global.css`.
   Don't add `focus-visible:ring-*`/`outline-*` classes or `outline-none` to

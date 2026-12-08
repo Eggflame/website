@@ -28,25 +28,41 @@ h6 {
   font-family: var(--font-heading);
 }
 
+/* Eggflame's oranges and yellow, the same in both themes. The tokens below
+   use them, and pages use them directly for glows, rings and lines. */
+:root {
+  --ember-200: #fed7aa;
+  --ember-300: #fdba74;
+  --ember-600: #c53b12;
+  --ember-700: #c2410c;
+  --ember-800: #9a3412;
+  --ember-900: #7c2d12;
+  --sun: #ffdf64;
+}
+
 /* Shared shadcn tokens, matched to Eggflame's existing theme switcher. */
 :root {
   --background: #faf9f6;
   --foreground: #111827;
   --card: #ffffff;
   --card-foreground: #111827;
-  --primary: #c53b12;
+  --primary: var(--ember-600);
   --primary-foreground: #ffffff;
   --secondary: #ffedd5;
-  --secondary-foreground: #9a3412;
+  --secondary-foreground: var(--ember-800);
   --muted: #f3f4f6;
   --muted-foreground: #4b5563;
   --accent: #fff0db;
-  --accent-foreground: #9a3412;
+  --accent-foreground: var(--ember-800);
   --border: #e5e7eb;
   --input: #d1d5db;
-  --ring: #c53b12;
-  --brand: #c53b12;
+  --ring: var(--ember-600);
+  --brand: var(--ember-600);
   --destructive: #dc2626;
+  /* The second, softer glow of the page background (.surface-glow). */
+  --surface-glow: var(--accent);
+  /* The logo of the LinkedIn groups that have none of their own. */
+  --community: #55a0b3;
   --radius: 0.75rem;
 }
 [data-theme="dark"] {
@@ -54,19 +70,21 @@ h6 {
   --foreground: #f3f4f6;
   --card: #181b22;
   --card-foreground: #f3f4f6;
-  --primary: #ffdf64;
+  --primary: var(--sun);
   --primary-foreground: #111827;
   --secondary: #38251d;
-  --secondary-foreground: #fed7aa;
+  --secondary-foreground: var(--ember-200);
   --muted: #1f2937;
   --muted-foreground: #d1d5db;
   --accent: #38251d;
-  --accent-foreground: #fed7aa;
+  --accent-foreground: var(--ember-200);
   --border: #374151;
   --input: #4b5563;
-  --ring: #fdba74;
+  --ring: var(--ember-300);
   --brand: var(--color-orange-300);
   --destructive: #f87171;
+  --surface-glow: #241a16;
+  --community: #7cc3d2;
 }
 @theme inline {
   --font-heading: var(--font-blinker);
@@ -87,6 +105,14 @@ h6 {
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-destructive: var(--destructive);
+  --color-community: var(--community);
+  --color-ember-200: var(--ember-200);
+  --color-ember-300: var(--ember-300);
+  --color-ember-600: var(--ember-600);
+  --color-ember-700: var(--ember-700);
+  --color-ember-800: var(--ember-800);
+  --color-ember-900: var(--ember-900);
+  --color-sun: var(--sun);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -102,6 +128,23 @@ h6 {
     outline-offset: 2px;
   }
 }
+/* The page background: two soft glows over --background. A page moves them
+   with --glow-at and --glow-at-2. */
+.surface-glow {
+  background:
+    radial-gradient(
+      ellipse at var(--glow-at, 85% 0%),
+      var(--secondary) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at var(--glow-at-2, 0% 10%),
+      var(--surface-glow) 0%,
+      transparent 40%
+    ),
+    var(--background);
+}
+
 @keyframes entrance {
   from {
     opacity: 0;
