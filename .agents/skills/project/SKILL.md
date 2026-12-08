@@ -1,6 +1,6 @@
 ---
 name: project
-description: What the Eggflame website is and how it's built — its commands (install, checks, updates, audit), its security questions, how it deploys, content about real creators, and its gotchas. Read it with the guidelines skill before any work in this repo; the other skills point here for the project's own details.
+description: What the Eggflame website is and how it's built — its commands (install, checks, run, updates, audit), its security questions, how it deploys, its architecture, content about real creators, and its gotchas. Read it with the guidelines skill before any work in this repo; the other skills point here for the project's own details.
 ---
 
 # Eggflame website
@@ -40,6 +40,16 @@ check and an internal broken-link check on the build (`site-audit`, 3 and
 - `npm test </dev/null` (`tests/`)
 - `npm run build`
 
+## Run
+
+- Start the site: `npm run dev`, on `http://localhost:4321` (or the next
+  free port: see Gotchas). Every page is reachable from the header; there's
+  no sign-in or seed data.
+- The CSP and the built HTML only exist in a build: for those, use
+  `npm run build` and `npx astro preview` ("Website", below).
+- The contact form posts to Web3Forms for real: try its validation, but
+  don't send it unless the maintainer wants a test message.
+
 ## Upkeep
 
 - What has a newer version: `npm outdated`. Known vulnerabilities:
@@ -58,7 +68,7 @@ install` names the package that's holding it back.
 
 ## Code
 
-What the housekeeping questions mean on this site:
+What the `housekeeping` and `ui-consistency` questions mean on this site:
 
 - **Existing pieces first:** the shadcn/ui components in
   `src/components/ui/` (add one with `npx shadcn@latest add <component>`
@@ -96,9 +106,11 @@ What the housekeeping questions mean on this site:
 
 ## Release
 
-No versions or tags, so there is no `release` skill. Cloudflare Pages
-builds every branch itself: a PR gets a preview (never indexed), and a
-merge to `main` goes straight to production, `https://www.eggflame.com`.
+No versions, so there is no `release` skill and no `CHANGELOG.md`. The
+`v1.0.0` tag is left from an earlier setup that deployed tags to
+production; nothing uses tags now. Cloudflare Pages builds every branch
+itself: a PR gets a preview (never indexed), and a merge to `main` goes
+straight to production, `https://www.eggflame.com`.
 There's no development site.
 
 - Merging is shipping: look at visible changes on the PR's preview before
@@ -109,14 +121,18 @@ There's no development site.
 
 ## Issues and PRs
 
-- Issues are on `Eggflame/website`. There's no `docs/roadmap.md`: the open
-  issues are the plan. Link an issue to the thread (`link_issue`) when that
-  tool is there.
+- Issues are on `Eggflame/website`. There's no `docs/roadmap.md` or
+  `docs/decisions.md`: the open issues are the plan, and the reasons for a
+  choice go in its issue or PR. Link an issue to the thread
+  (`link_issue`) when that tool is there.
 - Labels: dependency work uses `dependencies` (Dependabot's label) rather
   than `chore`.
 - One change per PR: a content update and a dependency update are two PRs.
   The description says what changed and why, how you checked it, and what
-  someone still has to confirm. Squash-merge.
+  someone still has to confirm. Squash-merge
+  (`gh pr merge <n> --squash --delete-branch`), not the merge commit
+  `guidelines` asks for: that's for the `release` skill, which this site
+  doesn't have.
 - Branch protection isn't available on this plan, so auto-merge doesn't
   work: merge by hand once CI and the "Cloudflare Pages" check both pass.
 - **The preview's address:** copy it from the Cloudflare app's comment on
@@ -156,7 +172,7 @@ There's no development site.
 - Keep the totals consistent: the hero's "30+ creators" and the creators
   page's "…and N+ more" have to add up.
 - The LinkedIn groups (name, link, members) are in
-  `src/data/communities.ts`. Their total is shown as "8M+" on the creators
+  `src/data/communities.ts`. Their total, "8M+", is shown on the creators
   page and in the hero. To recheck the member counts, open the group links
   in the preview browser after the maintainer signs in to LinkedIn there:
   group pages need a sign-in.
@@ -187,6 +203,31 @@ There's no development site.
   open PR's preview URL.
 - **If it breaks production** (`www.eggflame.com`), revert on `main` right
   away.
+
+## Architecture
+
+- A static site: Astro builds every page to HTML at build time, and there's
+  no server of our own. The only outside services are Cloudflare Pages
+  (hosting, previews, `public/_headers`) and Web3Forms (the contact form).
+- The parts and where they live: pages in `src/pages/`, the document and
+  the header-and-footer frame in `src/layouts/` (`Layout.astro`,
+  `SiteLayout.astro`), sections in `src/components/`, shadcn/ui controls in
+  `src/components/ui/`, content in `src/data/`, settings in
+  `src/config/site.mjs`, theme tokens in `src/styles/global.css`. The
+  README's "Structure" lists them file by file.
+- Entry points and boundaries: `astro.config.mjs` (integrations, CSP,
+  fonts, redirects, sitemap); the only React islands that hydrate,
+  `MobileNavigation.tsx` and `ScrollReveal.tsx` (other React components
+  render on the server); the contact form's post to Web3Forms
+  (`ContactForm.astro`, `src/utils/validation.ts`); `INDEXABLE` in `src/config/site.mjs`, which
+  keeps previews out of search engines.
+- The concepts, in the site's words: creator (and their reach), LinkedIn
+  group, brand, use case, FAQ question, campaign.
+- The flows that matter most: content in `src/data/` becoming a page; a
+  contact enquiry from the form to Web3Forms; the theme toggle
+  (`data-theme`); a PR's preview and a merge to `main` deploying to
+  production.
+- Link `docs/architecture.md` from the README, under "Structure".
 
 ## Website
 

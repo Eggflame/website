@@ -17,7 +17,8 @@ change. Run it:
 
 Fix what's small and clearly better. Anything bigger becomes an issue (see
 "Tracking work in GitHub issues" in the `guidelines` skill), one per
-problem.
+problem. In a full housekeeping pass, fix nothing: every finding becomes
+an issue, as "Filing issues" in the `housekeeping` skill says.
 
 ## Setup
 
@@ -63,7 +64,8 @@ Lighthouse runs only some of axe's rules. Run all of them, plus
 HTML_CodeSniffer, with pa11y on every page:
 
 ```sh
-# PUPPETEER_EXECUTABLE_PATH is the Chrome on this machine (here: macOS)
+# PUPPETEER_EXECUTABLE_PATH is the Chrome on this machine: the path below
+# on macOS; on Linux $(command -v google-chrome chromium | head -n 1)
 PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   npx -y pa11y@9 --runner axe --runner htmlcs --wait 1000 \
   --reporter json http://localhost:4321/ > home.json
