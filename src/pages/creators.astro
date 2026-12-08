@@ -23,7 +23,7 @@ const newsletterStats = [
   title={`Creators & Media | ${SITE.title}`}
   description="Meet the technical creators and developer-focused media behind Eggflame campaigns: YouTube, LinkedIn communities, and newsletters."
 >
-  <div class="page-surface">
+  <div class="surface-glow">
     <section
       class="mx-auto max-w-6xl px-4 pt-16 pb-12 md:pt-24 md:pb-16"
       aria-labelledby="creators-heading"
@@ -249,8 +249,8 @@ const newsletterStats = [
             <div class="skeleton h-2.5 w-4/5"></div>
           </div>
           <div class="mt-5 flex gap-4 pb-6">
-            <div class="sponsor-slot relative flex h-20 w-2/5 shrink-0 items-end overflow-hidden rounded-lg bg-gradient-to-br from-[#fdba74] to-[#c53b12] p-2">
-              <span class="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9a3412]">
+            <div class="sponsor-slot relative flex h-20 w-2/5 shrink-0 items-end overflow-hidden rounded-lg bg-gradient-to-br from-ember-300 to-ember-600 p-2">
+              <span class="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ember-800">
                 Your product
               </span>
             </div>
@@ -281,34 +281,21 @@ const newsletterStats = [
 </SiteLayout>
 
 <style>
-  .page-surface {
-    background:
-      radial-gradient(ellipse at 85% 0%, #ffedd5 0%, transparent 45%),
-      radial-gradient(ellipse at 0% 10%, #fff0db 0%, transparent 40%),
-      var(--background);
-  }
-  :global([data-theme="dark"]) .page-surface {
-    background:
-      radial-gradient(ellipse at 85% 0%, #38251d 0%, transparent 45%),
-      radial-gradient(ellipse at 0% 10%, #241a16 0%, transparent 40%),
-      var(--background);
-  }
-
   .avatar-ring {
-    background: linear-gradient(135deg, #fdba74, #e5e7eb 60%);
+    background: linear-gradient(135deg, var(--ember-300), var(--border) 60%);
   }
   .creator-card:hover .avatar-ring {
-    background: linear-gradient(135deg, #c53b12, #fdba74);
+    background: linear-gradient(135deg, var(--brand), var(--ember-300));
   }
   :global([data-theme="dark"]) .avatar-ring {
-    background: linear-gradient(135deg, #c2410c, #374151 60%);
+    background: linear-gradient(135deg, var(--ember-700), var(--border) 60%);
   }
   :global([data-theme="dark"]) .creator-card:hover .avatar-ring {
-    background: linear-gradient(135deg, #fdba74, #c2410c);
+    background: linear-gradient(135deg, var(--ember-300), var(--ember-700));
   }
 
   .creator-card:hover .topic-line {
-    border-color: #fdba74;
+    border-color: var(--ember-300);
   }
   :global([data-theme="dark"]) .creator-card:hover .topic-line {
     border-color: rgb(251 146 60 / 0.4);
@@ -316,11 +303,21 @@ const newsletterStats = [
 
   .skeleton {
     border-radius: 9999px;
-    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background: linear-gradient(
+      90deg,
+      var(--border) 0%,
+      var(--muted) 50%,
+      var(--border) 100%
+    );
     background-size: 200% 100%;
   }
   :global([data-theme="dark"]) .skeleton {
-    background: linear-gradient(90deg, #1f2937 0%, #374151 50%, #1f2937 100%);
+    background: linear-gradient(
+      90deg,
+      var(--muted) 0%,
+      var(--border) 50%,
+      var(--muted) 100%
+    );
     background-size: 200% 100%;
   }
 
