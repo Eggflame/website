@@ -100,7 +100,7 @@ Tools catch about a third of the problems, so also check by hand:
 node .claude/skills/site-audit/seo-check.mjs
 ```
 
-It checks every built page for a title, a description of 50–160
+CI runs it on every PR. It checks every built page for a title, a description of 50–160
 characters, unique titles and descriptions, a canonical URL, Open Graph
 tags, exactly one `<h1>`, `lang` on `<html>`, and that the sitemap
 includes every indexed page and leaves out `noindex` ones. Then check by
@@ -122,7 +122,8 @@ npx -y linkinator@6 http://localhost:4321/ --recurse \
   --skip "^(?!http://localhost)"
 ```
 
-Then once without `--skip` to check outbound links too. Creator channels
+CI runs this internal check on every PR. Then run it once without
+`--skip` to check outbound links too. Creator channels
 and partner sites move, but some sites block automated requests. Open
 anything reported as broken before changing it.
 

@@ -192,8 +192,9 @@ Bugs, features and chores are tracked as issues on `Eggflame/website`.
   update and a dependency update are two PRs.
 - In the PR description, say what changed and why, how you checked it, and
   anything someone still has to confirm.
-- CI (`npm run check`, `npm test`, `npm run build`) and a preview deploy
-  run on every PR. Look at the preview for visible changes. Branch
+- CI (`npm run check`, `npm test`, `npm run build`, then the site-audit
+  SEO check and an internal broken-link check on the build) and a preview
+  deploy run on every PR. Look at the preview for visible changes. Branch
   protection isn't available on this plan, so auto-merge doesn't work:
   merge by hand once both pass. Squash-merge.
 - Cloudflare Pages builds every branch itself: a PR gets a preview (never
