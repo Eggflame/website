@@ -1,0 +1,5 @@
+# What this project chose about the shared rules ("Settings" in the
+# guidelines skill). A setting left out uses its default.
+
+# Squash-merge: no release skill here needs merge commits.
+merge-method: squash
