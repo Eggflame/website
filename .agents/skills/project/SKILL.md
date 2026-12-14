@@ -137,9 +137,9 @@ There's no development site.
 - One change per PR: a content update and a dependency update are two PRs.
   The description says what changed and why, how you checked it, and what
   someone still has to confirm. Squash-merge
-  (`gh pr merge <n> --squash --delete-branch`), not the merge commit
-  `guidelines` asks for: that's for the `release` skill, which this site
-  doesn't have.
+  (`gh pr merge <n> --squash --delete-branch`): `merge-method: squash` in
+  `.agents/settings.yml`, as there's no `release` skill that needs merge
+  commits.
 - Branch protection isn't available on this plan, so auto-merge doesn't
   work: merge by hand once CI and the "Cloudflare Pages" check both pass.
 - **The preview's address:** copy it from the Cloudflare app's comment on
