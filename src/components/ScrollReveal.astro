@@ -1,0 +1,46 @@
+---
+// Fades content up when it scrolls into view. The content is in the HTML and
+// stays visible until the script runs, without JavaScript, and with reduced
+// motion. Only content that's off screen when the script runs is hidden and
+// revealed: hiding content that's already been seen would show it twice. For
+// a page's intro, use the CSS `hero-enter` class instead.
+---
+
+<div data-scroll-reveal>
+  <slot />
+</div>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function reveal(element: HTMLElement) {
+    let firstCheck = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      const onScreen = entry.isIntersecting;
+      if (firstCheck) {
+        firstCheck = false;
+        if (onScreen) return observer.disconnect();
+        element.style.opacity = "0";
+        return;
+      }
+      if (!onScreen) return;
+      observer.disconnect();
+      element.style.removeProperty("opacity");
+      if (reducedMotion.matches) return; // switched on after the page loaded
+      element.animate(
+        [
+          { opacity: 0, transform: "translateY(24px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 600, easing: "ease-out" },
+      );
+    });
+    observer.observe(element);
+  }
+
+  if (!reducedMotion.matches) {
+    document
+      .querySelectorAll<HTMLElement>("[data-scroll-reveal]")
+      .forEach(reveal);
+  }
+</script>
