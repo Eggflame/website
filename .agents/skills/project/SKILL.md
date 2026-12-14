@@ -225,9 +225,9 @@ There's no development site.
   `src/config/site.mjs`, theme tokens in `src/styles/global.css`. The
   README's "Structure" lists them file by file.
 - Entry points and boundaries: `astro.config.mjs` (integrations, CSP,
-  fonts, redirects, sitemap); the only React islands that hydrate,
-  `MobileNavigation.tsx` and `ScrollReveal.tsx` (other React components
-  render on the server); the contact form's post to Web3Forms
+  fonts, redirects, sitemap); the only React island that hydrates,
+  `MobileNavigation.tsx` (other React components render on the server,
+  and `ScrollReveal.astro` is a plain script); the contact form's post to Web3Forms
   (`ContactForm.astro`, `src/utils/validation.ts`); `INDEXABLE` in `src/config/site.mjs`, which
   keeps previews out of search engines.
 - The concepts, in the site's words: creator (and their reach), LinkedIn

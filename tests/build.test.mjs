@@ -90,3 +90,16 @@ test("page titles and eyebrow labels use the shared styles", async () => {
     assert.doesNotMatch(html, /tracking-\[0\.18em\]/, page);
   }
 });
+
+// ScrollReveal is a plain script (#99): as a React island it made the home and
+// about pages download React on desktop, where the mobile menu doesn't load.
+test("scroll reveals don't load React", async () => {
+  for (const page of ["index", "about"]) {
+    const html = await read(`${page}.html`);
+    assert.match(html, /data-scroll-reveal/, page);
+    const islands = html.match(/component-url="[^"]*"/g) ?? [];
+    for (const island of islands) {
+      assert.match(island, /MobileNavigation/, `${page}: ${island}`);
+    }
+  }
+});

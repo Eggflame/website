@@ -1,5 +1,5 @@
 ---
-import ScrollReveal from "../components/ScrollReveal";
+import ScrollReveal from "../components/ScrollReveal.astro";
 import CampaignCards from "../components/CampaignCards";
 import Hero from "../components/Hero.astro";
 import MarketingComparison from "../components/MarketingComparison.astro";
@@ -14,7 +14,7 @@ import { organization } from "../utils/structured-data";
   structuredData={organization}
 >
   <Hero />
-  <ScrollReveal client:load>
+  <ScrollReveal>
     <CampaignCards />
   </ScrollReveal>
   <MarketingComparison />
