@@ -61,6 +61,16 @@ test("the first row of creator photos loads right away", async () => {
   assert.match(photos[3], /loading="lazy"/);
 });
 
+// Arjan's photo in the hero is the largest thing on screen when the home
+// page loads, so it downloads first (#98); only that one gets the hint.
+test("only the hero's front photo has a high fetch priority", async () => {
+  const urgent = images(await read("index.html")).filter((img) =>
+    img.includes('fetchpriority="high"'),
+  );
+  assert.equal(urgent.length, 1, urgent.join("\n"));
+  assert.match(urgent[0], /arjan/);
+});
+
 // The eyebrow labels and page titles share one style each (#76); copies
 // written out per page drifted apart in size, weight and colour.
 test("page titles and eyebrow labels use the shared styles", async () => {
