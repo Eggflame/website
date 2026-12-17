@@ -3,3 +3,7 @@
 
 # Squash-merge: no release skill here needs merge commits.
 merge-method: squash
+
+# The daily shared-skills update PR merges itself.
+skills:
+  updates: merge
