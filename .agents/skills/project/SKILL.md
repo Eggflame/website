@@ -26,14 +26,15 @@ Cloudflare Pages. Pages are in `src/pages/`, shared layouts in
   own run command starts the site from the same folder. `t3_worktree_status`
   says whether the thread has one and where. Clean up the worktree and
   branch **before** settling or organizing the thread. An unattended run
-  that handles several issues makes its worktrees with `git worktree add`
-  instead: the handoff moves the whole thread.
+  that handles several issues makes its worktrees with
+  `sh .agents/skills/guidelines/worktree.sh new <branch>` instead: the
+  handoff moves the whole thread.
 
 ## Checks
 
-Run the ones for the parts you touched. CI runs them too, then the SEO
-check and an internal broken-link check on the build (`site-audit`, 3 and
-4).
+Run the ones for the parts you touched. CI runs them too, then the
+`site-audit` skill's SEO check (`seo-check.mjs`) and a broken-link check
+of the site's own links on the build.
 
 - `npm run check`: Astro and TypeScript diagnostics, ESLint, Prettier.
   `npm run format` and `npm run lint:fix` fix most of what it finds.
@@ -136,12 +137,13 @@ There's no development site.
   than `chore`.
 - One change per PR: a content update and a dependency update are two PRs.
   The description says what changed and why, how you checked it, and what
-  someone still has to confirm. Squash-merge
-  (`gh pr merge <n> --squash --delete-branch`): `merge-method: squash` in
-  `.agents/settings.yml`, as there's no `release` skill that needs merge
-  commits.
+  someone still has to confirm. Merge with
+  `sh .agents/skills/guidelines/merge.sh <n>`: it squash-merges
+  (`merge-method: squash` in `.agents/settings.yml`, as there's no
+  `release` skill that needs merge commits).
 - Branch protection isn't available on this plan, so auto-merge doesn't
-  work: merge by hand once CI and the "Cloudflare Pages" check both pass.
+  work: `merge.sh` waits for CI and the "Cloudflare Pages" check and
+  merges once both pass.
 - **The preview's address:** copy it from the Cloudflare app's comment on
   the PR (`gh pr view <n> --comments`; it comes once the "Cloudflare Pages"
   check passes) and always give that `*.pages.dev` URL. Never build it from
@@ -189,8 +191,8 @@ There's no development site.
 ## Unattended work
 
 - **Also pick up** open Dependabot PRs. Its grouped `minor-and-patch` npm PR
-  merges without review like category 1; its GitHub Actions updates always
-  go to review.
+  merges without review under the `dependencies` category; its GitHub
+  Actions updates always go to review.
 - **Always for review, here:**
   - anything about real people or companies: creators, their reach numbers
     and photos (`src/data/creators.ts`, `src/assets/images/`), use cases
@@ -258,8 +260,6 @@ astro preview stop`.
   the FAQ. `robots.txt` (built by `src/pages/robots.txt.ts`) points to
   `sitemap-index.xml`. The share image is `og.jpg`. Redirects in
   `astro.config.mjs` must still point at live pages.
-- Local Lighthouse scores run without Cloudflare's compression and CDN: for
-  real numbers, run it on the PR's preview or the live site.
 - For accessibility, the manual pass also covers the skip link and the
   mobile menu (opens and closes with the keyboard, Escape too).
 
@@ -347,7 +347,9 @@ astro preview stop`.
   code. Read the port `astro preview` prints (or check `lsof -iTCP:4321
 -sTCP:LISTEN` and that process's folder) and use that.
 - **pa11y needs `--wait 2000` here:** with less, it checks while the
-  entrance animations are still running.
+  entrance animations are still running. `audit.sh pages` waits only
+  1000 ms, so recheck each page it flags by hand before fixing anything:
+  `npx -y pa11y@9 --runner axe --runner htmlcs --wait 2000 <url>`.
 - **False contrast errors:** axe can't measure text over the gradients and
   images on the home, creators and contact pages, which gives dozens of
   "needs review" results; the filter in `site-audit` drops them.
