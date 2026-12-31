@@ -20,16 +20,16 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
-    "@iconify-json/tabler": "^1.2.52",
+    "@iconify-json/tabler": "^1.2.54",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "astro-icon": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.93.0",
-    "radix-ui": "^1.9.0",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3",
@@ -46,12 +46,12 @@
     "eslint-plugin-astro": "^1.7.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "@tailwindcss/typography": {
